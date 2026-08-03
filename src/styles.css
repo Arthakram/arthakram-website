@@ -35,7 +35,7 @@
 
   --gut: clamp(1.25rem, 4vw, 2.5rem);
   --shell: 1240px;
-  --section-y: clamp(4.5rem, 9vw, 8.5rem);
+  --section-y: clamp(3.25rem, 6vw, 5.75rem);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -196,7 +196,7 @@ h4 {
 
 .section-head {
   max-width: 62ch;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
 }
 
 .section-head .body {
@@ -1329,6 +1329,40 @@ h4 {
   line-height: 1.45;
 }
 
+.product__endorsements {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  color: var(--graphite);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.product__endorser-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.product__endorser {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.3rem 0.56rem 0.3rem 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 75%, transparent);
+  color: var(--ink);
+}
+
+.product__endorser img {
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
 .product__tagline {
   margin: 0.9rem 0 0;
   color: var(--ink);
@@ -1739,6 +1773,33 @@ h4 {
   place-items: end center;
 }
 
+.mentor__company {
+  position: absolute;
+  z-index: 3;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  width: clamp(4rem, 17%, 5.5rem);
+  height: clamp(4rem, 17%, 5.5rem);
+  padding: 0.55rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  box-shadow: 0 0.45rem 1.2rem rgba(0, 0, 0, 0.22);
+  place-items: center;
+}
+
+.mentor__media .mentor__company img,
+.mentor__company svg {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 100%;
+  position: static;
+  z-index: auto;
+  object-fit: contain;
+  transform: none;
+}
+
 .mentor__media img {
   position: relative;
   z-index: 1;
@@ -1759,6 +1820,16 @@ h4 {
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
+}
+
+.mentor__media--photo img[alt='Ankit Goswami'] {
+  object-position: 50% 50%;
+  transform: scale(1.06);
+  transform-origin: 50% 50%;
+}
+
+.mentor:hover .mentor__media--photo img[alt='Ankit Goswami'] {
+  transform: translateY(-2px) scale(1.08);
 }
 
 /* Initials stand in where we have no photograph we are licensed to publish. */

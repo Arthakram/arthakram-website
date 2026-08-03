@@ -193,7 +193,11 @@ export const PRODUCTS = [
       'A learner-management platform for running clubs, clans and extracurricular activities — events and calendars, room bookings, club and clan budgets with health indicators, a clan leaderboard, and role-based access for admins, the LX team, club heads and finance.',
     // Supplied by the club: campus-wide rollout across Rishihood, endorsed by
     // the COO. Rishihood runs six schools on a 25-acre Sonipat campus.
-    note: 'Being implemented campus-wide across Rishihood University. Endorsed by Soumya Aggarwal, COO.',
+    note: 'Being implemented campus-wide across Rishihood University. Endorsed by Sandeep and Soumya Aggarwal.',
+    endorsements: [
+      { name: 'Sandeep', photo: '/people/sandeep-endorsement.jpg' },
+      { name: 'Soumya Aggarwal', photo: '/people/soumya-endorsement.png' },
+    ],
     repo: 'https://github.com/karn-cyber/LXOS',
     site: 'https://learnerexperienceos.vercel.app/',
     // Screenshots are the project's own, from its `screenshots/` directory.
@@ -240,34 +244,6 @@ export const PRODUCTS = [
     site: 'https://marketplace.visualstudio.com/items?itemName=rish106-hub.git-rescue',
     shot: '/products/gitrescue-shot',
     shotAlt: 'The GitRescue VS Code Marketplace banner',
-  },
-  {
-    id: 'leadline',
-    name: 'LeadLine',
-    tag: 'WhatsApp lead capture',
-    mark: null,
-    lang: 'JavaScript · Chrome',
-    status: 'v1.1.0 stable',
-    body:
-      'A Chrome extension that pulls a customer’s name, number and message context straight out of a WhatsApp Web chat and writes it to a Google Sheet in one click, with a review step before saving. Data stays in the user’s own Drive.',
-    repo: 'https://github.com/rish106-hub/Leadline',
-    site: 'https://ir76825e.insforge.site',
-  },
-  {
-    id: 'voca',
-    name: 'Voca',
-    tag: 'In development',
-    mark: null,
-    lang: null,
-    status: 'Not yet public',
-    // The club named Voca as one of its products but supplied no repository or
-    // site, and there is no public Arthakram-linked Voca to point at. Listed
-    // without a link rather than pointed at an unrelated project of the same
-    // name. See handoff.md.
-    body:
-      'An Arthakram product in development. Details and a public link to follow.',
-    repo: null,
-    site: null,
   },
 ]
 
@@ -367,6 +343,7 @@ export const MENTORS = [
     name: 'Dr. Srinivasa Rao Pulijla',
     role: 'CEO, Apollo MedSkills',
     photo: '/people/srinivasa-rao-pulijla',
+    company: { name: 'Apollo MedSkills', logo: '/logos/mentor-apollo.webp' },
     body:
       'Dr. Pulijala provided an in-depth immersion into the Indian healthcare sector. He mentored the team on the nuances of skill development programs and the strategic requirements for upscaling healthcare initiatives. His insights into industry dynamics were instrumental in helping us understand how to solve large-scale, real-world problems.',
   },
@@ -374,6 +351,7 @@ export const MENTORS = [
     name: 'Anuj Guruwara',
     role: 'Orator & Communication Coach',
     photo: '/people/anuj-guruwara',
+    company: { name: 'Sherwood Public School', logo: '/logos/mentor-sherwood.png' },
     body:
       'Effective consulting is as much about communication as it is about data. Anuj Guruwara trained our team in the art of the pitch, teaching us how to transform complex ideas into appealing, persuasive narratives. His sessions focused on how to impress stakeholders and deliver presentations that are both easy to digest and impossible to ignore.',
   },
@@ -383,6 +361,7 @@ export const MENTORS = [
     name: 'Aaraksh Venkataraman',
     role: 'Former Consultant, BCG',
     photo: '/people/aaraksh-venkataraman',
+    company: { name: 'BCG', logo: '/logos/mentor-bcg.png' },
     body:
       'Drawing from his experience at Boston Consulting Group, Aaraksh taught us the core principles and frameworks that define global consulting. From choosing the right framework for a specific industry to understanding the fundamental purpose of a consultant, he equipped the team with a systematic, professional approach to problem solving.',
   },
@@ -393,6 +372,7 @@ export const MENTORS = [
     role: 'Product Leader, Expedia Group',
     photo: '/people/ankit-goswami',
     fit: 'photo',
+    company: { name: 'Expedia Group', logo: '/logos/mentor-expedia.png' },
     href: 'https://www.linkedin.com/in/ankit-goswami/',
     body:
       'Over a decade in product across adtech, fintech, traveltech, e-commerce and telecom, including a spell at Amazon, and now building e-commerce products at Expedia Group. He also teaches on Airtribe’s product management course, and brings our members the part of the craft that only shows up once a product has real users.',
@@ -404,6 +384,7 @@ export const MENTORS = [
     role: 'Former Joint Director, CBI',
     photo: '/people/vv-lakshminarayana',
     fit: 'photo',
+    company: { name: 'Central Bureau of Investigation', logo: '/logos/mentor-cbi.png' },
     href: 'https://en.wikipedia.org/wiki/V._V._Lakshminarayana',
     body:
       'The officer who investigated the Satyam scandal, India’s largest corporate accounting fraud, and went on to serve as Joint Director of the CBI. He works with our members on the unglamorous half of diligence: how financial statements are made to lie, and what an investigator actually looks for before accusing anyone of anything.',
@@ -418,6 +399,7 @@ export const MENTORS = [
     // Square headshot rather than a background-removed cutout, so it is framed
     // as a photograph instead of being bottom-anchored on the gradient.
     fit: 'photo',
+    company: { name: 'AI Architect', logo: '/logos/mentor-sahil.png' },
     href: 'https://in.linkedin.com/in/sahil-agarwalaiarchitect',
     body:
       'Works with the club on where machine learning genuinely belongs in a product and where it is an expensive way to avoid a decision — architecture, evaluation, and the difference between a demo that impresses a room and a system that survives production.',

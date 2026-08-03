@@ -278,6 +278,13 @@ function Mentors() {
                     m.fit === 'photo' ? ' mentor__media--photo' : ''
                   }`}
                 >
+                  {m.company && (
+                    <div className="mentor__company" aria-label={m.company.name}>
+                      {m.company.logo ? (
+                        <img src={m.company.logo} alt={m.company.name} />
+                      ) : null}
+                    </div>
+                  )}
                   {m.photo ? (
                     <Pic src={m.photo} ext={m.fit === 'photo' ? 'jpg' : 'webp'} alt={m.name} />
                   ) : (
@@ -323,6 +330,20 @@ function Products() {
               </div>
               <p className="body product__body">{featured.body}</p>
               {featured.note && <p className="product__note">{featured.note}</p>}
+
+              {featured.endorsements && (
+                <div className="product__endorsements" aria-label="LXOS rollout endorsements">
+                  <span>Campus rollout endorsed by</span>
+                  <div className="product__endorser-list">
+                    {featured.endorsements.map((endorser) => (
+                      <span className="product__endorser" key={endorser.name}>
+                        <img src={endorser.photo} alt={endorser.name} />
+                        {endorser.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {featured.builder && (
                 <a

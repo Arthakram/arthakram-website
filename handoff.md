@@ -111,8 +111,9 @@ competitions → mentors → testimonials → team → partner/join → closer �
 
 **Products** leads with LXOS (the one going campus-wide) as a full-width card
 with its real dashboard screenshot, a three-shot strip, and a builder credit for
-Neelanshu Karn, who owns the repository. ARTH, GitRescue, LeadLine and Voca
-follow in a grid. **Writing** shows the five Medium breakdowns as cards and the
+Neelanshu Karn, who owns the repository. ARTH and GitRescue follow in a grid.
+LeadLine and Voca are intentionally excluded from the public product list.
+**Writing** shows the five Medium breakdowns as cards and the
 LinkedIn field notes as a compact list.
 
 | File | Responsibility |
@@ -175,15 +176,15 @@ Confident and specific, not boastful. Deliberate choices:
 
 1. **Identify the unlabelled mark** in the breakdown grid, or drop it.
 3. **The typeface** — read the real name off the original Canva/Figma file.
-4. **Voca** has no repository or public link, so it is listed without one. There
-   are unrelated products called Voca; none is linked. Send a repo or URL.
+4. **LeadLine and Voca** are intentionally excluded from the public product
+   list. Do not restore either without explicit approval.
 5. **Products shipped** says 10+ but only five are on the page. Send the rest.
 6. **Confirm Sahil Agarwal's title.** Recorded as "AI Architect" from the club,
    because LinkedIn blocks automated fetching. He is a **different person** from
    Sahil Aggarwal, CEO of Rishihood University, who appears in testimonials.
-7. **Confirm the LXOS rollout and endorsement wording.** "Being implemented
-   campus-wide across Rishihood University. Endorsed by Soumya Aggarwal, COO."
-   is printed as supplied by the club; there is no public source for it.
+7. **Confirm the LXOS rollout and endorsement wording.** The present wording
+   names Sandeep and Soumya Aggarwal because it was supplied directly by the
+   club. Confirm Sandeep's full name and title before a public launch.
 4. **Individual member achievements.** The club asked for these to be credited to
    the club. Only three LinkedIn URLs were supplied (Rishav, Pihu, Aryu) and
    LinkedIn blocks automated fetching, so nothing was taken from those profiles.
