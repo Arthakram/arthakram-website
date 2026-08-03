@@ -19,9 +19,13 @@ invented — no outcomes, metrics, client names, dates or bios.
 
 | Source | Used for |
 | --- | --- |
-| `Arthakram Brochure 2026.pdf` (12 pp, image-only) | all copy, client engagements, metrics, mentors, testimonials, team names and roles, competition photography |
+| `Arthakram Brochure 2026.pdf` (12 pp, image-only) | core copy, client engagements, metrics, three guest lecturers, testimonials, team names and roles, competition photography |
 | `../Arthakram-Brand-Guidelines.pdf` (10 pp, live text + live vector logo) | palette, type rules, contrast table, visual-language devices, logo artwork |
-| Supplied directly by the club | the two hero/gallery photographs, the three social URLs, "10+ products shipped", three LinkedIn profile URLs |
+| GitHub API + each repo's README and `screenshots/` | the Products section: every description, language, status, link and screenshot |
+| `medium.com/@rishavdewan10` | the five long-form breakdowns — titles, dates and URLs read off the profile |
+| `in.linkedin.com/company/arthakram` | the four field notes, and the club's own tagline |
+| Public reporting / Wikipedia | V. V. Lakshminarayana's role and Satyam history; Ankit Goswami's Expedia role |
+| Supplied directly by the club | the two hero/gallery photographs, three social URLs, "10+ products shipped", three team LinkedIn URLs, Neelanshu Karn's photograph, Sahil Agarwal's title, the LXOS campus-wide rollout and COO endorsement |
 
 The brochure is image-based, so each page was rendered and read individually.
 `src/data.js` is the single content file; every non-obvious value carries a
@@ -102,8 +106,14 @@ with a Blush footer strip), oversized Peach quote glyph.
 ## Page structure
 
 `src/App.jsx` composes: Nav → Hero → featured testimonial → stats band →
-positioning → client work → breakdown wall → competitions → mentors →
-testimonials → team → partner/join → closer → footer.
+positioning → client work → **products** → **writing** → breakdown wall →
+competitions → mentors → testimonials → team → partner/join → closer → footer.
+
+**Products** leads with LXOS (the one going campus-wide) as a full-width card
+with its real dashboard screenshot, a three-shot strip, and a builder credit for
+Neelanshu Karn, who owns the repository. ARTH, GitRescue, LeadLine and Voca
+follow in a grid. **Writing** shows the five Medium breakdowns as cards and the
+LinkedIn field notes as a compact list.
 
 | File | Responsibility |
 | --- | --- |
@@ -164,11 +174,16 @@ Confident and specific, not boastful. Deliberate choices:
 ## Still open
 
 1. **Identify the unlabelled mark** in the breakdown grid, or drop it.
-2. **The typeface** — read the real name off the original Canva/Figma file.
-3. **Arthakram's own products.** The club says ~10 are shipped and wants to
-   feature them. Only the count is on the page; there is no product data yet.
-   Send names, one-line descriptions, links and screenshots and they can go in as
-   a proper section next to client work.
+3. **The typeface** — read the real name off the original Canva/Figma file.
+4. **Voca** has no repository or public link, so it is listed without one. There
+   are unrelated products called Voca; none is linked. Send a repo or URL.
+5. **Products shipped** says 10+ but only five are on the page. Send the rest.
+6. **Confirm Sahil Agarwal's title.** Recorded as "AI Architect" from the club,
+   because LinkedIn blocks automated fetching. He is a **different person** from
+   Sahil Aggarwal, CEO of Rishihood University, who appears in testimonials.
+7. **Confirm the LXOS rollout and endorsement wording.** "Being implemented
+   campus-wide across Rishihood University. Endorsed by Soumya Aggarwal, COO."
+   is printed as supplied by the club; there is no public source for it.
 4. **Individual member achievements.** The club asked for these to be credited to
    the club. Only three LinkedIn URLs were supplied (Rishav, Pihu, Aryu) and
    LinkedIn blocks automated fetching, so nothing was taken from those profiles.

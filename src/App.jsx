@@ -8,11 +8,13 @@ import {
   GALLERY,
   MENTORS,
   POSITIONING,
+  PRODUCTS,
   SOCIALS,
   STATS,
   TEAM,
   TRACKS,
   WORK,
+  WRITING,
 } from './data'
 import { useArcParallax } from './hooks'
 import { Arrow, LinkedInIcon, Pic, Reveal, SocialRow, Stagger, Stat } from './components/Bits'
@@ -232,31 +234,244 @@ function Competitions() {
   )
 }
 
+/** Initials, used where a mentor has no photograph we are licensed to publish. */
+function Monogram({ name }) {
+  const initials = name
+    .replace(/^(Dr|Prof|Mr|Ms|Mrs)\.?\s+/i, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+  return (
+    <span className="mentor__monogram" aria-hidden="true">
+      {initials}
+    </span>
+  )
+}
+
 function Mentors() {
   return (
     <section className="section section--ink" id="mentors">
       <div className="shell">
         <SectionHead
-          eyebrow="Guest lectures"
+          eyebrow="Mentors & guest lectures"
           title="The people who trained us are the people who do this for a living."
         >
           <p className="body">
-            Healthcare operators, communication coaches and former BCG consultants have taken
-            our members through the parts of the job that a syllabus does not cover.
+            A healthcare CEO, a communication coach, a former BCG consultant, an Expedia
+            product manager, an AI architect, and the CBI officer who investigated the Satyam
+            fraud. They cover the parts of the job a syllabus does not.
           </p>
         </SectionHead>
 
-        <Stagger className="mentors" step={90}>
-          {MENTORS.map((m) => (
-            <Reveal className="mentor" key={m.name}>
-              <div className="mentor__media">
-                <Pic src={m.photo} ext="webp" alt={m.name} />
+        <Stagger className="mentors" step={80}>
+          {MENTORS.map((m) => {
+            const Tag = m.href ? 'a' : 'div'
+            const linkProps = m.href
+              ? { href: m.href, target: '_blank', rel: 'noreferrer noopener' }
+              : {}
+            return (
+              <Reveal as={Tag} className="mentor" key={m.name} {...linkProps}>
+                <div
+                  className={`mentor__media${m.photo ? '' : ' mentor__media--mono'}${
+                    m.fit === 'photo' ? ' mentor__media--photo' : ''
+                  }`}
+                >
+                  {m.photo ? (
+                    <Pic src={m.photo} ext={m.fit === 'photo' ? 'jpg' : 'webp'} alt={m.name} />
+                  ) : (
+                    <Monogram name={m.name} />
+                  )}
+                </div>
+                <div className="mentor__body">
+                  <div className="mentor__name">{m.name}</div>
+                  <div className="mentor__role">{m.role}</div>
+                  <p className="mentor__text">{m.body}</p>
+                </div>
+              </Reveal>
+            )
+          })}
+        </Stagger>
+      </div>
+    </section>
+  )
+}
+
+function Products() {
+  const [featured, ...rest] = PRODUCTS
+  return (
+    <section className="section" id="products">
+      <div className="shell">
+        <SectionHead eyebrow="What we ship" title="We build our own products, not just decks about them.">
+          <p className="body">
+            A club that only writes strategy never finds out where its strategy was wrong.
+            These are ours — shipped, linked, and open to inspection.
+          </p>
+        </SectionHead>
+
+        <Reveal className="product product--featured">
+          <div className="product__split">
+            <div className="product__copy">
+              <div className="product__head">
+                <div>
+                  <span className="badge">{featured.status}</span>
+                  <h3 className="h2 product__name">{featured.name}</h3>
+                  <p className="product__tag">{featured.tag}</p>
+                </div>
+                {featured.lang && <span className="product__lang">{featured.lang}</span>}
               </div>
-              <div className="mentor__body">
-                <div className="mentor__name">{m.name}</div>
-                <div className="mentor__role">{m.role}</div>
-                <p className="mentor__text">{m.body}</p>
+              <p className="body product__body">{featured.body}</p>
+              {featured.note && <p className="product__note">{featured.note}</p>}
+
+              {featured.builder && (
+                <a
+                  className="builder"
+                  href={featured.builder.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <span className="builder__avatar">
+                    <Pic src={featured.builder.photo} alt={featured.builder.name} />
+                  </span>
+                  <span>
+                    <span className="builder__name">{featured.builder.name}</span>
+                    <span className="builder__role">{featured.builder.role}</span>
+                  </span>
+                </a>
+              )}
+
+              <div className="product__links">
+                {featured.site && (
+                  <a className="btn" href={featured.site} target="_blank" rel="noreferrer noopener">
+                    Open LXOS <Arrow />
+                  </a>
+                )}
+                {featured.repo && (
+                  <a
+                    className="btn btn--ghost"
+                    href={featured.repo}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    Source
+                  </a>
+                )}
               </div>
+            </div>
+
+            <div className="product__shots">
+              <figure className="shotframe shotframe--lg">
+                <Pic src={featured.shot} alt={featured.shotAlt} />
+              </figure>
+              <div className="shotstrip">
+                {featured.gallery.map((g) => (
+                  <figure className="shotframe" key={g.src}>
+                    <Pic src={g.src} alt={g.alt} />
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        <Stagger className="products" step={70}>
+          {rest.map((p) => (
+            <Reveal className="product" key={p.id}>
+              {p.shot && (
+                <figure className="shotframe product__shot">
+                  <Pic src={p.shot} alt={p.shotAlt} />
+                </figure>
+              )}
+              <div className="product__head">
+                <div className="product__idline">
+                  {p.mark ? (
+                    <img className="product__mark" src={p.mark} alt="" width="40" height="40" />
+                  ) : (
+                    <span className="product__mark product__mark--type" aria-hidden="true">
+                      {p.name[0]}
+                    </span>
+                  )}
+                  <div>
+                    <h3 className="h3 product__name">{p.name}</h3>
+                    <p className="product__tag">{p.tag}</p>
+                  </div>
+                </div>
+              </div>
+              <p className="product__body">{p.body}</p>
+              {p.tagline && <p className="product__tagline">{p.tagline}</p>}
+              <div className="product__foot">
+                <span className="product__meta">
+                  {[p.lang, p.status].filter(Boolean).join(' · ')}
+                </span>
+                <span className="product__links product__links--sm">
+                  {p.site && (
+                    <a
+                      className="product__link"
+                      href={p.site}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      Live <Arrow />
+                    </a>
+                  )}
+                  {p.repo && (
+                    <a
+                      className="product__link"
+                      href={p.repo}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      Source
+                    </a>
+                  )}
+                </span>
+              </div>
+            </Reveal>
+          ))}
+        </Stagger>
+      </div>
+    </section>
+  )
+}
+
+function Writing() {
+  return (
+    <section className="section section--blush" id="writing">
+      <div className="shell">
+        <SectionHead eyebrow="Writing" title="Every breakdown ends in something someone can argue with.">
+          <p className="body">
+            Long-form teardowns of Indian companies on Medium, and shorter analysis notes from
+            the club’s LinkedIn. Each one commits to a position rather than summarising a
+            news cycle.
+          </p>
+        </SectionHead>
+
+        {/* Nine pieces, three across — a clean 3x3. */}
+        <Stagger className="writing" step={55}>
+          {WRITING.map((w) => (
+            <Reveal
+              as="a"
+              className="post"
+              key={w.title}
+              href={w.href}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <div className="post__top">
+                <span className={`badge${w.kind === 'Field note' ? ' badge--quiet' : ''}`}>
+                  {w.kind}
+                </span>
+                <span className="post__where">{w.where}</span>
+              </div>
+              <h3 className="h3 post__title">{w.title}</h3>
+              <p className="post__blurb">{w.blurb}</p>
+              <span className="post__foot">
+                {w.date && <span className="post__date">{w.date}</span>}
+                <span className="post__read">
+                  Read <Arrow />
+                </span>
+              </span>
             </Reveal>
           ))}
         </Stagger>
@@ -534,6 +749,8 @@ export default function App() {
         <Stats />
         <Positioning />
         <Work />
+        <Products />
+        <Writing />
         <Breakdowns />
         <Competitions />
         <Mentors />

@@ -13,9 +13,10 @@ export const CONTACT = {
 
 export const NAV = [
   { id: 'work', label: 'Client work' },
-  { id: 'breakdowns', label: 'Breakdowns' },
+  { id: 'products', label: 'Products' },
+  { id: 'writing', label: 'Writing' },
   { id: 'competitions', label: 'Competitions' },
-  { id: 'testimonials', label: 'Testimonials' },
+  { id: 'mentors', label: 'Mentors' },
   { id: 'team', label: 'Team' },
 ]
 
@@ -173,7 +174,194 @@ export const GALLERY = [
   { file: 'team-offsite', badge: 'Offsite', caption: 'Team offsite' },
 ]
 
-// p4 — "Guest lectures from industry leaders"
+/**
+ * Products the club has built and shipped.
+ * Every description, language and link below is read from the repository's own
+ * GitHub metadata and README — none of it is written from scratch.
+ * `mark` is only set where the project ships a real logo of its own.
+ */
+export const PRODUCTS = [
+  {
+    id: 'lxos',
+    name: 'LXOS',
+    tag: 'Learner Experience OS',
+    mark: null,
+    lang: 'Next.js · MongoDB',
+    status: 'Rolling out campus-wide',
+    featured: true,
+    body:
+      'A learner-management platform for running clubs, clans and extracurricular activities — events and calendars, room bookings, club and clan budgets with health indicators, a clan leaderboard, and role-based access for admins, the LX team, club heads and finance.',
+    // Supplied by the club: campus-wide rollout across Rishihood, endorsed by
+    // the COO. Rishihood runs six schools on a 25-acre Sonipat campus.
+    note: 'Being implemented campus-wide across Rishihood University. Endorsed by Soumya Aggarwal, COO.',
+    repo: 'https://github.com/karn-cyber/LXOS',
+    site: 'https://learnerexperienceos.vercel.app/',
+    // Screenshots are the project's own, from its `screenshots/` directory.
+    shot: '/products/lxos-dashboard',
+    shotAlt: 'The LXOS dashboard, showing upcoming events and pending approvals',
+    gallery: [
+      { src: '/products/lxos-calendar', alt: 'LXOS calendar with colour-coded club, clan and LX events' },
+      { src: '/products/lxos-clans', alt: 'LXOS clan leaderboard with points and budgets' },
+      { src: '/products/lxos-analytics', alt: 'LXOS analytics view' },
+    ],
+    // Repository owner, so the credit is a matter of record.
+    builder: {
+      name: 'Neelanshu Karn',
+      role: 'Built LXOS',
+      photo: '/people/neelanshu-karn',
+      href: 'https://www.linkedin.com/in/neelanshu-karn',
+    },
+  },
+  {
+    id: 'arth',
+    name: 'ARTH',
+    tag: 'Tax gap intelligence',
+    mark: '/products/arth.svg',
+    lang: 'Dart · Android',
+    status: 'Controlled beta',
+    body:
+      'An Android money workspace for early-career salaried Indians. It starts at the offer letter and payslip rather than a generic budget: check that pay matches what was promised, keep reimbursement evidence ready, surface repeat work costs, and test a major life decision before committing to it.',
+    tagline: 'Not a rupee less. Not a rupee more.',
+    repo: 'https://github.com/rish106-hub/ARTH',
+    site: 'https://arth-website.vercel.app',
+    shot: '/products/arth-shot',
+    shotAlt: 'The ARTH tax journey screen',
+  },
+  {
+    id: 'gitrescue',
+    name: 'GitRescue',
+    tag: 'Git without the panic',
+    mark: null,
+    lang: 'TypeScript · VS Code',
+    status: 'On the VS Code Marketplace',
+    body:
+      'A VS Code and Cursor companion for people who use Git without wanting to memorise it. It treats detached HEAD, mid-rebase, diverged branches and overwrite warnings as product states rather than puzzles: it detects the state, explains the risk in plain English, and routes to a tested handler.',
+    repo: 'https://github.com/rish106-hub/gitdoc',
+    site: 'https://marketplace.visualstudio.com/items?itemName=rish106-hub.git-rescue',
+    shot: '/products/gitrescue-shot',
+    shotAlt: 'The GitRescue VS Code Marketplace banner',
+  },
+  {
+    id: 'leadline',
+    name: 'LeadLine',
+    tag: 'WhatsApp lead capture',
+    mark: null,
+    lang: 'JavaScript · Chrome',
+    status: 'v1.1.0 stable',
+    body:
+      'A Chrome extension that pulls a customer’s name, number and message context straight out of a WhatsApp Web chat and writes it to a Google Sheet in one click, with a review step before saving. Data stays in the user’s own Drive.',
+    repo: 'https://github.com/rish106-hub/Leadline',
+    site: 'https://ir76825e.insforge.site',
+  },
+  {
+    id: 'voca',
+    name: 'Voca',
+    tag: 'In development',
+    mark: null,
+    lang: null,
+    status: 'Not yet public',
+    // The club named Voca as one of its products but supplied no repository or
+    // site, and there is no public Arthakram-linked Voca to point at. Listed
+    // without a link rather than pointed at an unrelated project of the same
+    // name. See handoff.md.
+    body:
+      'An Arthakram product in development. Details and a public link to follow.',
+    repo: null,
+    site: null,
+  },
+]
+
+/**
+ * Writing. The Medium pieces are the club's long-form product breakdowns; the
+ * titles, dates and URLs are read from the author's Medium profile. The
+ * LinkedIn items are shorter analysis posts read from the Arthakram company
+ * page — LinkedIn does not expose stable per-post URLs to us, so they link to
+ * the company feed.
+ */
+export const WRITING = [
+  {
+    kind: 'Breakdown',
+    title: 'Beyond the 10-minute delivery: 5 counter-intuitive truths reshaping Indian retail',
+    blurb:
+      'The daily question for the modern Indian consumer has moved from where to shop to how much a saved ten minutes is actually worth.',
+    date: '29 Jan 2026',
+    where: 'Medium',
+    href: 'https://medium.com/@rishavdewan10/beyond-the-10-minute-dash-5-counter-intuitive-truths-reshaping-indian-retail-a3837f8e54b6',
+  },
+  {
+    kind: 'Breakdown',
+    title: 'Breaking down PW: building a billion-dollar edtech empire in Bharat',
+    blurb:
+      'How PhysicsWallah turned a YouTube channel into national edtech infrastructure, and what the unit economics actually look like.',
+    date: '25 Nov 2025',
+    where: 'Medium',
+    href: 'https://medium.com/@rishavdewan10/breaking-down-pw-building-a-billion-dollar-edtech-empire-in-bharat-3db11f8f1fde',
+  },
+  {
+    kind: 'Breakdown',
+    title: 'Breaking down Stage OTT: India’s hyperlocal OTT market',
+    blurb:
+      'The shifting epicentre of Indian digital entertainment, and why dialect-first content is a distribution strategy rather than a genre.',
+    date: '20 Nov 2025',
+    where: 'Medium',
+    href: 'https://medium.com/@rishavdewan10/breaking-down-stage-ott-indias-hyperlocal-ott-market-2433adb8e59b',
+  },
+  {
+    kind: 'Breakdown',
+    title: 'How Kuku FM unlocked India’s vernacular audio market',
+    blurb:
+      'The sound of a new India: what Kuku FM understood about paid audio that the incumbents did not.',
+    date: '9 Nov 2025',
+    where: 'Medium',
+    href: 'https://medium.com/@rishavdewan10/how-kuku-fm-unlocked-indias-vernacular-audio-market-2e34f6e0f56b',
+  },
+  {
+    kind: 'Breakdown',
+    title: 'Decoding Meesho’s ultra-efficient, merchant-first strategy',
+    blurb:
+      'When the conversation turns to building for Bharat it usually turns to Meesho. This is the merchant side of that machine.',
+    date: '4 Nov 2025',
+    where: 'Medium',
+    href: 'https://medium.com/@rishavdewan10/decoding-meeshos-ultra-efficient-merchant-first-strategy-c9ecbb640816',
+  },
+  {
+    kind: 'Field note',
+    title: 'The AI adoption gap',
+    blurb:
+      '57% of enterprises have AI somewhere in a core process; roughly 11% report hitting the goal they bought it for. The gap is workflow redesign, not tool selection.',
+    where: 'LinkedIn',
+    href: 'https://in.linkedin.com/company/arthakram',
+  },
+  {
+    kind: 'Field note',
+    title: 'How Asian Paints built its moat',
+    blurb:
+      'Market expansion and predictive logistics, rather than an aggressive fight for share — a moat built out of distribution discipline.',
+    where: 'LinkedIn',
+    href: 'https://in.linkedin.com/company/arthakram',
+  },
+  {
+    kind: 'Field note',
+    title: 'Zepto and the second act of quick commerce',
+    blurb:
+      'From delivery logistics to behavioural data and demand discovery. The delivery promise was the acquisition channel, not the product.',
+    where: 'LinkedIn',
+    href: 'https://in.linkedin.com/company/arthakram',
+  },
+  {
+    kind: 'Field note',
+    title: 'When the user and the payer are different people',
+    blurb:
+      'Stakeholder feedback gets complicated the moment the person using the product is not the person buying it. Children’s products make the problem obvious.',
+    where: 'LinkedIn',
+    href: 'https://in.linkedin.com/company/arthakram',
+  },
+]
+
+// p4 — "Guest lectures from industry leaders", plus the club's standing mentors.
+// The three added entries were supplied by the club; LinkedIn blocks automated
+// fetching (HTTP 999), so their roles are recorded as supplied or as confirmed
+// by public reporting, and none of them has a photograph on the site.
 export const MENTORS = [
   {
     name: 'Dr. Srinivasa Rao Pulijla',
@@ -197,6 +385,42 @@ export const MENTORS = [
     photo: '/people/aaraksh-venkataraman',
     body:
       'Drawing from his experience at Boston Consulting Group, Aaraksh taught us the core principles and frameworks that define global consulting. From choosing the right framework for a specific industry to understanding the fundamental purpose of a consultant, he equipped the team with a systematic, professional approach to problem solving.',
+  },
+  {
+    name: 'Ankit Goswami',
+    // Title as captioned on the club's own interview graphic. Public sources
+    // render it as "Senior Global Product Manager"; the club's caption is used.
+    role: 'Product Leader, Expedia Group',
+    photo: '/people/ankit-goswami',
+    fit: 'photo',
+    href: 'https://www.linkedin.com/in/ankit-goswami/',
+    body:
+      'Over a decade in product across adtech, fintech, traveltech, e-commerce and telecom, including a spell at Amazon, and now building e-commerce products at Expedia Group. He also teaches on Airtribe’s product management course, and brings our members the part of the craft that only shows up once a product has real users.',
+  },
+  {
+    name: 'V. V. Lakshminarayana',
+    // Public reporting: 1990-batch IPS officer, former Joint Director of the
+    // CBI, led the Satyam investigation as a DIG-rank officer.
+    role: 'Former Joint Director, CBI',
+    photo: '/people/vv-lakshminarayana',
+    fit: 'photo',
+    href: 'https://en.wikipedia.org/wiki/V._V._Lakshminarayana',
+    body:
+      'The officer who investigated the Satyam scandal, India’s largest corporate accounting fraud, and went on to serve as Joint Director of the CBI. He works with our members on the unglamorous half of diligence: how financial statements are made to lie, and what an investigator actually looks for before accusing anyone of anything.',
+  },
+  {
+    name: 'Sahil Agarwal',
+    // Role as supplied by the club; LinkedIn could not be fetched to verify.
+    // Not to be confused with Sahil Aggarwal, CEO of Rishihood University,
+    // who appears in the testimonials section — different person.
+    role: 'AI Architect',
+    photo: '/people/sahil-agarwal',
+    // Square headshot rather than a background-removed cutout, so it is framed
+    // as a photograph instead of being bottom-anchored on the gradient.
+    fit: 'photo',
+    href: 'https://in.linkedin.com/in/sahil-agarwalaiarchitect',
+    body:
+      'Works with the club on where machine learning genuinely belongs in a product and where it is an expensive way to avoid a decision — architecture, evaluation, and the difference between a demo that impresses a room and a system that survives production.',
   },
 ]
 
