@@ -1,0 +1,338 @@
+// All copy, names, figures and photography in this file come from two source
+// documents supplied by the club:
+//   - "Arthakram Brochure 2026.pdf"     (12 pp, image-based; read page by page)
+//   - "Arthakram-Brand-Guidelines.pdf"  (10 pp, live text + vector logo)
+// Nothing here is invented. Where the two sources disagree the discrepancy is
+// noted in a comment and the more authoritative source is used.
+
+export const CONTACT = {
+  email: 'arthakram@rishihood.edu.in',
+  university: 'Rishihood University',
+  edition: '2026 Edition',
+}
+
+export const NAV = [
+  { id: 'work', label: 'Client work' },
+  { id: 'breakdowns', label: 'Breakdowns' },
+  { id: 'competitions', label: 'Competitions' },
+  { id: 'testimonials', label: 'Testimonials' },
+  { id: 'team', label: 'Team' },
+]
+
+// Brochure cover, p1
+export const HERO = {
+  titleLines: ['Turning classroom', 'learnings into', 'boardroom impact'],
+  markWord: 'boardroom',
+  lede:
+    "India's top companies are built by people who understand user behavior, business models, and strategic frameworks — the kind of thinking that turns ideas into billion-dollar outcomes.",
+  claim: "This is Rishihood's execution powerhouse.",
+  // co-brand line under the hero actions, mirroring the brochure cover which
+  // sets the Arthakram lockup beside the Rishihood University mark
+  affiliation: 'A student-led club at',
+}
+
+/**
+ * The pull-quote that runs directly beneath the hero. Taken verbatim from the
+ * Vice Chancellor's endorsement on p7 and trimmed to its load-bearing sentence.
+ * The full quote appears in the testimonials section.
+ */
+export const FEATURED_QUOTE = {
+  text: 'Arthakram exemplifies what a future centric university club should aspire to be. It treats product thinking and consulting as applied disciplines.',
+  name: 'Prof. Shobhit Mathur',
+  role: 'Vice Chancellor, Rishihood University',
+  photo: '/people/shobhit-mathur',
+}
+
+/**
+ * p6 — figures printed on the brochure's product-breakdown page, except
+ * "Products shipped", which the club supplied directly.
+ * Ordered so the band leads with what was built and delivered. Competition
+ * results are real and stay on the page, but they are the last two cells
+ * rather than the headline.
+ */
+export const STATS = [
+  { value: 10, suffix: '+', label: 'Products shipped' },
+  { value: 4, suffix: '+', label: 'Client projects' },
+  { value: 30, suffix: '+', label: 'Product breakdowns' },
+  { value: 7, suffix: '+', label: 'Case studies' },
+  { value: 50, suffix: '+', label: 'Competitions entered' },
+  { value: 15, suffix: '+', label: 'Competitions won' },
+]
+
+// p3 — the "ideal learner" spread
+export const POSITIONING = {
+  eyebrow: 'Who this is for',
+  title:
+    "If building products and solving real business problems excites you, you're in the right place.",
+  body: 'At Arthakram we study products, take them apart, and build the strategy back up from first principles. Then we ship: our own products, and the mandates clients bring us.',
+  learnerTitle: 'The ideal learner',
+  learner:
+    'You want to decode how Blinkit scaled overnight, how Notion became a cult product, or how Meesho cracked tier-2 India. You want to compete at IITs and top B-schools and actually win. You want to work on live consulting projects with real companies, learn from BCG and McKinsey consultants, and build a portfolio that makes you unforgettable.',
+  kicker: 'If your instinct says "Let\'s figure out how this works," welcome to Arthakram.',
+}
+
+// p5 — "Consulting in action". Metrics quoted exactly as printed.
+export const WORK = [
+  {
+    id: 'apollo',
+    client: 'Apollo MedSkills Limited',
+    logo: '/logos/apollo-medskills.png',
+    type: 'Outreach & Digital Marketing',
+    status: 'Delivered',
+    note: "Arthakram's first commercial engagement",
+    body:
+      "As Arthakram's first commercial engagement, we delivered a comprehensive strategy to scale Apollo's healthcare skilling programs across North India. Our team implemented a dual-track strategy that combined technical SEO, website audits, and strategic backlink development with high-impact physical marketing campaigns and regional awareness programs.",
+    metrics: [
+      { value: '+7%', label: 'Organic traffic' },
+      { value: '+13%', label: 'Conversion rate' },
+    ],
+    photo: '/work/apollo-outreach',
+    photoAlt: 'Arthakram members running an on-ground Apollo MedSkills awareness campaign',
+  },
+  {
+    id: 'lakshadweep',
+    client: 'Lakshadweep Government',
+    logo: '/logos/lakshadweep-tourism.png',
+    type: 'Market Analysis & Strategy',
+    status: 'Delivered',
+    note: 'With the Deputy Collector cum CEO (DANICS)',
+    body:
+      'Working closely with the Deputy Collector cum CEO (DANICS), our team conducted a 3 week on-site feasibility study across Agatti and Amini Islands. We analyzed the shifting tourism landscape post-private acquisitions and identified a massive opportunity in the Sustainable Coir Industry, modeling a B2B supply chain with an expected 18% profit margin. We also pioneered a proposal for gamified, local-language education platforms to bypass existing language barriers.',
+    metrics: [
+      { value: '3 wks', label: 'On-site study' },
+      { value: '18%', label: 'Expected margin' },
+    ],
+    photo: '/work/lakshadweep-field',
+    photoAlt: 'Arthakram team on site in Lakshadweep with local coir producers',
+  },
+  {
+    id: 'renewlium',
+    // Logo artwork reads RENEWLIUM; the brochure body text spells it
+    // "Renewelium". The company's own mark is used here.
+    client: 'Renewlium',
+    logo: '/logos/renewlium.png',
+    type: 'Supply Chain Strategy',
+    status: 'In progress',
+    note: 'Nationwide E20 fuel transition',
+    body:
+      'Arthakram is advising Renewlium on the nationwide transition toward E20 Fuel production. We are conducting end-to-end supply chain analysis for Used Cooking Oil (UCO) procurement and its transesterification into high-grade biofuel. Our mandate involves evaluating the feasibility of establishing modular production plants across North-Eastern India. Developing a cost-optimization model and strategic roadmap ensures operational efficiency and commercial viability for supply to Oil Marketing Companies and private stakeholders.',
+    metrics: [
+      { value: 'E20', label: 'Fuel mandate' },
+      { value: 'NE India', label: 'Plant feasibility' },
+    ],
+    photo: '/work/renewlium-supply',
+    photoAlt: 'Cargo shipping in the Renewlium used-cooking-oil supply chain analysis',
+  },
+]
+
+// p6 — products the club has broken down. Order and identity taken from the
+// brochure's own 5×5 grid read left to right, so every label matches its mark.
+export const BREAKDOWNS = [
+  { name: 'ABHA', file: 'abha' },
+  { name: null, file: '_unidentified' }, // mark present in the brochure; brand not identified
+  { name: 'Blinkit', file: 'blinkit' },
+  { name: 'Flyo', file: 'flyo' },
+  { name: 'Swiggy', file: 'swiggy' },
+  { name: '7-Eleven', file: '7-eleven' },
+  { name: 'Notion', file: 'notion' },
+  { name: 'LinkedIn', file: 'linkedin' },
+  { name: 'Meesho', file: 'meesho' },
+  { name: 'Kuku FM', file: 'kuku-fm' },
+  { name: 'Duolingo', file: 'duolingo' },
+  { name: 'Ather', file: 'ather' },
+  { name: 'PhysicsWallah', file: 'physicswallah' },
+  { name: 'Groww', file: 'groww' },
+  { name: 'WhatsApp', file: 'whatsapp' },
+  { name: 'boAt', file: 'boat' },
+  { name: 'Urban Company', file: 'urban-company' },
+  { name: 'Wakefit', file: 'wakefit' },
+  { name: 'Pine Labs', file: 'pine-labs' },
+  { name: 'Snapdeal', file: 'snapdeal' },
+  { name: 'Amazon', file: 'amazon' },
+  { name: 'LG', file: 'lg' },
+  { name: 'Walmart', file: 'walmart' },
+  { name: 'Tata Motors', file: 'tata-motors' },
+  { name: 'Maggi', file: 'maggi' },
+]
+
+// pp8-9 — competition and event photography. Captions come from the brochure's
+// own pill badges, or from signage legible inside the photograph itself.
+export const GALLERY = [
+  { file: 'team-trophy', badge: 'Core team', caption: 'The 2026 core team', size: 'wide' },
+  { file: 'sih-25-judging', badge: "SIH'25", caption: 'Smart India Hackathon, judging round', size: 'wide' },
+  { file: 'bitsom-25-campus', badge: "BITSOM'25", caption: 'BITS Pilani campus round' },
+  { file: 'product-stage-win', badge: 'Prize', caption: 'Product competition, winning cheque' },
+  { file: 'iit-roorkee-2026', badge: "IIT Roorkee '26", caption: 'Mind the Product, E-Summit', size: 'wide' },
+  { file: 'masters-union', badge: 'Masters’ Union', caption: 'Masters’ Union × SuperYou' },
+  { file: 'venture-varsity', badge: 'Venture Varsity', caption: 'Venture Varsity finals' },
+  { file: 'achievements-celebration', badge: 'Awards', caption: 'Achievements celebration' },
+  { file: 'faculty-cohort', badge: 'Cohort', caption: 'Cohort with visiting faculty', size: 'wide' },
+  { file: 'pitch-room', badge: 'Pitch', caption: 'Internal pitch review' },
+  { file: 'apollo-uzbekistan', badge: 'Apollo', caption: 'Apollo MedSkills field material' },
+  { file: 'iit-roorkee-campus', badge: 'IIT Roorkee', caption: 'On campus at IIT Roorkee' },
+  { file: 'team-offsite', badge: 'Offsite', caption: 'Team offsite' },
+]
+
+// p4 — "Guest lectures from industry leaders"
+export const MENTORS = [
+  {
+    name: 'Dr. Srinivasa Rao Pulijla',
+    role: 'CEO, Apollo MedSkills',
+    photo: '/people/srinivasa-rao-pulijla',
+    body:
+      'Dr. Pulijala provided an in-depth immersion into the Indian healthcare sector. He mentored the team on the nuances of skill development programs and the strategic requirements for upscaling healthcare initiatives. His insights into industry dynamics were instrumental in helping us understand how to solve large-scale, real-world problems.',
+  },
+  {
+    name: 'Anuj Guruwara',
+    role: 'Orator & Communication Coach',
+    photo: '/people/anuj-guruwara',
+    body:
+      'Effective consulting is as much about communication as it is about data. Anuj Guruwara trained our team in the art of the pitch, teaching us how to transform complex ideas into appealing, persuasive narratives. His sessions focused on how to impress stakeholders and deliver presentations that are both easy to digest and impossible to ignore.',
+  },
+  {
+    // Heading spelling from p4; the body text of the same page also renders it
+    // "Arakesh" / "Aarakesh". The heading is used.
+    name: 'Aaraksh Venkataraman',
+    role: 'Former Consultant, BCG',
+    photo: '/people/aaraksh-venkataraman',
+    body:
+      'Drawing from his experience at Boston Consulting Group, Aaraksh taught us the core principles and frameworks that define global consulting. From choosing the right framework for a specific industry to understanding the fundamental purpose of a consultant, he equipped the team with a systematic, professional approach to problem solving.',
+  },
+]
+
+// p7 — "Endorsements from visionaries"
+export const ENDORSEMENTS = [
+  {
+    name: 'Prof. Shobhit Mathur',
+    role: 'Vice Chancellor, Rishihood University',
+    photo: '/people/shobhit-mathur',
+    quote:
+      "Arthakram's focus on first-principles thinking, structured problem-solving, and outcome orientation. The consistent use of strategic frameworks, exposure to high-stakes projects, and strong performance across national competitions — Arthakram exemplifies what a future centric university club should aspire to be. It treats product thinking and consulting as applied disciplines.",
+  },
+  {
+    name: 'Sahil Aggarwal',
+    role: 'CEO, Rishihood University',
+    photo: '/people/sahil-aggarwal',
+    quote:
+      'I firmly believe that the best learning happens when peers lead each other toward real-world problem-solving. The Arthakram Consulting Club at Rishihood University is doing exactly that — providing our learners with invaluable, hands-on exposure to consulting and collaboration. I wholeheartedly wish them continued success as they empower learners to grow and excel.',
+  },
+  {
+    name: 'Soumya Aggarwal',
+    role: 'COO, Rishihood University',
+    photo: '/people/soumya-aggarwal',
+    quote:
+      'Arthakram stands as a powerful example of what student-led initiatives can achieve when guided by purpose. It has not only created a platform for learners to engage with real-world consulting challenges but has also nurtured critical thinking and professional discipline among students. I deeply appreciate the team’s commitment to excellence and their drive to create impact both within and beyond the university.',
+  },
+]
+
+// p10 — "Heart of Arthakram". Every photograph-to-name mapping was verified
+// against the printed label beneath that person's card in the brochure.
+// LinkedIn URLs are only the three the club supplied; the rest are left absent
+// rather than guessed.
+export const TEAM = [
+  {
+    // Brochure prints "Rishav Diwan". The club's own email address and LinkedIn
+    // handle both read "Dewan", so that spelling is used.
+    name: 'Rishav Dewan',
+    role: 'President',
+    role2: 'Product Vertical Head',
+    photo: '/team/rishav-dewan',
+    linkedin: 'https://www.linkedin.com/in/rishav-dewan',
+  },
+  {
+    name: 'Pihu Soni',
+    role: 'Founder',
+    photo: '/team/pihu-soni',
+    linkedin: 'https://in.linkedin.com/in/pihu-soni-18422922b',
+  },
+  {
+    name: 'Aryu Rao',
+    role: 'Vice President',
+    role2: 'Consulting Vertical Head',
+    photo: '/team/aryu-rao',
+    linkedin: 'https://www.linkedin.com/in/aryu-rao',
+  },
+  { name: 'Tanish Garg', role: 'Product Pods Head', photo: '/team/tanish-garg' },
+  { name: 'Ashna Jain', role: 'Head of Operations', photo: '/team/ashna-jain' },
+  { name: 'Aradhya Tiwari', role: 'Product Competitions Head', photo: '/team/aradhya-tiwari' },
+  { name: 'Dev Jindal', role: 'Research and Analysis Head', photo: '/team/dev-jindal' },
+  { name: 'Aaloke Eppalapalli', role: 'Creative Head', photo: '/team/aaloke-eppalapalli' },
+  { name: 'Vaidehi Sahu', role: 'Social Media Head', photo: '/team/vaidehi-sahu' },
+  { name: 'Hemanth Tenneti', role: 'Product Analysis Head', photo: '/team/hemanth-tenneti' },
+]
+
+// p11 — the two ways in
+export const TRACKS = [
+  {
+    id: 'partner',
+    eyebrow: 'For organisations',
+    title: 'Partner with us',
+    body:
+      'Arthakram provides organizations with rigorous, impactful consulting services. Our team has the professional bandwidth to handle end-to-end project cycles, offering expertise that spans across Strategic Planning, Market Analysis, and Operational Excellence. We deliver data-backed solutions that address complex business challenges with precision and fresh perspectives.',
+    stepsTitle: 'Our engagement process',
+    steps: [
+      {
+        label: 'Contact',
+        text: 'Contact us via email to discuss your organizational goals and the specific challenges you wish to address.',
+      },
+      {
+        label: 'Project delivery',
+        text: 'Our consultants execute the mandate with full dedication, providing insights and strategies that drive tangible growth and efficiency.',
+      },
+    ],
+    cta: {
+      label: 'Email the club',
+      href: 'mailto:arthakram@rishihood.edu.in?subject=Consulting%20enquiry',
+    },
+  },
+  {
+    id: 'join',
+    eyebrow: 'For students',
+    title: 'Join the community',
+    body:
+      'We prioritize individuals who possess passion for learning and a commitment to supporting their peers. Our community thrives on the relationships we build today, ensuring that as we transition into our careers, we move forward as a cohesive and powerful network of colleagues.',
+    stepsTitle: 'The membership process',
+    steps: [
+      {
+        label: 'Direct engagement',
+        text: 'Reach out to any current member to discuss your interests and why you want to contribute to the community.',
+      },
+      {
+        label: 'Referral & review',
+        text: 'If your passion aligns with our goals, you will be referred for a meeting with our core team. We look for candidates who demonstrate the potential to add value to our high-stakes consulting projects.',
+      },
+    ],
+    cta: {
+      label: 'Apply to join',
+      href: 'mailto:arthakram@rishihood.edu.in?subject=Membership%20enquiry',
+    },
+  },
+]
+
+export const CAPABILITIES = ['Strategic Planning', 'Market Analysis', 'Operational Excellence']
+
+// Club accounts, supplied by the club. `brand` is the platform's own hex, used
+// only on hover so the row reads as Ink until you reach for it.
+export const SOCIALS = [
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    handle: '/company/arthakram',
+    href: 'https://in.linkedin.com/company/arthakram',
+    brand: '#0A66C2',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@arthakram',
+    href: 'https://www.instagram.com/arthakram',
+    brand: '#E1306C',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    handle: '/Arthakram',
+    href: 'https://github.com/Arthakram',
+    brand: '#181717',
+  },
+]
