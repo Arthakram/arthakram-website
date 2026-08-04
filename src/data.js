@@ -327,9 +327,9 @@ export const PRODUCTS = [
       'A learner-management platform for running clubs, clans and extracurricular activities — events and calendars, room bookings, club and clan budgets with health indicators, a clan leaderboard, and role-based access for admins, the LX team, club heads and finance.',
     // Supplied by the club: campus-wide rollout across Rishihood, endorsed by
     // the COO. Rishihood runs six schools on a 25-acre Sonipat campus.
-    note: 'Being implemented campus-wide across Rishihood University. Endorsed by Sandeep and Soumya Aggarwal.',
+    note: 'Being implemented campus-wide across Rishihood University. Endorsed by Sandeep sir and Soumya Aggarwal.',
     endorsements: [
-      { name: 'Sandeep', photo: '/people/sandeep-endorsement.jpg' },
+      { name: 'Sandeep Sarmah', photo: '/people/sandeep-endorsement.jpg' },
       { name: 'Soumya Aggarwal', photo: '/people/soumya-endorsement.png' },
     ],
     repo: 'https://github.com/karn-cyber/LXOS',
@@ -449,11 +449,19 @@ export const PRODUCTS = [
     category: 'Competition intelligence',
     tags: ['Web app', 'Next.js', 'Brief analysis', 'Mock judging', 'Prep planning'],
     body:
-      'It reads the brief of the competition you are entering and turns it into a plan you can follow — day by day, from today to the deadline, sized to your team and your week. A mock judge puts the hard questions to you while you can still fix the answer, and a progress read shows what is still missing before the deadline decides for you. It works on any competition, including one it has never listed.',
+      'Reads a competition’s brief and turns it into a day-by-day plan sized to your team and deadline, drills you with mock-judge questions while there is still time to fix the answer, and tracks what is still missing before the clock decides for you — on any competition, listed or not.',
     tagline: 'Know how you’ll be judged.',
     site: 'https://competeiq-xpzw.vercel.app/',
     shot: '/products/competeiq-shot',
     shotAlt: 'The CompeteIQ landing page — “Know how you’ll be judged”',
+    // Built by Puneet Kathuria. No photo file supplied yet — add one to
+    // public/people/ (matching the other builder entries) once available.
+    builder: {
+      name: 'Puneet Kathuria',
+      role: 'Built CompeteIQ',
+      photo: '/people/puneet-kathuria',
+      href: 'https://www.linkedin.com/in/puneet-kathuria-33a296220/',
+    },
     build: {
       stack: 'Next.js, prerendered and served on Vercel · Google sign-in',
       notes: [
