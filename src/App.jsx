@@ -82,6 +82,34 @@ function BuildNotes({ build, tone = '' }) {
   )
 }
 
+/**
+ * Who built a product, credited on the product. `href` is that person's
+ * LinkedIn, so the chip carries the LinkedIn mark rather than a bare arrow —
+ * the link says where it goes before you click it.
+ */
+function Builder({ builder }) {
+  return (
+    <a
+      className="builder"
+      href={builder.href}
+      target="_blank"
+      rel="noreferrer noopener"
+      aria-label={`${builder.name} on LinkedIn`}
+    >
+      <span className="builder__avatar">
+        <Pic src={builder.photo} alt={builder.name} />
+      </span>
+      <span className="builder__who">
+        <span className="builder__name">{builder.name}</span>
+        <span className="builder__role">{builder.role}</span>
+      </span>
+      <span className="builder__li" aria-hidden="true">
+        <LinkedInIcon />
+      </span>
+    </a>
+  )
+}
+
 /** Social proof directly under the hero: the Vice Chancellor, on the record. */
 function FeaturedQuote() {
   return (
@@ -148,17 +176,27 @@ function Positioning() {
         </Reveal>
 
         <Reveal className="learner" delay={120}>
-          <figure className="learner__figure">
-            <Pic src={POSITIONING.learnerPhoto} alt={POSITIONING.learnerPhotoAlt} />
-            {POSITIONING.learnerPhotoCaption && (
-              <figcaption className="learner__where">{POSITIONING.learnerPhotoCaption}</figcaption>
-            )}
-          </figure>
+          {/* Two members, side by side across the top of the card. */}
+          <div className="learner__figures">
+            {POSITIONING.learnerPhotos.map((photo) => (
+              <figure className="learner__figure" key={photo.src}>
+                <Pic src={photo.src} alt={photo.alt} />
+                {photo.caption && <figcaption className="learner__where">{photo.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
           <div className="learner__copy">
             <h3 className="h3 learner__title">{POSITIONING.learnerTitle}</h3>
-            <p className="body" style={{ margin: 0 }}>
-              {POSITIONING.learner}
-            </p>
+            {/* One want per line, verb in bold — it read as a single 60-word
+                paragraph before, which is not how anyone scans a page. */}
+            <ul className="wants" role="list">
+              {POSITIONING.learnerPoints.map((point) => (
+                <li className="want" key={point.lead}>
+                  <strong className="want__lead">{point.lead}</strong>{' '}
+                  <span className="want__text">{point.text}</span>
+                </li>
+              ))}
+            </ul>
             <p className="learner__kicker">{POSITIONING.kicker}</p>
           </div>
         </Reveal>
@@ -506,17 +544,7 @@ function Flagship({ p }) {
               </div>
             )}
 
-            {p.builder && (
-              <a className="builder" href={p.builder.href} target="_blank" rel="noreferrer noopener">
-                <span className="builder__avatar">
-                  <Pic src={p.builder.photo} alt={p.builder.name} />
-                </span>
-                <span>
-                  <span className="builder__name">{p.builder.name}</span>
-                  <span className="builder__role">{p.builder.role}</span>
-                </span>
-              </a>
-            )}
+            {p.builder && <Builder builder={p.builder} />}
 
             <div className="product__links">
               {p.site && (
@@ -628,6 +656,7 @@ function Products() {
               </div>
               <p className="product__body">{p.body}</p>
               {p.tagline && <p className="product__tagline">{p.tagline}</p>}
+              {p.builder && <Builder builder={p.builder} />}
               <Tags items={p.tags} />
               <div className="product__foot">
                 <span className="product__meta">
@@ -665,9 +694,77 @@ function Products() {
   )
 }
 
+/** Distinct values of one field, in the order the data lists them. */
+const distinct = (items, key) => [...new Set(items.map((i) => i[key]).filter(Boolean))]
+
+/**
+ * A row of filter chips. `value` is the current selection; the first chip is
+ * always the "everything" option, so there is no state in which nothing shows.
+ * Buttons rather than links: this changes what is on screen, it does not
+ * navigate, and `aria-pressed` says which one is on.
+ */
+function FilterRow({ label, options, value, onChange, counts }) {
+  return (
+    <div className="filters__row">
+      <span className="filters__label">{label}</span>
+      <ul className="filters__list" role="list">
+        {options.map((option) => {
+          const n = counts?.[option]
+          // A chip that would return nothing is disabled rather than hidden, so
+          // the row does not reflow every time the other axis changes.
+          const dead = counts != null && !n && option !== value
+          return (
+            <li key={option}>
+              <button
+                type="button"
+                className="chip"
+                data-on={option === value}
+                aria-pressed={option === value}
+                disabled={dead}
+                onClick={() => onChange(option)}
+              >
+                {option}
+                {n != null && <span className="chip__n">{n}</span>}
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
+const ALL = 'All'
+
 function Blogs() {
-  const cards = BLOGS.filter((b) => b.card)
-  const rows = BLOGS.filter((b) => !b.card)
+  // Two axes, because the pieces differ on two axes: what kind of piece it is,
+  // and what sector it is about.
+  const [kind, setKind] = useState(ALL)
+  const [category, setCategory] = useState(ALL)
+
+  const kinds = [ALL, ...distinct(BLOGS, 'kind')]
+  const categories = [ALL, ...distinct(BLOGS, 'category').sort()]
+
+  // Each axis counts against the *other* axis's current selection, so a chip
+  // never offers a combination that would come back empty.
+  const byKind = kind === ALL ? BLOGS : BLOGS.filter((b) => b.kind === kind)
+  const byCategory = category === ALL ? BLOGS : BLOGS.filter((b) => b.category === category)
+  const count = (items, key) =>
+    Object.fromEntries([
+      [ALL, items.length],
+      ...distinct(items, key).map((v) => [v, items.filter((i) => i[key] === v).length]),
+    ])
+
+  const shown = byKind.filter((b) => category === ALL || b.category === category)
+  const cards = shown.filter((b) => b.card)
+  const rows = shown.filter((b) => !b.card)
+  const filtered = kind !== ALL || category !== ALL
+
+  const clear = () => {
+    setKind(ALL)
+    setCategory(ALL)
+  }
+
   return (
     <section className="section section--blush" id="blogs">
       <div className="shell">
@@ -679,7 +776,33 @@ function Blogs() {
           </p>
         </SectionHead>
 
-        {/* Six pieces as cards, three across. */}
+        <div className="filters">
+          <FilterRow
+            label="Type"
+            options={kinds}
+            value={kind}
+            onChange={setKind}
+            counts={count(byCategory, 'kind')}
+          />
+          <FilterRow
+            label="Category"
+            options={categories}
+            value={category}
+            onChange={setCategory}
+            counts={count(byKind, 'category')}
+          />
+          <p className="filters__state" role="status">
+            {shown.length} of {BLOGS.length} pieces
+            {filtered && (
+              <button type="button" className="filters__clear" onClick={clear}>
+                Clear filters
+              </button>
+            )}
+          </p>
+        </div>
+
+        {/* Cards, three across. */}
+        {cards.length > 0 && (
         <Stagger className="blogs" step={55}>
           {cards.map((b) => (
             <Reveal
@@ -709,10 +832,14 @@ function Blogs() {
             </Reveal>
           ))}
         </Stagger>
+        )}
 
         {/* The rest as a vertical list. Same links, less furniture. */}
+        {rows.length > 0 && (
         <div className="notes">
-          <p className="eyebrow notes__head">More field notes</p>
+          <p className="eyebrow notes__head">
+            {cards.length > 0 ? 'More field notes' : 'Field notes'}
+          </p>
           <ul className="notes__list" role="list">
             {rows.map((b) => (
               <li key={b.title}>
@@ -731,6 +858,16 @@ function Blogs() {
             ))}
           </ul>
         </div>
+        )}
+
+        {shown.length === 0 && (
+          <p className="filters__empty">
+            Nothing published under that combination yet.{' '}
+            <button type="button" className="filters__clear" onClick={clear}>
+              Show everything
+            </button>
+          </p>
+        )}
       </div>
     </section>
   )

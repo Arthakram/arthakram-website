@@ -106,6 +106,9 @@ export function SocialRow({ items, className = '' }) {
               target="_blank"
               rel="noreferrer noopener"
               title={`${s.label} — ${s.handle}`}
+              /* The label is hidden by CSS in the inline row and on small
+                 screens, so the accessible name cannot depend on it. */
+              aria-label={`${s.label} — ${s.handle}`}
             >
               <span className="social__chip">
                 <Icon />

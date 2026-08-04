@@ -67,13 +67,47 @@ export const POSITIONING = {
     "If building products and solving real business problems excites you, you're in the right place.",
   body: 'At Arthakram we study products, take them apart, and build the strategy back up from first principles. Then we ship: our own products, and the mandates clients bring us.',
   learnerTitle: 'The ideal learner',
-  // Supplied by the club, August 2026. Cropped to 4:5 with headroom above the
-  // head so the frame never crops a face a second time.
-  learnerPhoto: '/work/ideal-learner',
-  learnerPhotoAlt: 'An Arthakram member at IIT Roorkee, dressed for a competition round',
-  learnerPhotoCaption: 'At IIT Roorkee',
-  learner:
-    'You want to decode how Blinkit scaled overnight, how Notion became a cult product, or how Meesho cracked tier-2 India. You want to compete at IITs and top B-schools and actually win. You want to work on live consulting projects with real companies, learn from BCG and McKinsey consultants, and build a portfolio that makes you unforgettable.',
+  // Both supplied by the club — the first in August 2026, the second on 2 Aug
+  // 2026. Each cropped to 4:5 with headroom above the head so the frame never
+  // crops a face a second time. Two members rather than one, at the club's
+  // request. Both captions were supplied by the club and name the campus that
+  // member competed at, not necessarily where the frame itself was shot.
+  learnerPhotos: [
+    {
+      src: '/work/ideal-learner',
+      alt: 'An Arthakram member at IIT Roorkee, dressed for a competition round',
+      caption: 'At IIT Roorkee',
+    },
+    {
+      src: '/work/ideal-learner-male',
+      alt: 'An Arthakram member who competed at BITS Pilani, Pilani',
+      caption: 'At BITS Pilani, Pilani',
+    },
+  ],
+  /**
+   * The wants the brochure lists, broken into one line each and framed as a
+   * condition the reader can answer yes or no to — the section is a self-test,
+   * so each line asks rather than asserts. It ran as a single 60-word paragraph
+   * before, which nobody reads standing up.
+   *
+   * The brochure's fourth line ("build a portfolio that makes you
+   * unforgettable") is deliberately dropped: it is the only one of the four
+   * that describes an outcome rather than something you would want to do.
+   */
+  learnerPoints: [
+    {
+      lead: 'If you like decoding',
+      text: 'how Blinkit scaled overnight, how Notion became a cult product, how Meesho cracked tier-2 India',
+    },
+    {
+      lead: 'If you want to compete',
+      text: 'at IITs and top B-schools and actually win, not just attend',
+    },
+    {
+      lead: 'If you want live consulting projects',
+      text: 'with real companies, and mentors who came out of BCG and McKinsey',
+    },
+  ],
   kicker: 'If your instinct says "Let\'s figure out how this works," welcome to Arthakram.',
 }
 
@@ -179,32 +213,42 @@ export const WORK_ACTIVE = [
  * typeface instead, because an invented mark is worse than a wordmark.
  */
 export const CLIENTS = [
+  // Ordered at the club's request: government and public-sector bodies lead the
+  // wall, then education, then the rest. Within each block the order is the
+  // engagement's own weight, not alphabetical.
+  //
   // `square` marks a mark that is roughly square rather than a wide wordmark,
   // so it can be set taller and still read at the same optical weight.
   // `status` is only set where the relationship is not yet a delivered or
   // running engagement — the tile then says so on its face.
-  { name: 'Apollo MedSkills', logo: '/logos/apollo-medskills.png', square: true },
-  { name: 'Government of Lakshadweep', logo: '/logos/lakshadweep-tourism.png', square: true },
-  { name: 'Government of Punjab', logo: '/logos/client-punjab.png', square: true },
-  { name: 'Fresheria', logo: '/logos/client-fresheria.png', square: true },
-  { name: 'Scaler', logo: '/logos/client-scaler.png' },
-  { name: 'Wiom', logo: '/logos/client-wiom.png' },
-  { name: 'Cintana Education', logo: '/logos/client-cintana.png', square: true },
-  { name: 'Arizona State University', logo: '/logos/client-asu.png' },
-  // Mark taken from the school's own site. The club supplied the relationship.
-  { name: 'Newton School', logo: '/logos/client-newton.png' },
-  // allendigital.in no longer resolves; mark taken from ALLEN Digital's own
-  // company profile on theorg.com, supplied by the club.
-  { name: 'Allen Digital', logo: '/logos/client-allen.png', square: true },
-  // Velectron Labs has no site of its own; mark taken from the Telangana
-  // government's RICH programme page, which lists it as a portfolio company.
-  { name: 'Velectron Labs', logo: '/logos/client-velectron.png' },
+
+  // --- government and public sector ---
   // Included at the club's instruction, unlabelled at the club's instruction.
   // For the record: the club's own August 2026 update describes this as an
   // exploratory visit to the ISRO incubation office rather than a signed
   // engagement. The club owns that call; this comment exists so nobody later
   // mistakes the tile for evidence of a delivered mandate.
   { name: 'ISRO', logo: '/logos/client-isro.png', square: true },
+  { name: 'Government of Lakshadweep', logo: '/logos/lakshadweep-tourism.png', square: true },
+  { name: 'Government of Punjab', logo: '/logos/client-punjab.png', square: true },
+
+  // --- healthcare and education ---
+  { name: 'Apollo MedSkills', logo: '/logos/apollo-medskills.png', square: true },
+  { name: 'Arizona State University', logo: '/logos/client-asu.png' },
+  { name: 'Cintana Education', logo: '/logos/client-cintana.png', square: true },
+  { name: 'Scaler', logo: '/logos/client-scaler.png' },
+  // Mark taken from the school's own site. The club supplied the relationship.
+  { name: 'Newton School', logo: '/logos/client-newton.png' },
+  // allendigital.in no longer resolves; mark taken from ALLEN Digital's own
+  // company profile on theorg.com, supplied by the club.
+  { name: 'Allen Digital', logo: '/logos/client-allen.png', square: true },
+
+  // --- companies ---
+  { name: 'Wiom', logo: '/logos/client-wiom.png' },
+  { name: 'Fresheria', logo: '/logos/client-fresheria.png', square: true },
+  // Velectron Labs has no site of its own; mark taken from the Telangana
+  // government's RICH programme page, which lists it as a portfolio company.
+  { name: 'Velectron Labs', logo: '/logos/client-velectron.png' },
 ]
 
 // p6 — products the club has broken down. Order and identity taken from the
@@ -298,7 +342,8 @@ export const PRODUCTS = [
       { src: '/products/lxos-clans', alt: 'LXOS clan leaderboard with points and budgets' },
       { src: '/products/lxos-analytics', alt: 'LXOS analytics view' },
     ],
-    // Repository owner, so the credit is a matter of record.
+    // Repository owner, so the credit is a matter of record. `href` is a
+    // LinkedIn profile, which is why the credit carries the LinkedIn mark.
     builder: {
       name: 'Neelanshu Karn',
       role: 'Built LXOS',
@@ -358,6 +403,14 @@ export const PRODUCTS = [
     site: 'https://arth-website.vercel.app',
     shot: '/products/arth-shot',
     shotAlt: 'The ARTH tax journey screen',
+    // Repository owner, so the credit is a matter of record. Photograph
+    // supplied by him on 23 June 2026, cropped square for the avatar.
+    builder: {
+      name: 'Rishav Dewan',
+      role: 'Built ARTH',
+      photo: '/people/rishav-dewan-portrait',
+      href: 'https://www.linkedin.com/in/rishav-dewan',
+    },
     build: {
       stack: 'Flutter · Riverpod · GoRouter · Fastify on Node and TypeScript · PostgreSQL-compatible CockroachDB · FCM',
       notes: [
@@ -376,35 +429,41 @@ export const PRODUCTS = [
       ],
     },
   },
+  /**
+   * CompeteIQ. Unlike the other two this one has no public repository, so every
+   * line below is read off the live product at competeiq-xpzw.vercel.app —
+   * headline copy, the three things it produces, and the three-step setup, all
+   * quoted or tightened from the page's own words. The framework is read from
+   * the response headers the deployment sends (`server: Vercel`,
+   * `x-nextjs-prerender`), not assumed. Where the product does not say, this
+   * entry does not either: there is no test or delivery note, because there is
+   * nothing published to read one off.
+   */
   {
-    id: 'gitrescue',
-    name: 'GitRescue',
-    tag: 'Git without the panic',
+    id: 'competeiq',
+    name: 'CompeteIQ',
+    tag: 'Competition discovery & winning intelligence',
     mark: null,
-    lang: 'TypeScript · VS Code',
-    status: 'On the VS Code Marketplace',
-    category: 'Developer tools',
-    tags: ['VS Code extension', 'TypeScript', 'Git', 'Deterministic routing', 'Safety rails'],
+    lang: 'Next.js',
+    status: 'Live, free to start',
+    category: 'Competition intelligence',
+    tags: ['Web app', 'Next.js', 'Brief analysis', 'Mock judging', 'Prep planning'],
     body:
-      'A VS Code and Cursor companion for people who use Git without wanting to memorise it. It treats detached HEAD, mid-rebase, diverged branches and overwrite warnings as product states rather than puzzles: it detects the state, explains the risk in plain English, and routes to a tested handler.',
-    repo: 'https://github.com/rish106-hub/gitdoc',
-    site: 'https://marketplace.visualstudio.com/items?itemName=rish106-hub.git-rescue',
-    shot: '/products/gitrescue-shot',
-    shotAlt: 'The GitRescue VS Code Marketplace banner',
+      'It reads the brief of the competition you are entering and turns it into a plan you can follow — day by day, from today to the deadline, sized to your team and your week. A mock judge puts the hard questions to you while you can still fix the answer, and a progress read shows what is still missing before the deadline decides for you. It works on any competition, including one it has never listed.',
+    tagline: 'Know how you’ll be judged.',
+    site: 'https://competeiq-xpzw.vercel.app/',
+    shot: '/products/competeiq-shot',
+    shotAlt: 'The CompeteIQ landing page — “Know how you’ll be judged”',
     build: {
-      stack: 'TypeScript · VS Code extension API · execFile-only Git access · unit, real-git and headless integration tests',
+      stack: 'Next.js, prerendered and served on Vercel · Google sign-in',
       notes: [
         {
           label: 'Shape',
-          text: 'Ten audited handlers behind one interface, covering detached HEAD through force push. A filesystem watcher with debounce and a re-entrancy guard drives detection, and a deterministic offline keyword classifier routes plain English to a registered handler ID.',
+          text: 'A competition link goes in, or the brief itself where the page needs a login. The app shows you what it read before anything is built on top of it. Plan, role assignments and mock judging then sit in one workspace that remembers where you stopped.',
         },
         {
           label: 'Calls we made',
-          text: 'It does not generate Git commands with a model — the router can only reach handlers that already exist. Destructive fixes ask twice and show the exact command first. Every Git call goes through execFile with an argument array, never a shell string. The activity log stays on the machine.',
-        },
-        {
-          label: 'Tests',
-          text: 'Real-git tests spawn actual temporary repositories and assert detection against real .git state; integration tests launch a headless extension host; every error-map handler ID is integrity-checked against the handler registry.',
+          text: 'Listings go stale, so the deadline, prize and team size stay editable — the entrant gets the last word over whatever was scraped. Every task in a plan has to trace back to something the brief actually rewards, rather than being general advice that would fit any competition.',
         },
       ],
     },
@@ -603,7 +662,12 @@ export const MENTORS = [
     // Square headshot rather than a background-removed cutout, so it is framed
     // as a photograph instead of being bottom-anchored on the gradient.
     fit: 'photo',
-    company: { name: 'AI Architect', logo: '/logos/mentor-sahil.png' },
+    // No organisation mark. The file previously shipped here was the IIT Indore
+    // emblem sitting under the label "AI Architect" — an institution's crest
+    // standing in for a job title, which is not a company mark and reads as a
+    // claim nobody made. Removed with the file. Send the real employer and we
+    // will set it; until then the role line carries the role alone.
+    company: null,
     href: 'https://in.linkedin.com/in/sahil-agarwalaiarchitect',
     body:
       'Works with the club on where machine learning genuinely belongs in a product and where it is an expensive way to avoid a decision — architecture, evaluation, and the difference between a demo that impresses a room and a system that survives production.',

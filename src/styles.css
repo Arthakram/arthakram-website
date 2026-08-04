@@ -35,7 +35,10 @@
 
   --gut: clamp(1.25rem, 4vw, 2.5rem);
   --shell: 1240px;
-  --section-y: clamp(3.25rem, 6vw, 5.75rem);
+  /* Applied to both edges of every section, so this is half the gap between two
+     of them. At 5.75rem the seam between two Paper sections ran to 184px, which
+     read as the page having stopped. */
+  --section-y: clamp(2.25rem, 3.6vw, 3.5rem);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -192,6 +195,22 @@ h4 {
 
 .section--blush {
   background: var(--blush);
+}
+
+/* Where two sections share a background the seam has nothing to read against,
+   so a shell-width hairline marks it. Sections that bring their own field —
+   Blush, Ink, the Ember closer — do not need one and do not get one. */
+.section:not(.section--blush):not(.section--ink):not(.closer)
+  + .section:not(.section--blush):not(.section--ink):not(.closer)::before,
+.section--blush + .section--blush::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100% - 2 * var(--gut), var(--shell));
+  height: 1px;
+  background: var(--peach);
+  content: '';
+  transform: translateX(-50%);
 }
 
 .section-head {
@@ -918,19 +937,23 @@ h4 {
   opacity: 0.55;
 }
 
+/* `align-items: center` matters here. The learner card is much taller than the
+   copy beside it, and with the default `stretch` the left column pinned itself
+   to the top and left a column of dead Paper under the capability chips. */
 .positioning__grid {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
   grid-template-columns: 1fr;
 }
 
-/* The learner card carries a photograph now, so it takes the wider share —
-   otherwise the copy beside the portrait falls under a readable measure. */
+/* The learner card carries two photographs now, so it takes the wider share —
+   otherwise the copy under the portraits falls under a readable measure. */
 @media (min-width: 940px) {
   .positioning__grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   }
 }
 
@@ -944,8 +967,18 @@ h4 {
   grid-template-columns: 1fr;
 }
 
-/* Photograph above the copy on narrow screens, beside it once there is room.
-   The frame matches the 4:5 the file is cropped to, so no face is cropped twice. */
+/* Two members, side by side across the top of the card. Two portraits of the
+   same club need the same frame, so both sit in one 1px-gapped pair rather than
+   one being the hero and the other an inset. */
+.learner__figures {
+  display: grid;
+  gap: 1px;
+  background: var(--blush);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* The frame matches the 4:5 both files are cropped to, so no face is cropped
+   twice. */
 .learner__figure {
   position: relative;
   margin: 0;
@@ -971,36 +1004,71 @@ h4 {
   text-transform: uppercase;
 }
 
+/* Square, not the 4:5 the files are cropped to. Two 4:5 frames side by side made
+   a block half the card tall, which pushed the copy down and left the second
+   portrait sitting over dead space. A square keeps both faces whole — the crop
+   comes off the bottom of each frame — and the copy starts right under them. */
 .learner__figure img {
   width: 100%;
   height: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: 50% 22%;
+  object-position: 50% 14%;
 }
 
 .learner__copy {
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-@media (min-width: 560px) {
-  .learner {
-    align-items: stretch;
-    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
-  }
-  .learner__figure img {
-    aspect-ratio: auto;
-    min-height: 100%;
-  }
+  padding: clamp(1.35rem, 2.6vw, 1.9rem) clamp(1.5rem, 3vw, 2.25rem)
+    clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .learner__title {
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+/* One want per line. The verb carries the bold, the rest stays regular, so the
+   four lines can be read down the left edge without reading any of them. */
+.wants {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The bullet is absolute rather than a grid or flex cell so the bold lead and
+   the rest of the line stay one flowing paragraph instead of two columns. */
+.want {
+  position: relative;
+  padding: 0.7rem 0 0 1.15rem;
+  border-top: 1px solid var(--blush);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.want::before {
+  position: absolute;
+  top: 1.28rem;
+  left: 0;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--ember);
+  content: '';
+}
+
+.want__lead {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.012em;
+}
+
+.want__text {
+  color: var(--graphite);
 }
 
 .learner__kicker {
-  margin: 1.5rem 0 0;
-  padding-top: 1.25rem;
+  margin: 1rem 0 0;
+  padding-top: 1rem;
   border-top: 1px solid var(--blush);
   color: var(--ink);
   font-weight: 700;
@@ -1154,16 +1222,25 @@ h4 {
 /* products                                                                   */
 /* -------------------------------------------------------------------------- */
 
+/* `align-items: start` is load-bearing. Each card carries a build-notes
+   <details>; with the default `stretch`, opening one card's notes grew the row
+   and its neighbour stretched to match, and because the card's foot is pushed
+   down with `margin-top: auto` the extra height landed as a block of white
+   above that foot. Cards now size to their own content. */
 .products {
   display: grid;
+  align-items: start;
   gap: clamp(1rem, 2vw, 1.5rem);
-  grid-template-columns: 1fr;
+  /* minmax(0, 1fr), not 1fr: a bare 1fr track takes its floor from the card's
+     min-content, so one long product name plus a long category badge pushed the
+     grid wider than the shell and the page scrolled sideways. */
+  grid-template-columns: minmax(0, 1fr);
   margin-top: clamp(1rem, 2vw, 1.5rem);
 }
 
 @media (min-width: 720px) {
   .products {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1251,21 +1328,56 @@ h4 {
   object-position: top center;
 }
 
-/* Builder credit on the featured card */
+/* Builder credit. Sits on the Ember flagship panel and on the white grid cards,
+   so the surface is a tint of Paper either way and the type stays Ink. */
 .builder {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 0.7rem;
   margin-top: 1.25rem;
-  padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.5rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--paper) 92%, transparent);
   transition: transform 0.3s var(--ease), background 0.3s var(--ease);
 }
 
+/* On a white card, Paper at 92% is almost the card itself, so the credit needs
+   its own edge to read as a chip. */
+.product .builder {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--graphite) 12%, transparent);
+}
+
 .builder:hover {
   background: var(--paper);
   transform: translateY(-2px);
+}
+
+.product .builder:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--graphite) 26%, transparent);
+}
+
+.builder__who {
+  display: grid;
+}
+
+/* The link goes to LinkedIn, so it says LinkedIn. Platform blue with a white
+   glyph, matching the social chips in the hero and footer. */
+.builder__li {
+  display: grid;
+  flex-shrink: 0;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: #0a66c2;
+  color: #fff;
+  place-items: center;
+}
+
+.builder__li svg {
+  width: 0.85rem;
+  height: 0.85rem;
 }
 
 .builder__avatar {
@@ -1301,17 +1413,21 @@ h4 {
   opacity: 0.85;
 }
 
+/* Wraps, so a long product name and a long category badge stack rather than
+   fighting each other for a single line. */
 .product__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.6rem 1rem;
   margin-bottom: 1rem;
 }
 
 .product__idline {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: 0.85rem;
 }
 
@@ -2026,6 +2142,127 @@ h4 {
   }
 }
 
+/* -------------------------------------------------------------------------- */
+/* blog filters — two axes: what kind of piece, and what sector                */
+/* -------------------------------------------------------------------------- */
+
+.filters {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+  padding: clamp(1rem, 2vw, 1.35rem) clamp(1rem, 2vw, 1.5rem);
+  border-radius: var(--r-card);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.9rem;
+}
+
+.filters__label {
+  flex-shrink: 0;
+  min-width: 4.5rem;
+  color: var(--ember);
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 2.1;
+  text-transform: uppercase;
+}
+
+.filters__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Same shape as the tag chip, because it labels the same thing — but it is a
+   button, so it takes a hover, a pressed state and a disabled state. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36em 0.72em;
+  border: 1px solid color-mix(in srgb, var(--graphite) 20%, transparent);
+  border-radius: var(--r-badge);
+  background: none;
+  color: var(--graphite);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease),
+    color 0.2s var(--ease);
+  white-space: nowrap;
+}
+
+.chip:hover:not(:disabled) {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Ember fill with Ink text, per the contrast table — never white on Ember. */
+.chip[data-on='true'] {
+  border-color: var(--ember);
+  background: var(--ember);
+  color: var(--ink);
+}
+
+.chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.32;
+}
+
+.chip__n {
+  color: inherit;
+  font-size: 0.5625rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  opacity: 0.65;
+}
+
+.filters__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  margin: 0.15rem 0 0;
+  color: var(--graphite);
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.filters__clear {
+  padding: 0;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.filters__clear:hover {
+  color: var(--ember);
+}
+
+.filters__empty {
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--r-card);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
 /* Sector the piece is about, above its headline. */
 .post__cat {
   margin: 0 0 0.5rem;
@@ -2505,15 +2742,20 @@ h4 {
   gap: 0.6rem;
 }
 
-/* The organisation's own mark, on a light chip so a dark logo still reads. */
+/* The organisation's own mark, on a plate rather than a chip. At 2.35rem with
+   0.3rem of padding these marks had roughly 28px to work in, which turned a
+   government emblem and a school crest to mud; the plate is wider than it is
+   tall because most of them are wordmarks. Pure white, not tinted Paper: two of
+   these files carry a baked white background, and a tinted plate would show it
+   as a rectangle. */
 .mrow__mark {
   display: grid;
   flex-shrink: 0;
-  width: 2.35rem;
-  height: 2.35rem;
-  padding: 0.3rem;
-  border-radius: 0.55rem;
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  width: 4rem;
+  height: 3rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.6rem;
+  background: var(--white);
   place-items: center;
 }
 

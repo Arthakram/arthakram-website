@@ -117,28 +117,63 @@ delivery as compact cards, then a wall of the organisations members have worked
 with. The wall is not its own section, by request — it is proof attached to the
 work.
 
+**Positioning / the ideal learner** is a two-column block. The card carries two
+member photographs side by side in square frames, then the wants as three
+one-line conditions with the "If you…" clause in bold, then the kicker. The
+brochure's fourth want ("build a portfolio that makes you unforgettable") is
+dropped on purpose — it is an outcome, not something you would want to do. The
+grid is `align-items: center`, because the card is much taller than the copy
+beside it and the default `stretch` left a column of dead Paper under the
+capability chips.
+
 **Products** leads with LXOS as a full flagship block: an Ember headline panel
 (dashboard screenshot, three-shot strip, endorsements, builder credit for
 Neelanshu Karn, who owns the repository) and then, on Paper below it, the nine
 modules that ship in it and the four-role permission matrix — both read off the
-repository's README. ARTH and GitRescue follow in a grid. LeadLine and Voca are
-intentionally excluded from the public product list.
+repository's README. **ARTH and CompeteIQ** follow in a grid. LeadLine and Voca
+are intentionally excluded from the public product list.
+
+Products that name a builder carry the credit as a chip: photograph, name, what
+they built, and the LinkedIn mark, because the link goes to LinkedIn. LXOS
+credits Neelanshu Karn, ARTH credits Rishav Dewan. CompeteIQ names nobody, as
+nothing published says who built it beyond "Rishihood Innovation Club".
+
+The products grid is `align-items: start`. That is load-bearing: each card holds
+a build-notes `<details>`, and under the default `stretch`, opening one card's
+notes grew the row and its neighbour stretched to match — which, because the
+card foot is pushed down with `margin-top: auto`, landed as a block of white
+above that foot. Its tracks are `minmax(0, 1fr)` rather than `1fr` for the same
+class of reason: a bare `1fr` takes its floor from the card's min-content, and a
+long product name beside a long category badge scrolled the page sideways.
 
 **Build notes** hang off every product as a collapsed `<details>` panel: stack,
 shape, decisions taken, what is still open. Sources are each repository's own
 README, architecture block and CI config — `karn-cyber/LXOS`,
-`rish106-hub/ARTH`, `rish106-hub/gitdoc`. Nothing in a build note is inferred.
+`rish106-hub/ARTH`. Nothing in a build note is inferred. **CompeteIQ has no
+public repository**, so its note is read off the live product's own copy plus the
+framework its deployment reports in response headers (`server: Vercel`,
+`x-nextjs-prerender`), and it carries no tests or delivery line because there is
+nothing published to read one off.
 
-**Blogs** (formerly "Writing") shows six pieces as cards — the five Medium
-breakdowns plus the strongest LinkedIn field note — and the remaining three
-field notes as a vertical list. Products and blogs both carry a category and
-tags.
+**Blogs** (formerly "Writing") shows cards for the pieces marked `card: true` —
+the five Medium breakdowns plus the strongest LinkedIn field note — and the rest
+as a vertical list. Above them are **filters on two axes**: type (breakdown /
+field note) and category (the sector). Each axis counts against the other axis's
+current selection, and a chip that would return nothing is disabled rather than
+hidden, so the row does not reflow and an empty result is unreachable by
+clicking. Both chip rows are derived from `BLOGS`, so adding a piece with a new
+category adds its chip.
 
 **Mentors** is an editorial roster: one numbered row each, a single portrait
 size, the organisation's own mark beside the role, the subject taught, and a
 profile link where one exists. Guest lecturers and standing mentors are labelled
 separately because the sources distinguish them; nothing ranks one mentor above
-another.
+another. The organisation mark sits on a white 4rem × 3rem plate — wider than
+tall, because most of these marks are wordmarks. It was a 2.35rem square chip,
+which left a government emblem and a school crest about 28px to work in and
+turned both to mud. The plate is pure white rather than tinted Paper because two
+of those files carry a baked white background that a tinted plate would show as
+a rectangle.
 
 | File | Responsibility |
 | --- | --- |
@@ -159,13 +194,32 @@ display dimensions. `public/` is ~7 MB total; photographs are lazy-loaded.
 - `public/team/` — 10 member cutouts. Each photo-to-name mapping was verified
   against the printed label under that person's card on brochure p10. All are
   padded to a uniform 4:5 canvas so the grid renders at one consistent scale.
-- `public/people/` — 3 guest lecturers (p4) and 3 university leaders (p7).
+- `public/people/` — 3 guest lecturers (p4), 3 university leaders (p7), 3 standing
+  mentors and `rishav-dewan-portrait.*` for the ARTH builder credit (supplied
+  23 Jun 2026, cropped square on the face).
+  `ankit-goswami.*` is a **second** photograph, supplied 4 Aug 2026 and cropped
+  1:1 head-and-shoulders. The first one was framed so tight that the square tile
+  cut his chin, and it could not be fixed by cropping — there were no pixels
+  above his hair or below his beard to crop to.
 - `public/logos/` — the 25 breakdown marks, cropped from the brochure's own 5×5
-  grid **in reading order**, so every label matches its mark. Plus the three
-  client logos and the Rishihood mark.
+  grid **in reading order**, so every label matches its mark. Plus the client
+  logos, the mentor organisation marks and the Rishihood mark.
+- `public/logos/mentor-*.{png,webp}` — the organisation marks in the mentor
+  roster. BCG's and Sherwood's shipped with a white background baked in and are
+  now knocked out to alpha and trimmed; Apollo MedSkills' had its "Leading the
+  Skilling Revolution" tagline cropped off, since at plate size the tagline was
+  illegible and stole height from the mark. `mentor-sahil.png` is **deleted**: it
+  was the IIT Indore emblem sitting under the label "AI Architect", i.e. an
+  institution's crest standing in for a job title.
 - `public/gallery/` — 13 competition and event photographs.
+- `public/products/competeiq-shot.*` — the CompeteIQ landing page, captured
+  headless at 1440×900 and clipped to the hero, then padded to 16:9 in the page's
+  own background colour so the frame does not cut through the next section's
+  heading.
 - `public/work/` — client engagement photography, the hero group shot, and
-  `ideal-learner.*`, supplied by the club and cropped to 4:5 with headroom.
+  `ideal-learner.*` plus `ideal-learner-male.*`, both supplied by the club and
+  cropped to 4:5 with headroom. The learner card frames them square, so the crop
+  comes off the bottom of each and both faces stay whole.
 - `public/logos/client-*.{png,webp}` — client marks, trimmed and normalised to
   112px tall. Most come from that organisation's own domain. Exceptions:
   Lakshadweep is from the brochure; the Punjab seal and the ISRO emblem are the
@@ -184,13 +238,36 @@ marquee that pauses on hover and focus, arc parallax on scroll, and card hover
 lifts. `prefers-reduced-motion: reduce` disables all of it — required by the
 brand kit.
 
+## Section rhythm
+
+`--section-y` is applied to both edges of every section, so it is **half** the
+gap between two of them. It was `clamp(3.25rem, 6vw, 5.75rem)`, which put 184px
+between two sections and read as the page having stopped; it is now
+`clamp(2.25rem, 3.6vw, 3.5rem)`, or 104px at desktop width.
+
+Where two sections share a background the seam has nothing to read against, so a
+shell-width Peach hairline marks it — Paper-to-Paper and Blush-to-Blush only.
+Sections that bring their own field (Blush against Paper, the Ink mentors band,
+the Ember closer) do not need one and do not get one.
+
 ## Verified
 
-- `npm run build` clean, no console errors.
-- No horizontal overflow and no failed images at 1440, 1280, 1024, 768, 390 and
-  360 px wide, checked with a scripted layout audit after a full-page scroll.
+- `npm run build` clean, no console errors on a full-page scroll.
+- All 126 images load; none broken.
+- No horizontal overflow at 1440, 1280, 1024, 900, 768, 430, 390 and 360 px wide,
+  checked with a scripted audit that also lists any element wider than the
+  viewport. Two real overflows were found and fixed this way, both in the
+  products grid — see the `minmax(0, 1fr)` and `.product__head` notes above.
+- Opening one product's build notes grows that card only (795px → 1218px) and
+  leaves its neighbour at 798px.
+- Blog filters: counts recompute per axis, zero-result chips disable, and the
+  card and list groups each disappear when empty rather than leaving a heading
+  over nothing.
 - Keyboard focus is visible on every interactive element; the logo wall and
-  gallery captions are reachable by tab.
+  gallery captions are reachable by tab. Filter chips are real `<button>`s with
+  `aria-pressed`, and the result count is a `role="status"` live region.
+- Social chips carry an `aria-label`, because their text label is hidden by CSS
+  below 420px and the accessible name cannot depend on it.
 
 ## Copy voice
 
@@ -237,9 +314,23 @@ nobody later reads the tile as evidence of delivered work.
 4. **LeadLine and Voca** are intentionally excluded from the public product
    list. Do not restore either without explicit approval.
 5. **Products shipped** says 10+ but only five are on the page. Send the rest.
-6. **Confirm Sahil Agarwal's title.** Recorded as "AI Architect" from the club,
-   because LinkedIn blocks automated fetching. He is a **different person** from
-   Sahil Aggarwal, CEO of Rishihood University, who appears in testimonials.
+6. **Confirm Sahil Agarwal's title, and send his employer.** The title is
+   recorded as "AI Architect" from the club, because LinkedIn blocks automated
+   fetching. He is a **different person** from Sahil Aggarwal, CEO of Rishihood
+   University, who appears in testimonials. His roster row now carries **no
+   organisation mark**: the file there was the IIT Indore emblem under the label
+   "AI Architect", which is a crest standing in for a job title. Send the real
+   employer and the mark goes back.
+7. **CompeteIQ has no public repository.** Its entry and build note come off the
+   live product's own copy plus the framework its deployment reports in response
+   headers. If a repo exists, point `repo` at it and the note can be read off the
+   README like the other two. Nobody is credited as its builder, because nothing
+   published names one beyond "Rishihood Innovation Club" — send a name and it
+   gets the same builder chip as LXOS and ARTH.
+8. **Both ideal-learner captions came from the club** and name the campus that
+   member competed at ("At IIT Roorkee", "At BITS Pilani, Pilani"), which is not
+   necessarily where the photograph was taken. Confirm before launch if that
+   distinction matters to you.
 7. **Confirm the LXOS rollout and endorsement wording.** The present wording
    names Sandeep and Soumya Aggarwal because it was supplied directly by the
    club. Confirm Sandeep's full name and title before a public launch.
