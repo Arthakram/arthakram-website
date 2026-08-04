@@ -993,6 +993,9 @@ h4 {
   position: absolute;
   bottom: 0.6rem;
   left: 0.6rem;
+  /* Stops short of the LinkedIn button in the opposite corner. On a narrow
+     phone the longest caption otherwise runs right up against it. */
+  max-width: calc(100% - 3.2rem);
   padding: 0.32em 0.62em;
   border-radius: var(--r-badge);
   background: var(--ember);
@@ -1002,6 +1005,35 @@ h4 {
   letter-spacing: 0.12em;
   line-height: 1.5;
   text-transform: uppercase;
+}
+
+/* Bottom right, diagonally opposite the where-shot caption, so the two never
+   contend for the same corner. Platform blue with a white glyph, matching the
+   builder credits and the social chips. */
+.learner__li {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #0a66c2;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+  color: #fff;
+  line-height: 0;
+  place-items: center;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.learner__li:hover {
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+  transform: translateY(-2px);
+}
+
+.learner__li svg {
+  width: 0.85rem;
+  height: 0.85rem;
 }
 
 /* Square, not the 4:5 the files are cropped to. Two 4:5 frames side by side made
@@ -1168,8 +1200,23 @@ h4 {
   font-weight: 700;
 }
 
+/* Paragraphs, not one block. The gap is tighter than the leading so the beats
+   read as one argument broken into steps rather than three separate notes. */
 .case__text {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.case__text p {
   margin: 0;
+}
+
+/* The figure or the problem, marked inside the sentence. Ink at full strength
+   against body copy that sits lower, so a scan catches it without the weight
+   turning the paragraph into a list of highlights. */
+.case__text strong {
+  color: var(--ink);
+  font-weight: 800;
 }
 
 .case__metrics {
@@ -1533,6 +1580,33 @@ h4 {
   border-radius: 50%;
   object-fit: cover;
   object-position: 50% 20%;
+}
+
+/* Only the two chips that link out get the mark, so the glyph reads as "this
+   goes to LinkedIn" rather than as decoration on the endorsement itself. */
+a.product__endorser {
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+a.product__endorser:hover {
+  border-color: color-mix(in srgb, var(--ink) 30%, transparent);
+  background: var(--paper);
+}
+
+.product__endorser-li {
+  display: grid;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #0a66c2;
+  color: #fff;
+  place-items: center;
+}
+
+.product__endorser-li svg {
+  width: 0.55rem;
+  height: 0.55rem;
 }
 
 .product__tagline {
@@ -2112,6 +2186,16 @@ h4 {
    height or they turn to mud. */
 .client-tile--sq img {
   height: clamp(44px, 5vw, 62px);
+}
+
+/* A mark whose own background is part of the mark. Left as a hard square it
+   reads as a colour swatch dropped on the wall, so the corners are rounded and
+   it is set a size down — enough to sit as a logo among marks that float on
+   white without their fill taking over the row. */
+.client-tile--fill img {
+  width: auto;
+  height: clamp(36px, 4.2vw, 50px);
+  border-radius: 8px;
 }
 
 .client-tile__word {

@@ -19,7 +19,7 @@ import {
   WORK_ACTIVE,
 } from './data'
 import { useArcParallax } from './hooks'
-import { Arrow, LinkedInIcon, Pic, Reveal, SocialRow, Stagger, Stat } from './components/Bits'
+import { Arrow, LinkedInIcon, Pic, Reveal, Rich, SocialRow, Stagger, Stat } from './components/Bits'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
 import Nav from './components/Nav'
@@ -182,6 +182,18 @@ function Positioning() {
               <figure className="learner__figure" key={photo.src}>
                 <Pic src={photo.src} alt={photo.alt} />
                 {photo.caption && <figcaption className="learner__where">{photo.caption}</figcaption>}
+                {/* Opposite corner from the caption, so neither has to move. */}
+                {photo.href && (
+                  <a
+                    className="learner__li"
+                    href={photo.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`${photo.name} on LinkedIn`}
+                  >
+                    <LinkedInIcon />
+                  </a>
+                )}
               </figure>
             ))}
           </div>
@@ -221,7 +233,14 @@ function Case({ item, flip, delay }) {
 
         <h3 className="h3 case__client">{item.client}</h3>
         <p className="case__note">{item.note}</p>
-        <p className="body case__text">{item.body}</p>
+        {/* One paragraph per beat — mandate first, then what we did about it. */}
+        <div className="case__text">
+          {item.body.map((para) => (
+            <p className="body" key={para}>
+              <Rich text={para} />
+            </p>
+          ))}
+        </div>
 
         <ul className="case__metrics" role="list">
           {item.metrics.map((m) => (
@@ -289,7 +308,12 @@ function ClientWall() {
       </div>
       <ul className="clients__wall" role="list">
         {CLIENTS.map((c) => (
-          <li className={`client-tile${c.square ? ' client-tile--sq' : ''}`} key={c.name}>
+          <li
+            className={`client-tile${c.square ? ' client-tile--sq' : ''}${
+              c.fill ? ' client-tile--fill' : ''
+            }`}
+            key={c.name}
+          >
             {c.logo ? (
               <img src={c.logo} alt={c.name} loading="lazy" />
             ) : (
@@ -534,12 +558,28 @@ function Flagship({ p }) {
               <div className="product__endorsements" aria-label="LXOS rollout endorsements">
                 <span>Campus rollout endorsed by</span>
                 <div className="product__endorser-list">
-                  {p.endorsements.map((endorser) => (
-                    <span className="product__endorser" key={endorser.name}>
-                      <img src={endorser.photo} alt={endorser.name} />
-                      {endorser.name}
-                    </span>
-                  ))}
+                  {p.endorsements.map((endorser) => {
+                    const Tag = endorser.href ? 'a' : 'span'
+                    const linkProps = endorser.href
+                      ? {
+                          href: endorser.href,
+                          target: '_blank',
+                          rel: 'noreferrer noopener',
+                          'aria-label': `${endorser.name} on LinkedIn`,
+                        }
+                      : {}
+                    return (
+                      <Tag className="product__endorser" key={endorser.name} {...linkProps}>
+                        <img src={endorser.photo} alt={endorser.name} />
+                        {endorser.name}
+                        {endorser.href && (
+                          <span className="product__endorser-li" aria-hidden="true">
+                            <LinkedInIcon />
+                          </span>
+                        )}
+                      </Tag>
+                    )
+                  })}
                 </div>
               </div>
             )}

@@ -27,7 +27,7 @@ invented — no outcomes, metrics, client names, dates or bios.
 | `medium.com/@rishavdewan10` | the five long-form breakdowns — titles, dates and URLs read off the profile |
 | `in.linkedin.com/company/arthakram` | the four field notes, and the club's own tagline |
 | Public reporting / Wikipedia | V. V. Lakshminarayana's role and Satyam history; Ankit Goswami's Expedia role |
-| Supplied directly by the club | the two hero/gallery photographs, three social URLs, "10+ products shipped", three team LinkedIn URLs, Neelanshu Karn's photograph, Sahil Agarwal's title, the LXOS campus-wide rollout and COO endorsement |
+| Supplied directly by the club | the two hero/gallery photographs, three social URLs, **all six stats-band figures** (restated August 2026, superseding the brochure's p6 counts), three team LinkedIn URLs, Neelanshu Karn's photograph, Sahil Agarwal's title, the LXOS campus-wide rollout and COO endorsement |
 
 The brochure is image-based, so each page was rendered and read individually.
 `src/data.js` is the single content file; every non-obvious value carries a
@@ -313,7 +313,10 @@ nobody later reads the tile as evidence of delivered work.
 3. **The typeface** — read the real name off the original Canva/Figma file.
 4. **LeadLine and Voca** are intentionally excluded from the public product
    list. Do not restore either without explicit approval.
-5. **Products shipped** says 10+ but only five are on the page. Send the rest.
+5. ~~**Products shipped** says 10+ but only five are on the page. Send the rest.~~
+   Closed, August 2026: the club restated the figure as **5+**, which the page
+   can now actually stand behind. All six stats were restated at the same time —
+   see the comment above `STATS` in `data.js` for the full set.
 6. **Confirm Sahil Agarwal's title, and send his employer.** The title is
    recorded as "AI Architect" from the club, because LinkedIn blocks automated
    fetching. He is a **different person** from Sahil Aggarwal, CEO of Rishihood

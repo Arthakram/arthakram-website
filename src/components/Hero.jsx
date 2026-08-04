@@ -1,14 +1,25 @@
-import { CONTACT, HERO, SOCIALS } from '../data'
+import { CONTACT, HERO, SOCIALS, STATS } from '../data'
 import { useArcParallax } from '../hooks'
 import { Arrow, Pic, SocialRow } from './Bits'
 
 // Above the fold we lead with what the club has built and delivered rather
 // than with prizes. The competition record lives in the stats band below.
+//
+// Read off STATS by label rather than restated here. These three figures were
+// hardcoded twice and had already drifted out of step with the band once, which
+// is the sort of thing a visitor spots and we do not. `as` is only a shorter
+// label for the narrow hero row; a figure whose label no longer resolves drops
+// out rather than taking the hero down with it.
 const HEADLINE_FIGURES = [
-  { value: '10+', label: 'Products shipped' },
-  { value: '4+', label: 'Client projects' },
-  { value: '30+', label: 'Products broken down' },
+  { from: 'Products shipped' },
+  { from: 'Client projects' },
+  { from: 'Product breakdowns', as: 'Products broken down' },
 ]
+  .map(({ from, as }) => {
+    const stat = STATS.find((s) => s.label === from)
+    return stat ? { value: `${stat.value}${stat.suffix}`, label: as ?? stat.label } : null
+  })
+  .filter(Boolean)
 
 /** Splits a headline line so the marker-highlight word can be wrapped. */
 function Line({ text, markWord }) {

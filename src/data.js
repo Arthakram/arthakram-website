@@ -45,19 +45,27 @@ export const FEATURED_QUOTE = {
 }
 
 /**
- * p6 — figures printed on the brochure's product-breakdown page, except
- * "Products shipped", which the club supplied directly.
+ * Every figure here was restated by the club in August 2026 and supersedes the
+ * count printed on p6 of the brochure. Five of the six moved up; "Products
+ * shipped" moved down, from the brochure's 10+ to 5+, which is the club's own
+ * correction and not a transcription slip — leave it at 5+ unless the club says
+ * otherwise. "Competitions entered" is the one figure unchanged at 50+.
+ *
+ * The hero reads its three headline figures off this array by label, so a
+ * number changed here changes both bands. Renaming a label breaks that link —
+ * see HEADLINE_FIGURES in components/Hero.jsx.
+ *
  * Ordered so the band leads with what was built and delivered. Competition
  * results are real and stay on the page, but they are the last two cells
  * rather than the headline.
  */
 export const STATS = [
-  { value: 10, suffix: '+', label: 'Products shipped' },
-  { value: 4, suffix: '+', label: 'Client projects' },
-  { value: 30, suffix: '+', label: 'Product breakdowns' },
-  { value: 7, suffix: '+', label: 'Case studies' },
+  { value: 5, suffix: '+', label: 'Products shipped' },
+  { value: 15, suffix: '+', label: 'Client projects' },
+  { value: 40, suffix: '+', label: 'Product breakdowns' },
+  { value: 10, suffix: '+', label: 'Case studies' },
   { value: 50, suffix: '+', label: 'Competitions entered' },
-  { value: 15, suffix: '+', label: 'Competitions won' },
+  { value: 20, suffix: '+', label: 'Competitions won' },
 ]
 
 // p3 — the "ideal learner" spread
@@ -75,13 +83,17 @@ export const POSITIONING = {
   learnerPhotos: [
     {
       src: '/work/ideal-learner',
-      alt: 'An Arthakram member at IIT Roorkee, dressed for a competition round',
+      alt: 'Tanishkka, an Arthakram member, at IIT Roorkee, dressed for a competition round',
       caption: 'At IIT Roorkee',
+      name: 'Tanishkka',
+      href: 'https://www.linkedin.com/in/tanishkka/',
     },
     {
       src: '/work/ideal-learner-male',
-      alt: 'An Arthakram member who competed at BITS Pilani, Pilani',
+      alt: 'Parth Sharma, an Arthakram member who competed at BITS Pilani, Pilani',
       caption: 'At BITS Pilani, Pilani',
+      name: 'Parth Sharma',
+      href: 'https://www.linkedin.com/in/parth-sharma-7a0a412b7/',
     },
   ],
   /**
@@ -111,7 +123,17 @@ export const POSITIONING = {
   kicker: 'If your instinct says "Let\'s figure out how this works," welcome to Arthakram.',
 }
 
-// p5 — "Consulting in action". Metrics quoted exactly as printed.
+/**
+ * p5 — "Consulting in action". Metrics quoted exactly as printed.
+ *
+ * `body` is an array of paragraphs, not one block. The brochure runs each
+ * engagement as a single 55-70 word paragraph, which on the page read as a wall
+ * nobody finishes: the mandate, the method and the finding all arrived in one
+ * breath. Split so the first line is the mandate and the rest is what we did
+ * about it, and `**marked**` on the problem and the figures so the load-bearing
+ * half survives a reader who only scans. No fact was added in the compression —
+ * every clause traces to the brochure's own sentence.
+ */
 export const WORK = [
   {
     id: 'apollo',
@@ -120,8 +142,10 @@ export const WORK = [
     type: 'Outreach & Digital Marketing',
     status: 'Delivered',
     note: "Arthakram's first commercial engagement",
-    body:
-      "As Arthakram's first commercial engagement, we delivered a comprehensive strategy to scale Apollo's healthcare skilling programs across North India. Our team implemented a dual-track strategy that combined technical SEO, website audits, and strategic backlink development with high-impact physical marketing campaigns and regional awareness programs.",
+    body: [
+      "Our first commercial engagement, and the mandate was reach: **scale Apollo's healthcare skilling programmes across North India**.",
+      'We ran it on two tracks at once. Online, **technical SEO, website audits and backlink development**. On the ground, **physical marketing campaigns and regional awareness programmes**.',
+    ],
     metrics: [
       { value: '+7%', label: 'Organic traffic' },
       { value: '+13%', label: 'Conversion rate' },
@@ -136,8 +160,11 @@ export const WORK = [
     type: 'Market Analysis & Strategy',
     status: 'Delivered',
     note: 'With the Deputy Collector cum CEO (DANICS)',
-    body:
-      'Working closely with the Deputy Collector cum CEO (DANICS), our team conducted a 3 week on-site feasibility study across Agatti and Amini Islands. We analyzed the shifting tourism landscape post-private acquisitions and identified a massive opportunity in the Sustainable Coir Industry, modeling a B2B supply chain with an expected 18% profit margin. We also pioneered a proposal for gamified, local-language education platforms to bypass existing language barriers.',
+    body: [
+      'A **3-week on-site feasibility study across Agatti and Amini Islands**, run with the Deputy Collector cum CEO (DANICS).',
+      '**Tourism was shifting after private acquisitions**, so we looked for the opening elsewhere and found it in coir: **a B2B supply chain modelled at an 18% expected margin**.',
+      'A second proposal came out of the same trip — **gamified, local-language education platforms**, to get past the language barrier rather than around it.',
+    ],
     metrics: [
       { value: '3 wks', label: 'On-site study' },
       { value: '18%', label: 'Expected margin' },
@@ -154,8 +181,11 @@ export const WORK = [
     type: 'Supply Chain Strategy',
     status: 'In progress',
     note: 'Nationwide E20 fuel transition',
-    body:
-      'Arthakram is advising Renewlium on the nationwide transition toward E20 Fuel production. We are conducting end-to-end supply chain analysis for Used Cooking Oil (UCO) procurement and its transesterification into high-grade biofuel. Our mandate involves evaluating the feasibility of establishing modular production plants across North-Eastern India. Developing a cost-optimization model and strategic roadmap ensures operational efficiency and commercial viability for supply to Oil Marketing Companies and private stakeholders.',
+    body: [
+      'Advising Renewlium on the **nationwide transition to E20 fuel production**.',
+      'End-to-end supply chain analysis for **used cooking oil procurement** and its transesterification into high-grade biofuel, plus **the feasibility of modular plants across North-Eastern India**.',
+      'What we hand over is a **cost-optimisation model and strategic roadmap** for supply to Oil Marketing Companies and private stakeholders.',
+    ],
     metrics: [
       { value: 'E20', label: 'Fuel mandate' },
       { value: 'NE India', label: 'Plant feasibility' },
@@ -229,16 +259,28 @@ export const CLIENTS = [
   // engagement. The club owns that call; this comment exists so nobody later
   // mistakes the tile for evidence of a delivered mandate.
   { name: 'ISRO', logo: '/logos/client-isro.png', square: true },
-  { name: 'Government of Lakshadweep', logo: '/logos/lakshadweep-tourism.png', square: true },
   { name: 'Government of Punjab', logo: '/logos/client-punjab.png', square: true },
 
-  // --- healthcare and education ---
-  { name: 'Apollo MedSkills', logo: '/logos/apollo-medskills.png', square: true },
+  // --- companies the club asked to lead the non-government half ---
+  // These three replaced the Lakshadweep Tourism mark and the Apollo MedSkills
+  // mark on the wall, at the club's instruction in August 2026. Both
+  // engagements keep their full case studies above — only the wall changed.
+  // A fourth replacement, Experiment Labs, was named and then explicitly
+  // deferred; its mark is deliberately not here yet.
+  { name: 'Scale AI', logo: '/logos/client-scale.png', square: true },
+  // The lime field is the mark, not a background we added, so this one is not
+  // trimmed to its glyph the way the others are.
+  { name: 'Handshake AI', logo: '/logos/client-handshake.png', square: true, fill: true },
+  { name: 'ETV', logo: '/logos/client-etv.png', square: true },
+
+  // --- education ---
   { name: 'Arizona State University', logo: '/logos/client-asu.png' },
-  { name: 'Cintana Education', logo: '/logos/client-cintana.png', square: true },
+  // Cintana Education was removed from the wall in August 2026 at the club's
+  // instruction: the only mark obtainable was the bare arrow device with no
+  // wordmark, which read as a clipped graphic rather than an organisation.
   { name: 'Scaler', logo: '/logos/client-scaler.png' },
-  // Mark taken from the school's own site. The club supplied the relationship.
-  { name: 'Newton School', logo: '/logos/client-newton.png' },
+  // Replaced Newton School on the wall at the club's instruction, August 2026.
+  { name: 'Almabase', logo: '/logos/client-almabase.png' },
   // allendigital.in no longer resolves; mark taken from ALLEN Digital's own
   // company profile on theorg.com, supplied by the club.
   { name: 'Allen Digital', logo: '/logos/client-allen.png', square: true },
@@ -328,9 +370,19 @@ export const PRODUCTS = [
     // Supplied by the club: campus-wide rollout across Rishihood, endorsed by
     // the COO. Rishihood runs six schools on a 25-acre Sonipat campus.
     note: 'Being implemented campus-wide across Rishihood University. Endorsed by Sandeep sir and Soumya Aggarwal.',
+    // `href` is a LinkedIn profile in both cases, which is why each chip carries
+    // the LinkedIn mark rather than a bare underline.
     endorsements: [
-      { name: 'Sandeep Sarmah', photo: '/people/sandeep-endorsement.jpg' },
-      { name: 'Soumya Aggarwal', photo: '/people/soumya-endorsement.png' },
+      {
+        name: 'Sandeep Sarmah',
+        photo: '/people/sandeep-endorsement.jpg',
+        href: 'https://in.linkedin.com/in/sandeepsarmah',
+      },
+      {
+        name: 'Soumya Aggarwal',
+        photo: '/people/soumya-endorsement.png',
+        href: 'https://in.linkedin.com/in/soumyaaggarwalrishihooduniversity',
+      },
     ],
     repo: 'https://github.com/karn-cyber/LXOS',
     site: 'https://learnerexperienceos.vercel.app/',

@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement } from 'react'
+import { Children, Fragment, cloneElement, isValidElement } from 'react'
 import { useCountUp, useReveal } from '../hooks'
 
 /** Wraps content so it fades and rises the first time it enters view. */
@@ -41,6 +41,23 @@ export function Stat({ value, suffix, label }) {
       </div>
       <div className="stat__label">{label}</div>
     </div>
+  )
+}
+
+/**
+ * Inline emphasis for copy that lives in data.js: `**like this**` becomes a
+ * <strong>. Deliberately not a markdown parser and deliberately not
+ * dangerouslySetInnerHTML — the only thing the case-study paragraphs need is to
+ * mark the figure or the problem inside a sentence, and anything more general
+ * would let arbitrary markup into copy that is meant to stay plain text.
+ */
+export function Rich({ text }) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? (
+      <strong key={i}>{part.slice(2, -2)}</strong>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    ),
   )
 }
 
