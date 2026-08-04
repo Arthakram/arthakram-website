@@ -5,4 +5,5 @@ dist/
 *.log
 handoff.md
 goal.md
-SEO-PLAYBOOK.md
+#SEO-PLAYBOOK.md
+SITE-SPLIT-PLAN.md

@@ -78,15 +78,19 @@ export default function Hero() {
             {HERO.claim}
           </p>
 
+          {/* Both actions are client actions. "Join Arthakram" used to hold the
+              second slot, which asked a prospective client to choose between
+              hiring us and applying to us. Membership is linked from its own
+              band and the footer. */}
           <div className="hero__actions hero__fade" style={{ '--rise-delay': '720ms' }}>
             <a className="btn" href="#work">
-              See the client work <Arrow />
+              View selected work <Arrow />
             </a>
             <a
               className="btn btn--ghost"
-              href={`mailto:${CONTACT.email}?subject=Membership%20enquiry`}
+              href={`mailto:${CONTACT.email}?subject=Project%20enquiry`}
             >
-              Join Arthakram
+              Discuss a project
             </a>
           </div>
 
@@ -106,14 +110,18 @@ export default function Hero() {
             labels. Keeps the small Graphite figures off the Ember arc, which
             they would otherwise fail contrast against. */}
         <div className="hero__aside hero__fade" style={{ '--rise-delay': '520ms' }}>
+          {/* A group portrait of the team held this frame. Above the fold it
+              answered "who are these people" before the page had answered "what
+              have they built", so it is now the flagship product itself. The
+              team photograph runs in the team section. */}
           <div className="hero__card">
             <figure className="hero__figure" style={{ margin: 0 }}>
               <Pic
-                src="/work/hero-team"
-                alt="The Arthakram core team, 2026 cohort"
+                src="/products/lxos-dashboard"
+                alt="The LXOS dashboard, built by Arthakram and rolling out across Rishihood University"
                 loading="eager"
               />
-              <span className="badge hero__figure-badge">{CONTACT.edition}</span>
+              <span className="badge hero__figure-badge">LXOS &middot; in rollout</span>
             </figure>
 
             <dl className="hero__meta" style={{ margin: 0 }}>
