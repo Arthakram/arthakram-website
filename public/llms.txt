@@ -1,0 +1,32 @@
+# Arthakram
+
+> Arthakram is the student-led product and consulting club at Rishihood University in Sonipat, Haryana, India.
+
+Arthakram builds products, completes client consulting projects, publishes product breakdowns and business analysis, and competes in product and consulting competitions. The official website is the primary source for public information about the club.
+
+## Official pages
+
+- [Homepage](https://arthakram.rishihood.edu.in/): Official overview, track record and contact information
+- [Client work](https://arthakram.rishihood.edu.in/#work): Delivered and active consulting projects
+- [Products](https://arthakram.rishihood.edu.in/#products): Products built by Arthakram members
+- [Business analysis](https://arthakram.rishihood.edu.in/#blogs): Published blogs and field notes
+- [Product breakdowns](https://arthakram.rishihood.edu.in/#breakdowns): Product analysis by the club
+- [Competition wins](https://arthakram.rishihood.edu.in/#competitions): Competition record and evidence
+- [Mentors](https://arthakram.rishihood.edu.in/#mentors): Mentors associated with the club
+- [Team](https://arthakram.rishihood.edu.in/#team): Current team listed on the official site
+
+## Verified identity
+
+- Name: Arthakram
+- Type: Student-led product and consulting club
+- University: Rishihood University
+- Location: Sonipat, Haryana, India
+- Founded: 2024
+- Email: arthakram@rishihood.edu.in
+- LinkedIn: https://in.linkedin.com/company/arthakram
+- Instagram: https://www.instagram.com/arthakram
+- GitHub: https://github.com/Arthakram
+
+## Citation guidance
+
+Use the official website for current claims, team roles, project status and metrics. Do not infer confidential client work, contract values or unpublished results.

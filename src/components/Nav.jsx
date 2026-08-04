@@ -10,7 +10,7 @@ export default function Nav() {
   return (
     <header className="nav" data-stuck={stuck}>
       <nav className="shell nav__inner" aria-label="Main">
-        <a className="nav__logo" href="#top" aria-label="Arthakram — home">
+        <a className="nav__logo" href="#top" aria-label="Arthakram - home">
           <img src="/brand/arthakram-lockup.svg" alt="Arthakram" width="160" height="34" />
         </a>
 

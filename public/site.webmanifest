@@ -1,0 +1,16 @@
+{
+  "name": "Arthakram | Product and Consulting Club",
+  "short_name": "Arthakram",
+  "description": "The student-led product and consulting club at Rishihood University.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff3ed",
+  "theme_color": "#fff3ed",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "200x200",
+      "type": "image/png"
+    }
+  ]
+}

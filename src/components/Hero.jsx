@@ -39,7 +39,7 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" ref={arcs}>
-      {/* Cropped arcs — giant circles bled off the edge so only an arc reads.
+      {/* Cropped arcs - giant circles bled off the edge so only an arc reads.
           They drift a little on scroll; --p is written by useArcParallax. */}
       <div
         className="arc arc--gradient hero__arc-a"
@@ -51,7 +51,7 @@ export default function Hero() {
         style={{ transform: 'translate3d(calc(var(--p, 0) * -4vw), calc(var(--p, 0) * -7vw), 0)' }}
         aria-hidden="true"
       />
-      {/* Counter-arc — thin graphite stroke sweeping against the orange mass */}
+      {/* Counter-arc - thin graphite stroke sweeping against the orange mass */}
       <div
         className="counter-arc hero__counter"
         style={{ transform: 'rotate(calc(var(--p, 0) * 14deg))' }}

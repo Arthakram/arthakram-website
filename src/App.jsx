@@ -34,7 +34,7 @@ function SectionHead({ eyebrow, title, children, id }) {
   )
 }
 
-/** Category and theme chips. Quiet by design — they label, they do not shout. */
+/** Category and theme chips. Quiet by design - they label, they do not shout. */
 function Tags({ items, className = '' }) {
   if (!items?.length) return null
   return (
@@ -50,7 +50,7 @@ function Tags({ items, className = '' }) {
 
 /**
  * Build notes for a product: how it is made, what was decided and what is
- * still open. Collapsed by default so the products section stays scannable —
+ * still open. Collapsed by default so the products section stays scannable -
  * a native <details>, so it works with keyboard and search-in-page.
  */
 function BuildNotes({ build, tone = '' }) {
@@ -84,7 +84,7 @@ function BuildNotes({ build, tone = '' }) {
 
 /**
  * Who built a product, credited on the product. `href` is that person's
- * LinkedIn, so the chip carries the LinkedIn mark rather than a bare arrow —
+ * LinkedIn, so the chip carries the LinkedIn mark rather than a bare arrow -
  * the link says where it goes before you click it.
  */
 function Builder({ builder }) {
@@ -150,6 +150,52 @@ function Stats() {
   )
 }
 
+const ENTITY_FACTS = [
+  {
+    question: 'What is Arthakram?',
+    answer:
+      "Arthakram is Rishihood University's student-led product and consulting club in Sonipat, Haryana.",
+  },
+  {
+    question: 'What does Arthakram do?',
+    answer:
+      'We build products, take on client consulting projects, publish product breakdowns and business analysis, and compete in product and consulting competitions.',
+  },
+  {
+    question: 'Can companies work with Arthakram?',
+    answer:
+      'Yes. Organizations can contact us to discuss product, market, strategy and operations projects.',
+  },
+  {
+    question: 'How can Rishihood University students join?',
+    answer:
+      'Speak to a current team member or email the club to ask about membership and the next review cycle.',
+  },
+]
+
+function EntityFacts() {
+  return (
+    <section className="section entity-facts" id="about" aria-labelledby="about-title">
+      <div className="shell">
+        <SectionHead eyebrow="About Arthakram" title="The short answer." id="about-title">
+          <p className="body">
+            Clear facts for students, organizations and anyone trying to understand what the
+            club does.
+          </p>
+        </SectionHead>
+        <dl className="entity-facts__grid">
+          {ENTITY_FACTS.map((item) => (
+            <Reveal className="entity-fact" key={item.question}>
+              <dt>{item.question}</dt>
+              <dd>{item.answer}</dd>
+            </Reveal>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
 function Positioning() {
   const arcs = useArcParallax()
   return (
@@ -199,7 +245,7 @@ function Positioning() {
           </div>
           <div className="learner__copy">
             <h3 className="h3 learner__title">{POSITIONING.learnerTitle}</h3>
-            {/* One want per line, verb in bold — it read as a single 60-word
+            {/* One want per line, verb in bold - it read as a single 60-word
                 paragraph before, which is not how anyone scans a page. */}
             <ul className="wants" role="list">
               {POSITIONING.learnerPoints.map((point) => (
@@ -233,7 +279,7 @@ function Case({ item, flip, delay }) {
 
         <h3 className="h3 case__client">{item.client}</h3>
         <p className="case__note">{item.note}</p>
-        {/* One paragraph per beat — mandate first, then what we did about it. */}
+        {/* One paragraph per beat - mandate first, then what we did about it. */}
         <div className="case__text">
           {item.body.map((para) => (
             <p className="body" key={para}>
@@ -262,12 +308,12 @@ function Case({ item, flip, delay }) {
   )
 }
 
-/** A live mandate with no photography yet — logo, scope, owner and a link. */
+/** A live mandate with no photography yet - logo, scope, owner and a link. */
 function ActiveMandate({ item, delay }) {
   return (
     <Reveal className="mandate" delay={delay}>
       <div className="mandate__top">
-        {/* No logo yet for a mandate this new — the heading already names it. */}
+        {/* No logo yet for a mandate this new - the heading already names it. */}
         {item.logo ? (
           <img className="mandate__logo" src={item.logo} alt={`${item.client} logo`} loading="lazy" />
         ) : (
@@ -292,7 +338,7 @@ function ActiveMandate({ item, delay }) {
 
 /**
  * The organisations our members have worked with. Deliberately not its own
- * section — it sits under the case studies as proof, and the caption states
+ * section - it sits under the case studies as proof, and the caption states
  * precisely what the relationship is so no endorsement is implied.
  */
 function ClientWall() {
@@ -530,8 +576,8 @@ function Mentors() {
 
 /**
  * LXOS gets the long treatment: it is the one going campus-wide, so the page
- * shows what is actually inside it — the nine modules and the four-role
- * permission matrix — rather than a paragraph and a screenshot.
+ * shows what is actually inside it - the nine modules and the four-role
+ * permission matrix - rather than a paragraph and a screenshot.
  *
  * The orange panel carries only the headline block. Modules, roles and build
  * notes sit on Paper underneath, so extending this section does not turn the
@@ -642,7 +688,7 @@ function Flagship({ p }) {
             ))}
           </ul>
           <p className="caption roles__note">
-            One permission matrix, enforced in middleware — so a role is defined once rather
+            One permission matrix, enforced in middleware - so a role is defined once rather
             than re-checked on every page.
           </p>
         </Reveal>
@@ -663,7 +709,7 @@ function Products() {
         <SectionHead eyebrow="What we ship" title="We build our own products, not just decks about them.">
           <p className="body">
             A club that only writes strategy never finds out where its strategy was wrong.
-            These are ours — shipped, linked, and open to inspection. Each one carries its
+            These are ours - shipped, linked, and open to inspection. Each one carries its
             build notes, taken from the repository rather than written for the page.
           </p>
         </SectionHead>
@@ -1180,6 +1226,7 @@ export default function App() {
         <Hero />
         <FeaturedQuote />
         <Stats />
+        <EntityFacts />
         <Positioning />
         <Work />
         <Products />

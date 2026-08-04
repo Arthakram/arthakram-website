@@ -1,4 +1,4 @@
-# Arthakram website — goal, aesthetics and requirements
+# Arthakram website - goal, aesthetics and requirements
 
 The spec this site is built against. `handoff.md` records *what was built and
 where every fact came from*; this file records *what it has to be*. Read this
@@ -11,7 +11,7 @@ before changing design or copy.
 A production-ready single-page site for **Arthakram**, the Product & Consulting
 Club at Rishihood University.
 
-It has to read like a team that does real work for real clients — a studio that
+It has to read like a team that does real work for real clients - a studio that
 happens to sit inside a university, not a college society page. The visitor
 should be able to answer three questions in under a minute:
 
@@ -36,14 +36,14 @@ to avoid.
 
 | Role | Value | Intended share of surface |
 | --- | --- | --- |
-| Paper | `#FFF3ED` | **48%** — the canvas, and deliberately *not* `#FFFFFF` |
+| Paper | `#FFF3ED` | **48%** - the canvas, and deliberately *not* `#FFFFFF` |
 | Ember | `#FC6912` | **~22%**, rationed |
 | White | `#FFFFFF` | ~10%, for cards |
 | Graphite | `#443D39` | body copy |
 | Ink | `#000000` | headlines, wordmark |
 
 Support: Quill `#FC6E1A` (logo only), Sunrise `#FF9557`, Blush `#FFE6D8`,
-Peach `#FFD4BA`. Gradient is `180deg #FC6F1C → #FF9557` — **top to bottom only,
+Peach `#FFD4BA`. Gradient is `180deg #FC6F1C → #FF9557` - **top to bottom only,
 dark into light. Never sideways, never reversed.**
 
 `#D9D9D9` is a placeholder grey left in the brochure by the design tool. It is
@@ -62,14 +62,14 @@ These are the rules that break most often. They are enforced in `styles.css`.
 | Ink on Ember | 7.17 | **This is how you put text on orange.** |
 | Ink on Paper | 19.30 | headlines |
 | Graphite on Paper | 9.78 | body |
-| Graphite on Ember | 3.63 | large text only — avoid |
+| Graphite on Ember | 3.63 | large text only - avoid |
 | **White on Ember** | **2.93** | **FAILS. Never do this.** |
 | **Ember on Paper** | **2.69** | **FAILS for text.** Fills, rules, accents only. |
 
 Two consequences worth stating outright, because both were live bugs:
 
 - The closing section is a full Ember band carrying **Ink** type. It cannot be
-  Ember type on Paper — that is what made the giant "1%" look faded.
+  Ember type on Paper - that is what made the giant "1%" look faded.
 - The hero's orange arc stays on the photograph side. It must not sit under the
   Graphite lede, and it must not sit under the logo (an Ember quill on an Ember
   field disappears).
@@ -79,14 +79,14 @@ instead. That is what the hero's figure-and-stats card is for.
 
 ### 2.4 Typography
 
-The guidelines could not recover the typeface name — all text was outlined
-before export — but narrowed it by letterform analysis to a geometric-humanist
+The guidelines could not recover the typeface name - all text was outlined
+before export - but narrowed it by letterform analysis to a geometric-humanist
 sans with a double-storey `a`, a single-storey `g` with an open hooked tail and a
 tall x-height: **Figtree, Hanken Grotesk, Mulish or Nunito Sans**, explicitly
 ruling out **Poppins and Montserrat**.
 
 **Figtree** is in use. If someone reads the real name off the original Canva
-file, change `--sans` in `src/styles.css` — one line, one place.
+file, change `--sans` in `src/styles.css` - one line, one place.
 
 Rules, all from the kit:
 
@@ -101,27 +101,27 @@ Rules, all from the kit:
 These are what make a page read as Arthakram, and they are the first thing lost
 when someone new builds a screen. All are CSS utilities.
 
-- **Cropped arc** (`.arc`) — giant circles bled off the edge so only an arc
+- **Cropped arc** (`.arc`) - giant circles bled off the edge so only an arc
   reads. The load-bearing shape. It must exit through a page edge; an arc sliced
   by a section boundary mid-layout leaves a hard straight line and reads as a
   mistake.
-- **Counter-arc** (`.counter-arc`) — a thin Graphite stroke sweeping against the
+- **Counter-arc** (`.counter-arc`) - a thin Graphite stroke sweeping against the
   orange mass. **Always unfilled.**
-- **Pill badge** (`.badge`) — solid Ember, ~7pt radius, **Ink text**.
-- **Marker highlight** (`.mark`) — a Peach block behind one or two words with a
+- **Pill badge** (`.badge`) - solid Ember, ~7pt radius, **Ink text**.
+- **Marker highlight** (`.mark`) - a Peach block behind one or two words with a
   thin Ember underline. **Headlines only.** Used on "boardroom" in the hero.
-- **Soft card** (`.soft-card`, `.hero__card`) — white panel, ~8pt radius, Blush
+- **Soft card** (`.soft-card`, `.hero__card`) - white panel, ~8pt radius, Blush
   footer strip carrying the label.
-- **Oversized Peach quote glyph** — decorative, sits behind testimonial text,
+- **Oversized Peach quote glyph** - decorative, sits behind testimonial text,
   never clipped in half by the card edge.
-- **Feather mark** — the quill alone for favicons and stamps. On Ember, the kit
+- **Feather mark** - the quill alone for favicons and stamps. On Ember, the kit
   specifies the solid-white mark.
 
 ### 2.6 Logo
 
 `public/brand/*.svg` is **live vector traced from the bezier paths on page 3 of
 the guidelines PDF**, not a rasterised screenshot. The lockup is exactly
-**1.708:1** and the quill is exactly `#FC6E1A`. Do not re-type the wordmark — it
+**1.708:1** and the quill is exactly `#FC6E1A`. Do not re-type the wordmark - it
 is custom lettering, not a font. Do not recolour the quill to anything but
 orange or white. Below 120px wide, use the feather alone.
 
@@ -134,7 +134,7 @@ noticeable once and invisible after.
 - Hero lines rise out of clipping masks, fired after `document.fonts.ready` so
   words rise in their final typeface instead of reflowing mid-animation.
 - Stat counters count up. They must not sit at a misleading `0+` when partly on
-  screen — the observer threshold is `0` for exactly this reason.
+  screen - the observer threshold is `0` for exactly this reason.
 - Logo wall: two rows, opposite directions, **pausing on hover and focus** so the
   marks are readable rather than just moving.
 - Cropped arcs drift slowly on scroll. They must never rotate far enough to read
@@ -173,7 +173,7 @@ page order.
   come first; the competition record is real, stays on the page, and sits in the
   last two cells of the stats band rather than the headline.
 - Competitions are framed as pressure-testing a thesis against people with no
-  reason to be kind, not as trophy collection. Photo badges stay neutral —
+  reason to be kind, not as trophy collection. Photo badges stay neutral -
   "Core team", not "Winners".
 - Spread the proof out. No single section should carry the whole argument.
 - State things plainly and let the evidence do the boasting.
@@ -193,7 +193,7 @@ page order.
 - Use **real brand logos** for the products studied, and for client
   organisations. A mark goes on the page only if it came from that
   organisation's own domain. Where no licensed file exists, the name is set in
-  our own typeface — **an invented mark is worse than a wordmark.**
+  our own typeface - **an invented mark is worse than a wordmark.**
 - All content lives in `src/data.js` with provenance comments.
 
 **What does not go on a public page, even when it is true.** Internal club
@@ -218,16 +218,16 @@ testimonials → team → partner/join → closer → footer.
 - **Hero:** photograph sits *alongside* the headline, both columns starting on the
   same line. No eyebrow above the headline. Rishihood University is named
   on-screen via a co-brand line and the university's own mark.
-- **Featured testimonial** runs directly under the hero — social proof high on the
+- **Featured testimonial** runs directly under the hero - social proof high on the
   page, not buried.
 - **Client work:** three photographed case studies, then the mandates in
   delivery right now as compact cards, then a wall of the organisations our
-  members have worked with. The wall is **not its own section** — it is proof
+  members have worked with. The wall is **not its own section** - it is proof
   attached to the work, and its caption says plainly that it mixes club mandates
   with member engagements so no endorsement is implied.
 - **Products:** LXOS gets the long treatment, because it is the one going
   campus-wide: an Ember headline panel with its real dashboard screenshot, a
-  three-shot strip, endorsements and a builder credit — then, on Paper below it,
+  three-shot strip, endorsements and a builder credit - then, on Paper below it,
   **the nine modules that ship in it** and **the four-role permission matrix**.
   ARTH and GitRescue follow in a grid. **Use real product imagery, not
   placeholders.**
@@ -236,7 +236,7 @@ testimonials → team → partner/join → closer → footer.
   is read off that repository's README, architecture block or CI config. If the
   repo does not say it, it does not go in.
 - **Categories and tags:** every product and every blog carries a category and a
-  short set of tags. Both describe the thing itself — the sector a piece argues
+  short set of tags. Both describe the thing itself - the sector a piece argues
   about, the parts a product is made of. They are not keywords chosen for effect.
 - **Blogs:** **six as cards**, three across, two rows: the five Medium
   breakdowns plus the strongest LinkedIn field note. The remaining field notes
@@ -247,7 +247,7 @@ testimonials → team → partner/join → closer → footer.
   own mark beside the role, the subject they actually taught, the bio, and a
   profile link where one exists. Guest lecturers and standing mentors are
   labelled as such, because the sources distinguish them. **No mentor is ranked
-  above another** — nothing in the sources supports a ranking. Where a photo
+  above another** - nothing in the sources supports a ranking. Where a photo
   cannot be licensed or obtained, an initials monogram stands in rather than a
   stock face.
 - **Socials:** LinkedIn, Instagram and GitHub, **on one line**, each chip filled
@@ -264,7 +264,7 @@ testimonials → team → partner/join → closer → footer.
 - Authored headline line breaks are deliberate and hold on wide screens; below
   1120px the headline is allowed to wrap.
 - Portrait photographs are pre-cropped to the aspect their frame uses, so the
-  frame never crops a face a second time. Faces need headroom — a cropped
+  frame never crops a face a second time. Faces need headroom - a cropped
   forehead is a bug.
 - Team portraits are padded to a uniform 4:5 canvas so the grid reads at one
   consistent scale.
@@ -274,7 +274,7 @@ testimonials → team → partner/join → closer → footer.
 - Serve WebP for alpha cutouts and the logo wall; keep JPG fallbacks only for
   photographs. PNG fallbacks that no current browser fetches are dead weight.
 - Size every asset to its actual display dimensions, not its source dimensions.
-- Photographs lazy-load; marquee logos do **not** — a lazy image in a
+- Photographs lazy-load; marquee logos do **not** - a lazy image in a
   permanently-moving strip pops in blank.
 
 ### 4.5 Accessibility

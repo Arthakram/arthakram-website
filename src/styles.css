@@ -1,17 +1,17 @@
 /* ==========================================================================
-   Arthakram — design system
+   Arthakram - design system
    Every token below is measured from Arthakram-Brand-Guidelines.pdf v1.0.
    Contrast rules from that document are enforced here rather than left to
    judgement:
      - White on Ember scores 2.93 and FAILS. Ink on Ember scores 7.17. So every
        Ember surface carries Ink text, never white.
      - Ember on Paper scores 2.69, so Ember is used for fills, rules and
-       headline accents only — never for running text.
+       headline accents only - never for running text.
      - #D9D9D9 is explicitly not part of the palette and does not appear.
    ========================================================================== */
 
 :root {
-  /* core — the four colours that carry the identity */
+  /* core - the four colours that carry the identity */
   --ember: #fc6912;
   --paper: #fff3ed;
   --graphite: #443d39;
@@ -28,7 +28,7 @@
 
   --sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* radii — 7pt badge, 8pt card, from the visual-language page */
+  /* radii - 7pt badge, 8pt card, from the visual-language page */
   --r-badge: 9px;
   --r-card: 11px;
   --r-lg: 22px;
@@ -104,7 +104,7 @@ a {
 }
 
 /* -------------------------------------------------------------------------- */
-/* type — headings bold with negative tracking, body regular with none        */
+/* type - headings bold with negative tracking, body regular with none        */
 /* -------------------------------------------------------------------------- */
 
 h1,
@@ -198,8 +198,8 @@ h4 {
 }
 
 /* Where two sections share a background the seam has nothing to read against,
-   so a shell-width hairline marks it. Sections that bring their own field —
-   Blush, Ink, the Ember closer — do not need one and do not get one. */
+   so a shell-width hairline marks it. Sections that bring their own field -
+   Blush, Ink, the Ember closer - do not need one and do not get one. */
 .section:not(.section--blush):not(.section--ink):not(.closer)
   + .section:not(.section--blush):not(.section--ink):not(.closer)::before,
 .section--blush + .section--blush::before {
@@ -222,11 +222,48 @@ h4 {
   margin: 1.25rem 0 0;
 }
 
+/* Short factual answers help visitors and crawlers resolve the club as one entity. */
+.entity-facts__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--peach);
+  border-radius: var(--r-card);
+  background: var(--peach);
+}
+
+.entity-fact {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--white);
+}
+
+.entity-fact dt {
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.entity-fact dd {
+  max-width: 58ch;
+  margin: 0.65rem 0 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .entity-facts__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* -------------------------------------------------------------------------- */
 /* brand devices                                                              */
 /* -------------------------------------------------------------------------- */
 
-/* Cropped arc — giant circles bled off the edge so only an arc reads.
+/* Cropped arc - giant circles bled off the edge so only an arc reads.
    The load-bearing shape of the identity. */
 .arc {
   position: absolute;
@@ -247,7 +284,7 @@ h4 {
   background: var(--blush);
 }
 
-/* Counter-arc — thin Graphite stroke sweeping against the orange mass.
+/* Counter-arc - thin Graphite stroke sweeping against the orange mass.
    Always unfilled. */
 .counter-arc {
   position: absolute;
@@ -257,7 +294,7 @@ h4 {
   pointer-events: none;
 }
 
-/* Pill badge — solid Ember, ~7pt radius. Ink text, because white on Ember
+/* Pill badge - solid Ember, ~7pt radius. Ink text, because white on Ember
    fails at 2.93 (the brochure's own error, corrected here). */
 .badge {
   display: inline-flex;
@@ -286,7 +323,7 @@ h4 {
   color: var(--graphite);
 }
 
-/* Marker highlight — Peach block behind one or two words with a thin Ember
+/* Marker highlight - Peach block behind one or two words with a thin Ember
    underline. Headlines only. */
 .mark {
   position: relative;
@@ -760,7 +797,7 @@ h4 {
   color: var(--paper);
 }
 
-/* GitHub's mark inverts on dark surfaces, per its own brand guidance —
+/* GitHub's mark inverts on dark surfaces, per its own brand guidance -
    otherwise the black chip disappears into the Ink footer. */
 .socials--footer .social--github .social__chip {
   background: var(--white);
@@ -949,7 +986,7 @@ h4 {
   grid-template-columns: 1fr;
 }
 
-/* The learner card carries two photographs now, so it takes the wider share —
+/* The learner card carries two photographs now, so it takes the wider share -
    otherwise the copy under the portraits falls under a readable measure. */
 @media (min-width: 940px) {
   .positioning__grid {
@@ -988,7 +1025,7 @@ h4 {
 }
 
 /* Where the photograph was taken, on the photograph. Ink on Ember, per the
-   contrast table — never white on Ember. */
+   contrast table - never white on Ember. */
 .learner__where {
   position: absolute;
   bottom: 0.6rem;
@@ -1038,8 +1075,8 @@ h4 {
 
 /* Square, not the 4:5 the files are cropped to. Two 4:5 frames side by side made
    a block half the card tall, which pushed the copy down and left the second
-   portrait sitting over dead space. A square keeps both faces whole — the crop
-   comes off the bottom of each frame — and the copy starts right under them. */
+   portrait sitting over dead space. A square keeps both faces whole - the crop
+   comes off the bottom of each frame - and the copy starts right under them. */
 .learner__figure img {
   width: 100%;
   height: 100%;
@@ -1306,7 +1343,7 @@ h4 {
   transform: translateY(-3px);
 }
 
-/* LXOS leads the section — it is the one going campus-wide. */
+/* LXOS leads the section - it is the one going campus-wide. */
 .product--featured {
   background: var(--gradient);
   color: var(--ink);
@@ -1661,7 +1698,7 @@ a.product__endorser:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* tags — category and theme chips, on products and blogs                     */
+/* tags - category and theme chips, on products and blogs                     */
 /* -------------------------------------------------------------------------- */
 
 .tags {
@@ -1689,7 +1726,7 @@ a.product__endorser:hover {
   font-size: 0.625rem;
 }
 
-/* On the orange panel the chip border and text go Ink — Ember-on-Ember and
+/* On the orange panel the chip border and text go Ink - Ember-on-Ember and
    white-on-Ember both fail the contrast table. */
 .tags--on-ember .tag {
   border-color: color-mix(in srgb, var(--ink) 26%, transparent);
@@ -1698,7 +1735,7 @@ a.product__endorser:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* build notes — a collapsed panel per product, opened on demand              */
+/* build notes - a collapsed panel per product, opened on demand              */
 /* -------------------------------------------------------------------------- */
 
 .bnotes {
@@ -1809,7 +1846,7 @@ a.product__endorser:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* LXOS — the flagship block                                                  */
+/* LXOS - the flagship block                                                  */
 /* -------------------------------------------------------------------------- */
 
 .lx {
@@ -2182,7 +2219,7 @@ a.product__endorser:hover {
   opacity: 0.7;
 }
 
-/* Detailed square marks — a government seal, an agency emblem — need the extra
+/* Detailed square marks - a government seal, an agency emblem - need the extra
    height or they turn to mud. */
 .client-tile--sq img {
   height: clamp(44px, 5vw, 62px);
@@ -2190,7 +2227,7 @@ a.product__endorser:hover {
 
 /* A mark whose own background is part of the mark. Left as a hard square it
    reads as a colour swatch dropped on the wall, so the corners are rounded and
-   it is set a size down — enough to sit as a logo among marks that float on
+   it is set a size down - enough to sit as a logo among marks that float on
    white without their fill taking over the row. */
 .client-tile--fill img {
   width: auto;
@@ -2227,7 +2264,7 @@ a.product__endorser:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* blog filters — two axes: what kind of piece, and what sector                */
+/* blog filters - two axes: what kind of piece, and what sector                */
 /* -------------------------------------------------------------------------- */
 
 .filters {
@@ -2267,7 +2304,7 @@ a.product__endorser:hover {
   list-style: none;
 }
 
-/* Same shape as the tag chip, because it labels the same thing — but it is a
+/* Same shape as the tag chip, because it labels the same thing - but it is a
    button, so it takes a hover, a pressed state and a disabled state. */
 .chip {
   display: inline-flex;
@@ -2292,7 +2329,7 @@ a.product__endorser:hover {
   color: var(--ink);
 }
 
-/* Ember fill with Ink text, per the contrast table — never white on Ember. */
+/* Ember fill with Ink text, per the contrast table - never white on Ember. */
 .chip[data-on='true'] {
   border-color: var(--ember);
   background: var(--ember);
@@ -2436,7 +2473,7 @@ a.product__endorser:hover {
   color: var(--ember);
 }
 
-/* Compact field-note list — one row per note instead of a card each. */
+/* Compact field-note list - one row per note instead of a card each. */
 .notes {
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
   padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 2rem);
@@ -2551,7 +2588,7 @@ a.product__endorser:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* breakdown wall — marquee of white soft cards, the brochure's own device     */
+/* breakdown wall - marquee of white soft cards, the brochure's own device     */
 /* -------------------------------------------------------------------------- */
 
 .marquee {
@@ -2693,7 +2730,7 @@ a.product__endorser:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* mentors — an editorial roster, not six identical cards                     */
+/* mentors - an editorial roster, not six identical cards                     */
 /* -------------------------------------------------------------------------- */
 
 .roster {
@@ -2806,7 +2843,7 @@ a.product__endorser:hover {
   line-height: 1.15;
 }
 
-/* Guest lecture or standing mentor — the distinction the sources make. */
+/* Guest lecture or standing mentor - the distinction the sources make. */
 .mrow__kind {
   padding: 0.25em 0.6em;
   border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
@@ -2844,7 +2881,7 @@ a.product__endorser:hover {
 }
 
 /* Round seals (e.g. a government emblem) are near-square, not wordmark-shaped
-   — the default wide plate pillarboxes them down small. A narrower, square
+   - the default wide plate pillarboxes them down small. A narrower, square
    plate lets a crest fill it the way a wordmark fills the wide one. */
 .mrow__mark--crest {
   width: 3rem;
@@ -3110,7 +3147,7 @@ a.product__endorser:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* tracks — partner / join                                                    */
+/* tracks - partner / join                                                    */
 /* -------------------------------------------------------------------------- */
 
 .tracks {
@@ -3200,11 +3237,11 @@ a.product__endorser:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* closer — "For the 1%"                                                      */
+/* closer - "For the 1%"                                                      */
 /* -------------------------------------------------------------------------- */
 
 /* A full Ember band carrying Ink type. Ink on Ember scores 7.17 and passes at
-   every size, which is the only way to run copy on this much orange — the
+   every size, which is the only way to run copy on this much orange - the
    previous version put Graphite copy over an arc at 3.63 and Ember display
    type on Paper at 2.69, which is what made the "1%" read as faded. */
 .closer {
@@ -3416,7 +3453,7 @@ a.product__endorser:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* reduced motion — the brand kit asks for this explicitly                    */
+/* reduced motion - the brand kit asks for this explicitly                    */
 /* -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {

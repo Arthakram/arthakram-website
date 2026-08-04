@@ -47,7 +47,7 @@ export function Stat({ value, suffix, label }) {
 /**
  * Inline emphasis for copy that lives in data.js: `**like this**` becomes a
  * <strong>. Deliberately not a markdown parser and deliberately not
- * dangerouslySetInnerHTML — the only thing the case-study paragraphs need is to
+ * dangerouslySetInnerHTML - the only thing the case-study paragraphs need is to
  * mark the figure or the problem inside a sentence, and anything more general
  * would let arbitrary markup into copy that is meant to stay plain text.
  */
@@ -122,10 +122,10 @@ export function SocialRow({ items, className = '' }) {
               href={s.href}
               target="_blank"
               rel="noreferrer noopener"
-              title={`${s.label} — ${s.handle}`}
+              title={`${s.label} - ${s.handle}`}
               /* The label is hidden by CSS in the inline row and on small
                  screens, so the accessible name cannot depend on it. */
-              aria-label={`${s.label} — ${s.handle}`}
+              aria-label={`${s.label} - ${s.handle}`}
             >
               <span className="social__chip">
                 <Icon />

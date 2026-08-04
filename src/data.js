@@ -12,6 +12,9 @@ export const CONTACT = {
 }
 
 export const NAV = [
+  // `top` is the hero section's own id - Home scrolls back to the fold rather
+  // than to a section of its own.
+  { id: 'top', label: 'Home' },
   { id: 'work', label: 'Client work' },
   { id: 'products', label: 'Products' },
   { id: 'blogs', label: 'Blogs' },
@@ -25,7 +28,7 @@ export const HERO = {
   titleLines: ['Turning classroom', 'learnings into', 'boardroom impact'],
   markWord: 'boardroom',
   lede:
-    "India's top companies are built by people who understand user behavior, business models, and strategic frameworks — the kind of thinking that turns ideas into billion-dollar outcomes.",
+    "India's top companies are built by people who understand user behavior, business models, and strategic frameworks - the kind of thinking that turns ideas into billion-dollar outcomes.",
   claim: "This is Rishihood's execution powerhouse.",
   // co-brand line under the hero actions, mirroring the brochure cover which
   // sets the Arthakram lockup beside the Rishihood University mark
@@ -48,11 +51,11 @@ export const FEATURED_QUOTE = {
  * Every figure here was restated by the club in August 2026 and supersedes the
  * count printed on p6 of the brochure. Five of the six moved up; "Products
  * shipped" moved down, from the brochure's 10+ to 5+, which is the club's own
- * correction and not a transcription slip — leave it at 5+ unless the club says
+ * correction and not a transcription slip - leave it at 5+ unless the club says
  * otherwise. "Competitions entered" is the one figure unchanged at 50+.
  *
  * The hero reads its three headline figures off this array by label, so a
- * number changed here changes both bands. Renaming a label breaks that link —
+ * number changed here changes both bands. Renaming a label breaks that link -
  * see HEADLINE_FIGURES in components/Hero.jsx.
  *
  * Ordered so the band leads with what was built and delivered. Competition
@@ -68,14 +71,14 @@ export const STATS = [
   { value: 20, suffix: '+', label: 'Competitions won' },
 ]
 
-// p3 — the "ideal learner" spread
+// p3 - the "ideal learner" spread
 export const POSITIONING = {
   eyebrow: 'Who this is for',
   title:
     "If building products and solving real business problems excites you, you're in the right place.",
   body: 'At Arthakram we study products, take them apart, and build the strategy back up from first principles. Then we ship: our own products, and the mandates clients bring us.',
   learnerTitle: 'The ideal learner',
-  // Both supplied by the club — the first in August 2026, the second on 2 Aug
+  // Both supplied by the club - the first in August 2026, the second on 2 Aug
   // 2026. Each cropped to 4:5 with headroom above the head so the frame never
   // crops a face a second time. Two members rather than one, at the club's
   // request. Both captions were supplied by the club and name the campus that
@@ -98,7 +101,7 @@ export const POSITIONING = {
   ],
   /**
    * The wants the brochure lists, broken into one line each and framed as a
-   * condition the reader can answer yes or no to — the section is a self-test,
+   * condition the reader can answer yes or no to - the section is a self-test,
    * so each line asks rather than asserts. It ran as a single 60-word paragraph
    * before, which nobody reads standing up.
    *
@@ -124,14 +127,14 @@ export const POSITIONING = {
 }
 
 /**
- * p5 — "Consulting in action". Metrics quoted exactly as printed.
+ * p5 - "Consulting in action". Metrics quoted exactly as printed.
  *
  * `body` is an array of paragraphs, not one block. The brochure runs each
  * engagement as a single 55-70 word paragraph, which on the page read as a wall
  * nobody finishes: the mandate, the method and the finding all arrived in one
  * breath. Split so the first line is the mandate and the rest is what we did
  * about it, and `**marked**` on the problem and the figures so the load-bearing
- * half survives a reader who only scans. No fact was added in the compression —
+ * half survives a reader who only scans. No fact was added in the compression -
  * every clause traces to the brochure's own sentence.
  */
 export const WORK = [
@@ -163,7 +166,7 @@ export const WORK = [
     body: [
       'A **3-week on-site feasibility study across Agatti and Amini Islands**, run with the Deputy Collector cum CEO (DANICS).',
       '**Tourism was shifting after private acquisitions**, so we looked for the opening elsewhere and found it in coir: **a B2B supply chain modelled at an 18% expected margin**.',
-      'A second proposal came out of the same trip — **gamified, local-language education platforms**, to get past the language barrier rather than around it.',
+      'A second proposal came out of the same trip - **gamified, local-language education platforms**, to get past the language barrier rather than around it.',
     ],
     metrics: [
       { value: '3 wks', label: 'On-site study' },
@@ -235,7 +238,7 @@ export const WORK_ACTIVE = [
 /**
  * Organisations Arthakram members have worked with, supplied by the club
  * president. This is a credibility strip inside the client-work section, not a
- * claim that every one of these is a club-level mandate — the caption on the
+ * claim that every one of these is a club-level mandate - the caption on the
  * page says exactly that.
  *
  * `logo` is only set where a real mark was obtained from that organisation's
@@ -250,7 +253,7 @@ export const CLIENTS = [
   // `square` marks a mark that is roughly square rather than a wide wordmark,
   // so it can be set taller and still read at the same optical weight.
   // `status` is only set where the relationship is not yet a delivered or
-  // running engagement — the tile then says so on its face.
+  // running engagement - the tile then says so on its face.
 
   // --- government and public sector ---
   // Included at the club's instruction, unlabelled at the club's instruction.
@@ -264,7 +267,7 @@ export const CLIENTS = [
   // --- companies the club asked to lead the non-government half ---
   // These three replaced the Lakshadweep Tourism mark and the Apollo MedSkills
   // mark on the wall, at the club's instruction in August 2026. Both
-  // engagements keep their full case studies above — only the wall changed.
+  // engagements keep their full case studies above - only the wall changed.
   // A fourth replacement, Experiment Labs, was named and then explicitly
   // deferred; its mark is deliberately not here yet.
   { name: 'Scale AI', logo: '/logos/client-scale.png', square: true },
@@ -293,7 +296,7 @@ export const CLIENTS = [
   { name: 'Velectron Labs', logo: '/logos/client-velectron.png' },
 ]
 
-// p6 — products the club has broken down. Order and identity taken from the
+// p6 - products the club has broken down. Order and identity taken from the
 // brochure's own 5×5 grid read left to right, so every label matches its mark.
 export const BREAKDOWNS = [
   { name: 'ABHA', file: 'abha' },
@@ -323,7 +326,7 @@ export const BREAKDOWNS = [
   { name: 'Maggi', file: 'maggi' },
 ]
 
-// pp8-9 — competition and event photography. Captions come from the brochure's
+// pp8-9 - competition and event photography. Captions come from the brochure's
 // own pill badges, or from signage legible inside the photograph itself.
 export const GALLERY = [
   { file: 'team-trophy', badge: 'Core team', caption: 'The 2026 core team', size: 'wide' },
@@ -344,13 +347,13 @@ export const GALLERY = [
 /**
  * Products the club has built and shipped.
  * Every description, language and link below is read from the repository's own
- * GitHub metadata and README — none of it is written from scratch.
+ * GitHub metadata and README - none of it is written from scratch.
  * `mark` is only set where the project ships a real logo of its own.
  *
  * `build` is the build note for each product: the stack, the internal shape,
  * the decisions taken and what is still open. Every line is read off that
  * repository's own README, architecture block or CI configuration. Nothing in a
- * build note is inferred — where the README does not say, the line is absent.
+ * build note is inferred - where the README does not say, the line is absent.
  */
 export const PRODUCTS = [
   {
@@ -366,7 +369,7 @@ export const PRODUCTS = [
     category: 'Campus operations',
     tags: ['Web app', 'Next.js', 'MongoDB', 'Role-based access', 'Budgets', 'Scheduling'],
     body:
-      'A learner-management platform for running clubs, clans and extracurricular activities — events and calendars, room bookings, club and clan budgets with health indicators, a clan leaderboard, and role-based access for admins, the LX team, club heads and finance.',
+      'A learner-management platform for running clubs, clans and extracurricular activities - events and calendars, room bookings, club and clan budgets with health indicators, a clan leaderboard, and role-based access for admins, the LX team, club heads and finance.',
     // Supplied by the club: campus-wide rollout across Rishihood, endorsed by
     // the COO. Rishihood runs six schools on a 25-acre Sonipat campus.
     note: 'Being implemented campus-wide across Rishihood University. Endorsed by Sandeep sir and Soumya Aggarwal.',
@@ -426,11 +429,11 @@ export const PRODUCTS = [
       notes: [
         {
           label: 'Shape',
-          text: 'Nine Mongoose models — user, club, clan, room, event, booking, expense, achievement, file. The permission matrix lives in one module and route protection is middleware, so a role is defined in a single place rather than checked per page. Sessions are JWT.',
+          text: 'Nine Mongoose models - user, club, clan, room, event, booking, expense, achievement, file. The permission matrix lives in one module and route protection is middleware, so a role is defined in a single place rather than checked per page. Sessions are JWT.',
         },
         {
           label: 'Calls we made',
-          text: 'No gradients, one radius and outline icons only, so an operations tool reads calm rather than consumer. The database ships with a seed script — four clans, ten clubs, six rooms, four demo users — so any reviewer sees the same state we do. Uploads are stored locally while the pilot is on one campus.',
+          text: 'No gradients, one radius and outline icons only, so an operations tool reads calm rather than consumer. The database ships with a seed script - four clans, ten clubs, six rooms, four demo users - so any reviewer sees the same state we do. Uploads are stored locally while the pilot is on one campus.',
         },
         {
           label: 'Still open',
@@ -472,7 +475,7 @@ export const PRODUCTS = [
         },
         {
           label: 'Calls we made',
-          text: 'A model never calculates tax or picks a regime — a versioned rule engine does that for FY 2025-26. Categorisation is rules-first, and only unresolved transactions reach a minimised, redacted classification pass. A parsed document is not a verified fact until the user confirms it, and figures are labelled tracked rather than presented as a bank balance.',
+          text: 'A model never calculates tax or picks a regime - a versioned rule engine does that for FY 2025-26. Categorisation is rules-first, and only unresolved transactions reach a minimised, redacted classification pass. A parsed document is not a verified fact until the user confirms it, and figures are labelled tracked rather than presented as a bank balance.',
         },
         {
           label: 'Delivery',
@@ -483,7 +486,7 @@ export const PRODUCTS = [
   },
   /**
    * CompeteIQ. Unlike the other two this one has no public repository, so every
-   * line below is read off the live product at competeiq-xpzw.vercel.app —
+   * line below is read off the live product at competeiq-xpzw.vercel.app -
    * headline copy, the three things it produces, and the three-step setup, all
    * quoted or tightened from the page's own words. The framework is read from
    * the response headers the deployment sends (`server: Vercel`,
@@ -501,12 +504,12 @@ export const PRODUCTS = [
     category: 'Competition intelligence',
     tags: ['Web app', 'Next.js', 'Brief analysis', 'Mock judging', 'Prep planning'],
     body:
-      'Reads a competition’s brief and turns it into a day-by-day plan sized to your team and deadline, drills you with mock-judge questions while there is still time to fix the answer, and tracks what is still missing before the clock decides for you — on any competition, listed or not.',
+      'Reads a competition’s brief and turns it into a day-by-day plan sized to your team and deadline, drills you with mock-judge questions while there is still time to fix the answer, and tracks what is still missing before the clock decides for you - on any competition, listed or not.',
     tagline: 'Know how you’ll be judged.',
     site: 'https://competeiq-xpzw.vercel.app/',
     shot: '/products/competeiq-shot',
-    shotAlt: 'The CompeteIQ landing page — “Know how you’ll be judged”',
-    // Built by Puneet Kathuria. No photo file supplied yet — add one to
+    shotAlt: 'The CompeteIQ landing page - “Know how you’ll be judged”',
+    // Built by Puneet Kathuria. No photo file supplied yet - add one to
     // public/people/ (matching the other builder entries) once available.
     builder: {
       name: 'Puneet Kathuria',
@@ -523,7 +526,7 @@ export const PRODUCTS = [
         },
         {
           label: 'Calls we made',
-          text: 'Listings go stale, so the deadline, prize and team size stay editable — the entrant gets the last word over whatever was scraped. Every task in a plan has to trace back to something the brief actually rewards, rather than being general advice that would fit any competition.',
+          text: 'Listings go stale, so the deadline, prize and team size stay editable - the entrant gets the last word over whatever was scraped. Every task in a plan has to trace back to something the brief actually rewards, rather than being general advice that would fit any competition.',
         },
       ],
     },
@@ -534,12 +537,12 @@ export const PRODUCTS = [
  * Blogs. The Medium pieces are the club's long-form product breakdowns; the
  * titles, dates and URLs are read from the author's Medium profile. The
  * LinkedIn items are shorter analysis posts read from the Arthakram company
- * page — LinkedIn does not expose stable per-post URLs to us, so they link to
+ * page - LinkedIn does not expose stable per-post URLs to us, so they link to
  * the company feed. Every item opens on the platform it was published on.
  *
  * `category` is the sector the piece is about; `tags` are the themes it argues
  * about. Both are read off the piece itself. `card: true` marks the six that
- * get the card layout — the rest render as the vertical list underneath.
+ * get the card layout - the rest render as the vertical list underneath.
  */
 export const BLOGS = [
   {
@@ -619,7 +622,7 @@ export const BLOGS = [
     tags: ['Moats', 'Logistics'],
     title: 'How Asian Paints built its moat',
     blurb:
-      'Market expansion and predictive logistics, rather than an aggressive fight for share — a moat built out of distribution discipline.',
+      'Market expansion and predictive logistics, rather than an aggressive fight for share - a moat built out of distribution discipline.',
     where: 'LinkedIn',
     href: 'https://in.linkedin.com/company/arthakram',
   },
@@ -645,7 +648,7 @@ export const BLOGS = [
   },
 ]
 
-// p4 — "Guest lectures from industry leaders", plus the club's standing mentors.
+// p4 - "Guest lectures from industry leaders", plus the club's standing mentors.
 // The three added entries were supplied by the club; LinkedIn blocks automated
 // fetching (HTTP 999), so their roles are recorded as supplied or as confirmed
 // by public reporting, and none of them has a photograph on the site.
@@ -705,7 +708,7 @@ export const MENTORS = [
     role: 'Former Joint Director, CBI',
     photo: '/people/vv-lakshminarayana',
     fit: 'photo',
-    // Round seal, not a wordmark — `crest: true` gives it the square plate so
+    // Round seal, not a wordmark - `crest: true` gives it the square plate so
     // it isn't pillarboxed down small inside the wide wordmark-shaped default.
     company: { name: 'Central Bureau of Investigation', logo: '/logos/mentor-cbi.png', crest: true },
     href: 'https://en.wikipedia.org/wiki/V._V._Lakshminarayana',
@@ -718,39 +721,39 @@ export const MENTORS = [
     topic: 'Applied AI',
     // Role as supplied by the club; LinkedIn could not be fetched to verify.
     // Not to be confused with Sahil Aggarwal, CEO of Rishihood University,
-    // who appears in the testimonials section — different person.
+    // who appears in the testimonials section - different person.
     role: 'AI Architect',
     photo: '/people/sahil-agarwal',
     // Square headshot rather than a background-removed cutout, so it is framed
     // as a photograph instead of being bottom-anchored on the gradient.
     fit: 'photo',
     // No organisation mark. The file previously shipped here was the IIT Indore
-    // emblem sitting under the label "AI Architect" — an institution's crest
+    // emblem sitting under the label "AI Architect" - an institution's crest
     // standing in for a job title, which is not a company mark and reads as a
     // claim nobody made. Removed with the file. Send the real employer and we
     // will set it; until then the role line carries the role alone.
     company: null,
     href: 'https://in.linkedin.com/in/sahil-agarwalaiarchitect',
     body:
-      'Works with the club on where machine learning genuinely belongs in a product and where it is an expensive way to avoid a decision — architecture, evaluation, and the difference between a demo that impresses a room and a system that survives production.',
+      'Works with the club on where machine learning genuinely belongs in a product and where it is an expensive way to avoid a decision - architecture, evaluation, and the difference between a demo that impresses a room and a system that survives production.',
   },
 ]
 
-// p7 — "Endorsements from visionaries"
+// p7 - "Endorsements from visionaries"
 export const ENDORSEMENTS = [
   {
     name: 'Prof. Shobhit Mathur',
     role: 'Vice Chancellor, Rishihood University',
     photo: '/people/shobhit-mathur',
     quote:
-      "Arthakram's focus on first-principles thinking, structured problem-solving, and outcome orientation. The consistent use of strategic frameworks, exposure to high-stakes projects, and strong performance across national competitions — Arthakram exemplifies what a future centric university club should aspire to be. It treats product thinking and consulting as applied disciplines.",
+      "Arthakram's focus on first-principles thinking, structured problem-solving, and outcome orientation. The consistent use of strategic frameworks, exposure to high-stakes projects, and strong performance across national competitions - Arthakram exemplifies what a future centric university club should aspire to be. It treats product thinking and consulting as applied disciplines.",
   },
   {
     name: 'Sahil Aggarwal',
     role: 'CEO, Rishihood University',
     photo: '/people/sahil-aggarwal',
     quote:
-      'I firmly believe that the best learning happens when peers lead each other toward real-world problem-solving. The Arthakram Consulting Club at Rishihood University is doing exactly that — providing our learners with invaluable, hands-on exposure to consulting and collaboration. I wholeheartedly wish them continued success as they empower learners to grow and excel.',
+      'I firmly believe that the best learning happens when peers lead each other toward real-world problem-solving. The Arthakram Consulting Club at Rishihood University is doing exactly that - providing our learners with invaluable, hands-on exposure to consulting and collaboration. I wholeheartedly wish them continued success as they empower learners to grow and excel.',
   },
   {
     name: 'Soumya Aggarwal',
@@ -761,7 +764,7 @@ export const ENDORSEMENTS = [
   },
 ]
 
-// p10 — "Heart of Arthakram". Every photograph-to-name mapping was verified
+// p10 - "Heart of Arthakram". Every photograph-to-name mapping was verified
 // against the printed label beneath that person's card in the brochure.
 // LinkedIn URLs are only the three the club supplied; the rest are left absent
 // rather than guessed.
@@ -797,7 +800,7 @@ export const TEAM = [
   { name: 'Hemanth Tenneti', role: 'Product Analysis Head', photo: '/team/hemanth-tenneti' },
 ]
 
-// p11 — the two ways in
+// p11 - the two ways in
 export const TRACKS = [
   {
     id: 'partner',
