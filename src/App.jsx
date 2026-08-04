@@ -150,52 +150,6 @@ function Stats() {
   )
 }
 
-const ENTITY_FACTS = [
-  {
-    question: 'What is Arthakram?',
-    answer:
-      "Arthakram is Rishihood University's student-led product and consulting club in Sonipat, Haryana.",
-  },
-  {
-    question: 'What does Arthakram do?',
-    answer:
-      'We build products, take on client consulting projects, publish product breakdowns and business analysis, and compete in product and consulting competitions.',
-  },
-  {
-    question: 'Can companies work with Arthakram?',
-    answer:
-      'Yes. Organizations can contact us to discuss product, market, strategy and operations projects.',
-  },
-  {
-    question: 'How can Rishihood University students join?',
-    answer:
-      'Speak to a current team member or email the club to ask about membership and the next review cycle.',
-  },
-]
-
-function EntityFacts() {
-  return (
-    <section className="section entity-facts" id="about" aria-labelledby="about-title">
-      <div className="shell">
-        <SectionHead eyebrow="About Arthakram" title="The short answer." id="about-title">
-          <p className="body">
-            Clear facts for students, organizations and anyone trying to understand what the
-            club does.
-          </p>
-        </SectionHead>
-        <dl className="entity-facts__grid">
-          {ENTITY_FACTS.map((item) => (
-            <Reveal className="entity-fact" key={item.question}>
-              <dt>{item.question}</dt>
-              <dd>{item.answer}</dd>
-            </Reveal>
-          ))}
-        </dl>
-      </div>
-    </section>
-  )
-}
-
 function Positioning() {
   const arcs = useArcParallax()
   return (
@@ -1226,7 +1180,6 @@ export default function App() {
         <Hero />
         <FeaturedQuote />
         <Stats />
-        <EntityFacts />
         <Positioning />
         <Work />
         <Products />

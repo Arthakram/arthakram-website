@@ -222,43 +222,6 @@ h4 {
   margin: 1.25rem 0 0;
 }
 
-/* Short factual answers help visitors and crawlers resolve the club as one entity. */
-.entity-facts__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--peach);
-  border-radius: var(--r-card);
-  background: var(--peach);
-}
-
-.entity-fact {
-  min-width: 0;
-  padding: clamp(1.25rem, 2.5vw, 2rem);
-  background: var(--white);
-}
-
-.entity-fact dt {
-  color: var(--ink);
-  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.entity-fact dd {
-  max-width: 58ch;
-  margin: 0.65rem 0 0;
-  line-height: 1.6;
-}
-
-@media (max-width: 720px) {
-  .entity-facts__grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* -------------------------------------------------------------------------- */
 /* brand devices                                                              */
 /* -------------------------------------------------------------------------- */

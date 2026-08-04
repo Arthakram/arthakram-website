@@ -273,7 +273,9 @@ export const CLIENTS = [
   { name: 'Scale AI', logo: '/logos/client-scale.png', square: true },
   // The lime field is the mark, not a background we added, so this one is not
   // trimmed to its glyph the way the others are.
-  { name: 'Handshake AI', logo: '/logos/client-handshake.png', square: true, fill: true },
+  // Wide wordmark (roughly 5:1), so it takes the default tile rather than the
+  // square/fill treatment reserved for compact marks.
+  { name: 'Handshake AI', logo: '/logos/client-handshake.png' },
   { name: 'ETV', logo: '/logos/client-etv.png', square: true },
 
   // --- education ---
