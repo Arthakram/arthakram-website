@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import {
+  BLOGS,
   BREAKDOWNS,
   CAPABILITIES,
+  CLIENTS,
   CONTACT,
   ENDORSEMENTS,
   FEATURED_QUOTE,
@@ -14,7 +16,7 @@ import {
   TEAM,
   TRACKS,
   WORK,
-  WRITING,
+  WORK_ACTIVE,
 } from './data'
 import { useArcParallax } from './hooks'
 import { Arrow, LinkedInIcon, Pic, Reveal, SocialRow, Stagger, Stat } from './components/Bits'
@@ -29,6 +31,54 @@ function SectionHead({ eyebrow, title, children, id }) {
       <h2 className="h2">{title}</h2>
       {children}
     </Reveal>
+  )
+}
+
+/** Category and theme chips. Quiet by design — they label, they do not shout. */
+function Tags({ items, className = '' }) {
+  if (!items?.length) return null
+  return (
+    <ul className={`tags ${className}`.trim()} role="list">
+      {items.map((t) => (
+        <li className="tag" key={t}>
+          {t}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/**
+ * Build notes for a product: how it is made, what was decided and what is
+ * still open. Collapsed by default so the products section stays scannable —
+ * a native <details>, so it works with keyboard and search-in-page.
+ */
+function BuildNotes({ build, tone = '' }) {
+  if (!build) return null
+  return (
+    <details className={`bnotes ${tone}`.trim()}>
+      <summary className="bnotes__summary">
+        <span className="bnotes__label">
+          <span className="bnotes__caret" aria-hidden="true">
+            ▸
+          </span>
+          Build notes
+        </span>
+        <span className="bnotes__stack">{build.stack}</span>
+      </summary>
+      <dl className="bnotes__body">
+        <div className="bnotes__pair">
+          <dt className="bnotes__key">Stack</dt>
+          <dd className="bnotes__val">{build.stack}</dd>
+        </div>
+        {build.notes.map((n) => (
+          <div className="bnotes__pair" key={n.label}>
+            <dt className="bnotes__key">{n.label}</dt>
+            <dd className="bnotes__val">{n.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
   )
 }
 
@@ -98,11 +148,19 @@ function Positioning() {
         </Reveal>
 
         <Reveal className="learner" delay={120}>
-          <h3 className="h3 learner__title">{POSITIONING.learnerTitle}</h3>
-          <p className="body" style={{ margin: 0 }}>
-            {POSITIONING.learner}
-          </p>
-          <p className="learner__kicker">{POSITIONING.kicker}</p>
+          <figure className="learner__figure">
+            <Pic src={POSITIONING.learnerPhoto} alt={POSITIONING.learnerPhotoAlt} />
+            {POSITIONING.learnerPhotoCaption && (
+              <figcaption className="learner__where">{POSITIONING.learnerPhotoCaption}</figcaption>
+            )}
+          </figure>
+          <div className="learner__copy">
+            <h3 className="h3 learner__title">{POSITIONING.learnerTitle}</h3>
+            <p className="body" style={{ margin: 0 }}>
+              {POSITIONING.learner}
+            </p>
+            <p className="learner__kicker">{POSITIONING.kicker}</p>
+          </div>
         </Reveal>
       </div>
     </section>
@@ -147,6 +205,66 @@ function Case({ item, flip, delay }) {
   )
 }
 
+/** A live mandate with no photography yet — logo, scope, owner and a link. */
+function ActiveMandate({ item, delay }) {
+  return (
+    <Reveal className="mandate" delay={delay}>
+      <div className="mandate__top">
+        {/* No logo yet for a mandate this new — the heading already names it. */}
+        {item.logo ? (
+          <img className="mandate__logo" src={item.logo} alt={`${item.client} logo`} loading="lazy" />
+        ) : (
+          <span className="mandate__rule" aria-hidden="true" />
+        )}
+        <span className={`badge${item.status === 'Active' ? '' : ' badge--quiet'}`}>{item.status}</span>
+      </div>
+      <h4 className="mandate__client">{item.client}</h4>
+      <p className="mandate__type">{item.type}</p>
+      <p className="mandate__body">{item.body}</p>
+      <div className="mandate__foot">
+        <span className="mandate__type-key">{item.status === 'Active' ? 'In delivery' : 'In build'}</span>
+        {item.site && (
+          <a className="product__link" href={item.site} target="_blank" rel="noreferrer noopener">
+            {item.siteLabel} <Arrow />
+          </a>
+        )}
+      </div>
+    </Reveal>
+  )
+}
+
+/**
+ * The organisations our members have worked with. Deliberately not its own
+ * section — it sits under the case studies as proof, and the caption states
+ * precisely what the relationship is so no endorsement is implied.
+ */
+function ClientWall() {
+  return (
+    <Reveal className="clients">
+      <div className="clients__head">
+        <p className="eyebrow" style={{ margin: 0 }}>
+          Organisations our members have worked with
+        </p>
+        <p className="caption clients__note">
+          Club mandates and member engagements. Marks are the property of their owners.
+        </p>
+      </div>
+      <ul className="clients__wall" role="list">
+        {CLIENTS.map((c) => (
+          <li className={`client-tile${c.square ? ' client-tile--sq' : ''}`} key={c.name}>
+            {c.logo ? (
+              <img src={c.logo} alt={c.name} loading="lazy" />
+            ) : (
+              <span className="client-tile__word">{c.name}</span>
+            )}
+            {c.status && <span className="client-tile__status">{c.status}</span>}
+          </li>
+        ))}
+      </ul>
+    </Reveal>
+  )
+}
+
 function Work() {
   return (
     <section className="section" id="work">
@@ -163,6 +281,20 @@ function Work() {
             <Case item={item} key={item.id} flip={i % 2 === 1} delay={i * 90} />
           ))}
         </div>
+
+        <Reveal className="mandates__head">
+          <h3 className="h3">Running right now</h3>
+          <p className="caption" style={{ margin: 0, maxWidth: '52ch' }}>
+            Two mandates are in delivery as this page goes up.
+          </p>
+        </Reveal>
+        <Stagger className="mandates" step={90}>
+          {WORK_ACTIVE.map((item) => (
+            <ActiveMandate item={item} key={item.id} />
+          ))}
+        </Stagger>
+
+        <ClientWall />
       </div>
     </section>
   )
@@ -205,7 +337,7 @@ function Competitions() {
     <section className="section" id="competitions">
       <div className="shell">
         <SectionHead
-          eyebrow="Competitions"
+          eyebrow="Competition wins"
           title="We put the work in front of rooms that judge it properly."
         >
           <p className="body">
@@ -250,6 +382,12 @@ function Monogram({ name }) {
   )
 }
 
+/**
+ * The mentor roster reads as an editorial list rather than six identical cards:
+ * a numbered row each, one consistent portrait size, the organisation's own
+ * mark next to the role, and the subject they actually taught. No mentor is
+ * ranked above another, because no source ranks them.
+ */
 function Mentors() {
   return (
     <section className="section section--ink" id="mentors">
@@ -265,43 +403,187 @@ function Mentors() {
           </p>
         </SectionHead>
 
-        <Stagger className="mentors" step={80}>
-          {MENTORS.map((m) => {
+        <Stagger className="roster" step={70}>
+          {MENTORS.map((m, i) => {
             const Tag = m.href ? 'a' : 'div'
             const linkProps = m.href
               ? { href: m.href, target: '_blank', rel: 'noreferrer noopener' }
               : {}
             return (
-              <Reveal as={Tag} className="mentor" key={m.name} {...linkProps}>
-                <div
-                  className={`mentor__media${m.photo ? '' : ' mentor__media--mono'}${
-                    m.fit === 'photo' ? ' mentor__media--photo' : ''
+              <Reveal as={Tag} className="mrow" key={m.name} {...linkProps}>
+                <span className="mrow__no" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+
+                <span
+                  className={`mrow__media${m.photo ? '' : ' mrow__media--mono'}${
+                    m.fit === 'photo' ? ' mrow__media--photo' : ''
                   }`}
                 >
-                  {m.company && (
-                    <div className="mentor__company" aria-label={m.company.name}>
-                      {m.company.logo ? (
-                        <img src={m.company.logo} alt={m.company.name} />
-                      ) : null}
-                    </div>
-                  )}
                   {m.photo ? (
                     <Pic src={m.photo} ext={m.fit === 'photo' ? 'jpg' : 'webp'} alt={m.name} />
                   ) : (
                     <Monogram name={m.name} />
                   )}
-                </div>
-                <div className="mentor__body">
-                  <div className="mentor__name">{m.name}</div>
-                  <div className="mentor__role">{m.role}</div>
-                  <p className="mentor__text">{m.body}</p>
-                </div>
+                </span>
+
+                <span className="mrow__body">
+                  <span className="mrow__topline">
+                    <span className="mrow__name">{m.name}</span>
+                    {m.kind && <span className="mrow__kind">{m.kind}</span>}
+                  </span>
+
+                  <span className="mrow__roleline">
+                    {m.company?.logo && (
+                      <span className="mrow__mark">
+                        <img src={m.company.logo} alt={m.company.name} loading="lazy" />
+                      </span>
+                    )}
+                    <span className="mrow__role">{m.role}</span>
+                  </span>
+
+                  {m.topic && (
+                    <span className="mrow__topic">
+                      <span className="mrow__topic-key">Taught us</span>
+                      {m.topic}
+                    </span>
+                  )}
+
+                  <span className="mrow__text">{m.body}</span>
+
+                  {m.href && (
+                    <span className="mrow__link">
+                      Profile <Arrow />
+                    </span>
+                  )}
+                </span>
               </Reveal>
             )
           })}
         </Stagger>
       </div>
     </section>
+  )
+}
+
+/**
+ * LXOS gets the long treatment: it is the one going campus-wide, so the page
+ * shows what is actually inside it — the nine modules and the four-role
+ * permission matrix — rather than a paragraph and a screenshot.
+ *
+ * The orange panel carries only the headline block. Modules, roles and build
+ * notes sit on Paper underneath, so extending this section does not turn the
+ * page's rationed 22% of Ember into half the screen.
+ */
+function Flagship({ p }) {
+  return (
+    <div className="lx">
+      <Reveal className="lx__panel">
+        <div className="lx__grid">
+          <div className="lx__copy">
+            <div className="lx__id">
+              <p className="lx__eyebrow">Flagship product</p>
+              <span className="badge">{p.status}</span>
+            </div>
+            <h3 className="h2 lx__name">{p.name}</h3>
+            <p className="lx__tag">{p.tag}</p>
+            <p className="lx__body">{p.body}</p>
+            <Tags items={[p.category, ...p.tags]} className="tags--on-ember" />
+
+            {p.note && <p className="product__note">{p.note}</p>}
+
+            {p.endorsements && (
+              <div className="product__endorsements" aria-label="LXOS rollout endorsements">
+                <span>Campus rollout endorsed by</span>
+                <div className="product__endorser-list">
+                  {p.endorsements.map((endorser) => (
+                    <span className="product__endorser" key={endorser.name}>
+                      <img src={endorser.photo} alt={endorser.name} />
+                      {endorser.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {p.builder && (
+              <a className="builder" href={p.builder.href} target="_blank" rel="noreferrer noopener">
+                <span className="builder__avatar">
+                  <Pic src={p.builder.photo} alt={p.builder.name} />
+                </span>
+                <span>
+                  <span className="builder__name">{p.builder.name}</span>
+                  <span className="builder__role">{p.builder.role}</span>
+                </span>
+              </a>
+            )}
+
+            <div className="product__links">
+              {p.site && (
+                <a className="btn btn--on-ink" href={p.site} target="_blank" rel="noreferrer noopener">
+                  Open LXOS <Arrow />
+                </a>
+              )}
+              {p.repo && (
+                <a className="btn btn--ghost btn--on-ember" href={p.repo} target="_blank" rel="noreferrer noopener">
+                  Source
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="lx__shots">
+            <figure className="shotframe shotframe--lg">
+              <Pic src={p.shot} alt={p.shotAlt} />
+            </figure>
+            <div className="shotstrip">
+              {p.gallery.map((g) => (
+                <figure className="shotframe" key={g.src}>
+                  <Pic src={g.src} alt={g.alt} />
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Reveal>
+
+      <div className="lx__facets">
+        <Reveal className="soft-panel">
+          <p className="eyebrow">What ships in it</p>
+          <ol className="modules" role="list">
+            {p.modules.map((m, i) => (
+              <li className="module" key={m.name}>
+                <span className="module__no" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="module__name">{m.name}</span>
+                <span className="module__text">{m.text}</span>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+
+        <Reveal className="soft-panel" delay={110}>
+          <p className="eyebrow">Who can do what</p>
+          <ul className="roles" role="list">
+            {p.roles.map((r) => (
+              <li className="role" key={r.name}>
+                <span className="role__name">{r.name}</span>
+                <span className="role__text">{r.text}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="caption roles__note">
+            One permission matrix, enforced in middleware — so a role is defined once rather
+            than re-checked on every page.
+          </p>
+        </Reveal>
+      </div>
+
+      <Reveal>
+        <BuildNotes build={p.build} tone="bnotes--wide" />
+      </Reveal>
+    </div>
   )
 }
 
@@ -313,88 +595,12 @@ function Products() {
         <SectionHead eyebrow="What we ship" title="We build our own products, not just decks about them.">
           <p className="body">
             A club that only writes strategy never finds out where its strategy was wrong.
-            These are ours — shipped, linked, and open to inspection.
+            These are ours — shipped, linked, and open to inspection. Each one carries its
+            build notes, taken from the repository rather than written for the page.
           </p>
         </SectionHead>
 
-        <Reveal className="product product--featured">
-          <div className="product__split">
-            <div className="product__copy">
-              <div className="product__head">
-                <div>
-                  <span className="badge">{featured.status}</span>
-                  <h3 className="h2 product__name">{featured.name}</h3>
-                  <p className="product__tag">{featured.tag}</p>
-                </div>
-                {featured.lang && <span className="product__lang">{featured.lang}</span>}
-              </div>
-              <p className="body product__body">{featured.body}</p>
-              {featured.note && <p className="product__note">{featured.note}</p>}
-
-              {featured.endorsements && (
-                <div className="product__endorsements" aria-label="LXOS rollout endorsements">
-                  <span>Campus rollout endorsed by</span>
-                  <div className="product__endorser-list">
-                    {featured.endorsements.map((endorser) => (
-                      <span className="product__endorser" key={endorser.name}>
-                        <img src={endorser.photo} alt={endorser.name} />
-                        {endorser.name}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {featured.builder && (
-                <a
-                  className="builder"
-                  href={featured.builder.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  <span className="builder__avatar">
-                    <Pic src={featured.builder.photo} alt={featured.builder.name} />
-                  </span>
-                  <span>
-                    <span className="builder__name">{featured.builder.name}</span>
-                    <span className="builder__role">{featured.builder.role}</span>
-                  </span>
-                </a>
-              )}
-
-              <div className="product__links">
-                {featured.site && (
-                  <a className="btn" href={featured.site} target="_blank" rel="noreferrer noopener">
-                    Open LXOS <Arrow />
-                  </a>
-                )}
-                {featured.repo && (
-                  <a
-                    className="btn btn--ghost"
-                    href={featured.repo}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    Source
-                  </a>
-                )}
-              </div>
-            </div>
-
-            <div className="product__shots">
-              <figure className="shotframe shotframe--lg">
-                <Pic src={featured.shot} alt={featured.shotAlt} />
-              </figure>
-              <div className="shotstrip">
-                {featured.gallery.map((g) => (
-                  <figure className="shotframe" key={g.src}>
-                    <Pic src={g.src} alt={g.alt} />
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Reveal>
+        <Flagship p={featured} />
 
         <Stagger className="products" step={70}>
           {rest.map((p) => (
@@ -418,9 +624,11 @@ function Products() {
                     <p className="product__tag">{p.tag}</p>
                   </div>
                 </div>
+                <span className="badge badge--quiet">{p.category}</span>
               </div>
               <p className="product__body">{p.body}</p>
               {p.tagline && <p className="product__tagline">{p.tagline}</p>}
+              <Tags items={p.tags} />
               <div className="product__foot">
                 <span className="product__meta">
                   {[p.lang, p.status].filter(Boolean).join(' · ')}
@@ -448,6 +656,7 @@ function Products() {
                   )}
                 </span>
               </div>
+              <BuildNotes build={p.build} />
             </Reveal>
           ))}
         </Stagger>
@@ -456,39 +665,43 @@ function Products() {
   )
 }
 
-function Writing() {
+function Blogs() {
+  const cards = BLOGS.filter((b) => b.card)
+  const rows = BLOGS.filter((b) => !b.card)
   return (
-    <section className="section section--blush" id="writing">
+    <section className="section section--blush" id="blogs">
       <div className="shell">
-        <SectionHead eyebrow="Writing" title="Every breakdown ends in something someone can argue with.">
+        <SectionHead eyebrow="Blogs" title="Every breakdown ends in something someone can argue with.">
           <p className="body">
             Long-form teardowns of Indian companies on Medium, and shorter analysis notes from
             the club’s LinkedIn. Each one commits to a position rather than summarising a
-            news cycle.
+            news cycle. Everything here opens on the platform it was published on.
           </p>
         </SectionHead>
 
-        {/* Nine pieces, three across — a clean 3x3. */}
-        <Stagger className="writing" step={55}>
-          {WRITING.map((w) => (
+        {/* Six pieces as cards, three across. */}
+        <Stagger className="blogs" step={55}>
+          {cards.map((b) => (
             <Reveal
               as="a"
               className="post"
-              key={w.title}
-              href={w.href}
+              key={b.title}
+              href={b.href}
               target="_blank"
               rel="noreferrer noopener"
             >
               <div className="post__top">
-                <span className={`badge${w.kind === 'Field note' ? ' badge--quiet' : ''}`}>
-                  {w.kind}
+                <span className={`badge${b.kind === 'Field note' ? ' badge--quiet' : ''}`}>
+                  {b.kind}
                 </span>
-                <span className="post__where">{w.where}</span>
+                <span className="post__where">{b.where}</span>
               </div>
-              <h3 className="h3 post__title">{w.title}</h3>
-              <p className="post__blurb">{w.blurb}</p>
+              <p className="post__cat">{b.category}</p>
+              <h3 className="h3 post__title">{b.title}</h3>
+              <p className="post__blurb">{b.blurb}</p>
+              <Tags items={b.tags} className="tags--sm" />
               <span className="post__foot">
-                {w.date && <span className="post__date">{w.date}</span>}
+                {b.date && <span className="post__date">{b.date}</span>}
                 <span className="post__read">
                   Read <Arrow />
                 </span>
@@ -496,6 +709,28 @@ function Writing() {
             </Reveal>
           ))}
         </Stagger>
+
+        {/* The rest as a vertical list. Same links, less furniture. */}
+        <div className="notes">
+          <p className="eyebrow notes__head">More field notes</p>
+          <ul className="notes__list" role="list">
+            {rows.map((b) => (
+              <li key={b.title}>
+                <a className="note" href={b.href} target="_blank" rel="noreferrer noopener">
+                  <span className="note__title">{b.title}</span>
+                  <span className="note__blurb">{b.blurb}</span>
+                  <span className="note__meta">
+                    <span className="note__cat">{b.category}</span>
+                    <span className="note__where">{b.where}</span>
+                  </span>
+                  <span className="note__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )
@@ -712,7 +947,7 @@ function Footer() {
                 Breakdowns
               </a>
               <a className="footer__link" href="#competitions">
-                Competitions
+                Competition wins
               </a>
               <a className="footer__link" href="#team">
                 Team
@@ -771,7 +1006,7 @@ export default function App() {
         <Positioning />
         <Work />
         <Products />
-        <Writing />
+        <Blogs />
         <Breakdowns />
         <Competitions />
         <Mentors />

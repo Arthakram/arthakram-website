@@ -3,3 +3,5 @@ dist/
 .gstack/
 .DS_Store
 *.log
+handoff.md
+# goal.md

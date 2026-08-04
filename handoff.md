@@ -19,6 +19,8 @@ invented — no outcomes, metrics, client names, dates or bios.
 
 | Source | Used for |
 | --- | --- |
+| Club president's WhatsApp update, Aug 2026 | the two active mandates (Fresheria, SeeTemples) and the client wall |
+| Each client organisation's own domain, plus Wikimedia Commons for two state emblems | the client logos |
 | `Arthakram Brochure 2026.pdf` (12 pp, image-only) | core copy, client engagements, metrics, three guest lecturers, testimonials, team names and roles, competition photography |
 | `../Arthakram-Brand-Guidelines.pdf` (10 pp, live text + live vector logo) | palette, type rules, contrast table, visual-language devices, logo artwork |
 | GitHub API + each repo's README and `screenshots/` | the Products section: every description, language, status, link and screenshot |
@@ -106,15 +108,37 @@ with a Blush footer strip), oversized Peach quote glyph.
 ## Page structure
 
 `src/App.jsx` composes: Nav → Hero → featured testimonial → stats band →
-positioning → client work → **products** → **writing** → breakdown wall →
-competitions → mentors → testimonials → team → partner/join → closer → footer.
+positioning → client work → **products** → **blogs** → breakdown wall →
+competition wins → mentors → testimonials → team → partner/join → closer →
+footer.
 
-**Products** leads with LXOS (the one going campus-wide) as a full-width card
-with its real dashboard screenshot, a three-shot strip, and a builder credit for
-Neelanshu Karn, who owns the repository. ARTH and GitRescue follow in a grid.
-LeadLine and Voca are intentionally excluded from the public product list.
-**Writing** shows the five Medium breakdowns as cards and the
-LinkedIn field notes as a compact list.
+**Client work** runs three photographed case studies, then the two mandates in
+delivery as compact cards, then a wall of the organisations members have worked
+with. The wall is not its own section, by request — it is proof attached to the
+work.
+
+**Products** leads with LXOS as a full flagship block: an Ember headline panel
+(dashboard screenshot, three-shot strip, endorsements, builder credit for
+Neelanshu Karn, who owns the repository) and then, on Paper below it, the nine
+modules that ship in it and the four-role permission matrix — both read off the
+repository's README. ARTH and GitRescue follow in a grid. LeadLine and Voca are
+intentionally excluded from the public product list.
+
+**Build notes** hang off every product as a collapsed `<details>` panel: stack,
+shape, decisions taken, what is still open. Sources are each repository's own
+README, architecture block and CI config — `karn-cyber/LXOS`,
+`rish106-hub/ARTH`, `rish106-hub/gitdoc`. Nothing in a build note is inferred.
+
+**Blogs** (formerly "Writing") shows six pieces as cards — the five Medium
+breakdowns plus the strongest LinkedIn field note — and the remaining three
+field notes as a vertical list. Products and blogs both carry a category and
+tags.
+
+**Mentors** is an editorial roster: one numbered row each, a single portrait
+size, the organisation's own mark beside the role, the subject taught, and a
+profile link where one exists. Guest lecturers and standing mentors are labelled
+separately because the sources distinguish them; nothing ranks one mentor above
+another.
 
 | File | Responsibility |
 | --- | --- |
@@ -140,7 +164,14 @@ display dimensions. `public/` is ~7 MB total; photographs are lazy-loaded.
   grid **in reading order**, so every label matches its mark. Plus the three
   client logos and the Rishihood mark.
 - `public/gallery/` — 13 competition and event photographs.
-- `public/work/` — client engagement photography and the hero group shot.
+- `public/work/` — client engagement photography, the hero group shot, and
+  `ideal-learner.*`, supplied by the club and cropped to 4:5 with headroom.
+- `public/logos/client-*.{png,webp}` — client marks, trimmed and normalised to
+  112px tall. Most come from that organisation's own domain. Exceptions:
+  Lakshadweep is from the brochure; the Punjab seal and the ISRO emblem are the
+  published emblems on Wikimedia Commons; ALLEN Digital's is from its theorg.com
+  company profile and Velectron Labs' from the Telangana RICH programme page,
+  since neither company has a reachable site of its own.
 
 Alpha cutouts and the logo wall are served as **WebP only**; the PNG fallbacks
 were 5 MB that no current browser ever fetched. Photographs keep a JPG fallback.
@@ -172,9 +203,36 @@ Confident and specific, not boastful. Deliberate choices:
 - Avoid unless a case study proves it: innovation, disruption, cutting-edge,
   transformation, next-generation, world-class, leading, 10x.
 
+## Withheld from the public page on purpose
+
+The club's August 2026 internal update contained more than the site shows. These
+were left off, and `src/data.js` records why next to the data they belong to:
+
+- **Contract values** for Fresheria, SeeTemples and the inventory app. What a
+  client pays is the client's commercial information.
+- **Mandates still in discussion** and the executives they are being discussed
+  with — Progience Technology and the community inventory/billing app.
+- **The upcoming meeting** with the VP Operations of EV Trans Pvt. Ltd.
+- **Internal remarks** about individual members' readiness.
+
+The **ISRO** emblem is on the client wall at the club's explicit instruction,
+and unlabelled at the club's explicit instruction. For the record: the club's own
+update describes that as an exploratory visit to the ISRO incubation office, not
+a signed engagement, and asked for it to stay confidential until formalised. The
+club overrode both points knowingly. The comment in `src/data.js` says so, so
+nobody later reads the tile as evidence of delivered work.
+
 ## Still open
 
-1. **Identify the unlabelled mark** in the breakdown grid, or drop it.
+1. **Two client marks come from third-party pages, not the companies' own
+   sites**, because neither company has a reachable site: ALLEN Digital's is
+   from its company profile on theorg.com, Velectron Labs' is from the Telangana
+   government's RICH programme page. Both sources were supplied by the club.
+   Swap in first-party files if the companies send them.
+2. **Confirm Government of Punjab.** It was added by instruction with no
+   engagement detail attached; the site names it with no claim beyond the wall's
+   caption.
+3. **Identify the unlabelled mark** in the breakdown grid, or drop it.
 3. **The typeface** — read the real name off the original Canva/Figma file.
 4. **LeadLine and Voca** are intentionally excluded from the public product
    list. Do not restore either without explicit approval.

@@ -14,8 +14,8 @@ export const CONTACT = {
 export const NAV = [
   { id: 'work', label: 'Client work' },
   { id: 'products', label: 'Products' },
-  { id: 'writing', label: 'Writing' },
-  { id: 'competitions', label: 'Competitions' },
+  { id: 'blogs', label: 'Blogs' },
+  { id: 'competitions', label: 'Competition wins' },
   { id: 'mentors', label: 'Mentors' },
   { id: 'team', label: 'Team' },
 ]
@@ -67,6 +67,11 @@ export const POSITIONING = {
     "If building products and solving real business problems excites you, you're in the right place.",
   body: 'At Arthakram we study products, take them apart, and build the strategy back up from first principles. Then we ship: our own products, and the mandates clients bring us.',
   learnerTitle: 'The ideal learner',
+  // Supplied by the club, August 2026. Cropped to 4:5 with headroom above the
+  // head so the frame never crops a face a second time.
+  learnerPhoto: '/work/ideal-learner',
+  learnerPhotoAlt: 'An Arthakram member at IIT Roorkee, dressed for a competition round',
+  learnerPhotoCaption: 'At IIT Roorkee',
   learner:
     'You want to decode how Blinkit scaled overnight, how Notion became a cult product, or how Meesho cracked tier-2 India. You want to compete at IITs and top B-schools and actually win. You want to work on live consulting projects with real companies, learn from BCG and McKinsey consultants, and build a portfolio that makes you unforgettable.',
   kicker: 'If your instinct says "Let\'s figure out how this works," welcome to Arthakram.',
@@ -126,6 +131,82 @@ export const WORK = [
   },
 ]
 
+/**
+ * Mandates that are running right now, supplied directly by the club president
+ * in August 2026. These have no photography yet, so they render as compact
+ * cards beside the three case studies rather than as full case studies.
+ *
+ * Deliberately absent, and not to be added without a second confirmation:
+ *   - the contract value of each mandate (client commercials, not ours to print)
+ *   - mandates still in discussion, and the names of the executives they are
+ *     being discussed with
+ *   - one collaboration the club asked to be kept confidential until it is
+ *     formalised
+ */
+export const WORK_ACTIVE = [
+  {
+    id: 'fresheria',
+    client: 'Fresheria',
+    logo: '/logos/client-fresheria.png',
+    type: 'Product Development & Business Strategy',
+    status: 'Active',
+    body:
+      'Arthakram is building out Fresheria’s product and the business strategy around it, end to end.',
+    site: 'https://fresheria.in',
+    siteLabel: 'fresheria.in',
+  },
+  {
+    id: 'seetemples',
+    client: 'SeeTemples',
+    logo: null,
+    type: 'Service App Development',
+    status: 'In progress',
+    body:
+      'A service-based application integrating temples across India, in build now.',
+    site: 'https://work-pi-khaki.vercel.app/',
+    siteLabel: 'Progress build',
+  },
+]
+
+/**
+ * Organisations Arthakram members have worked with, supplied by the club
+ * president. This is a credibility strip inside the client-work section, not a
+ * claim that every one of these is a club-level mandate — the caption on the
+ * page says exactly that.
+ *
+ * `logo` is only set where a real mark was obtained from that organisation's
+ * own domain. Where no licensed file exists yet the name is set in our own
+ * typeface instead, because an invented mark is worse than a wordmark.
+ */
+export const CLIENTS = [
+  // `square` marks a mark that is roughly square rather than a wide wordmark,
+  // so it can be set taller and still read at the same optical weight.
+  // `status` is only set where the relationship is not yet a delivered or
+  // running engagement — the tile then says so on its face.
+  { name: 'Apollo MedSkills', logo: '/logos/apollo-medskills.png', square: true },
+  { name: 'Government of Lakshadweep', logo: '/logos/lakshadweep-tourism.png', square: true },
+  { name: 'Government of Punjab', logo: '/logos/client-punjab.png', square: true },
+  { name: 'Fresheria', logo: '/logos/client-fresheria.png', square: true },
+  { name: 'Scaler', logo: '/logos/client-scaler.png' },
+  { name: 'Wiom', logo: '/logos/client-wiom.png' },
+  { name: 'Cintana Education', logo: '/logos/client-cintana.png', square: true },
+  { name: 'Arizona State University', logo: '/logos/client-asu.png' },
+  // Mark taken from the school's own site. The club supplied the relationship.
+  { name: 'Newton School', logo: '/logos/client-newton.png' },
+  // allendigital.in no longer resolves; mark taken from ALLEN Digital's own
+  // company profile on theorg.com, supplied by the club.
+  { name: 'Allen Digital', logo: '/logos/client-allen.png', square: true },
+  // Velectron Labs has no site of its own; mark taken from the Telangana
+  // government's RICH programme page, which lists it as a portfolio company.
+  { name: 'Velectron Labs', logo: '/logos/client-velectron.png' },
+  // Included at the club's instruction, unlabelled at the club's instruction.
+  // For the record: the club's own August 2026 update describes this as an
+  // exploratory visit to the ISRO incubation office rather than a signed
+  // engagement. The club owns that call; this comment exists so nobody later
+  // mistakes the tile for evidence of a delivered mandate.
+  { name: 'ISRO', logo: '/logos/client-isro.png', square: true },
+]
+
 // p6 — products the club has broken down. Order and identity taken from the
 // brochure's own 5×5 grid read left to right, so every label matches its mark.
 export const BREAKDOWNS = [
@@ -179,6 +260,11 @@ export const GALLERY = [
  * Every description, language and link below is read from the repository's own
  * GitHub metadata and README — none of it is written from scratch.
  * `mark` is only set where the project ships a real logo of its own.
+ *
+ * `build` is the build note for each product: the stack, the internal shape,
+ * the decisions taken and what is still open. Every line is read off that
+ * repository's own README, architecture block or CI configuration. Nothing in a
+ * build note is inferred — where the README does not say, the line is absent.
  */
 export const PRODUCTS = [
   {
@@ -189,6 +275,10 @@ export const PRODUCTS = [
     lang: 'Next.js · MongoDB',
     status: 'Rolling out campus-wide',
     featured: true,
+    // Category and tags describe what the product is and what it is made of.
+    // Both are read off the repository, not chosen for effect.
+    category: 'Campus operations',
+    tags: ['Web app', 'Next.js', 'MongoDB', 'Role-based access', 'Budgets', 'Scheduling'],
     body:
       'A learner-management platform for running clubs, clans and extracurricular activities — events and calendars, room bookings, club and clan budgets with health indicators, a clan leaderboard, and role-based access for admins, the LX team, club heads and finance.',
     // Supplied by the club: campus-wide rollout across Rishihood, endorsed by
@@ -215,6 +305,42 @@ export const PRODUCTS = [
       photo: '/people/neelanshu-karn',
       href: 'https://www.linkedin.com/in/neelanshu-karn',
     },
+    // The nine modules listed as implemented in the repository's README.
+    modules: [
+      { name: 'Calendar', text: 'Day, week and month views with club, clan and LX events colour-coded apart.' },
+      { name: 'Events', text: 'Requests, approval workflow, status and a budget tracked per event.' },
+      { name: 'Clubs', text: 'Budget progress bars with green, amber and red health indicators.' },
+      { name: 'Clans', text: 'Leaderboard sorted on points, each clan with its own colour and budget.' },
+      { name: 'Rooms', text: 'Room booking with conflict detection before a slot is confirmed.' },
+      { name: 'Finance', text: 'Expense verification against uploaded bills, and budget-usage approval.' },
+      { name: 'Achievements', text: 'A repository of achievements that feeds clan points directly.' },
+      { name: 'Files', text: 'Tagged file repository with search, so a document survives the term.' },
+      { name: 'Analytics', text: 'Dashboard counts and Recharts views over events, clubs and spend.' },
+    ],
+    // The four-role permission matrix, quoted from the README's own breakdown.
+    roles: [
+      { name: 'Admin', text: 'Full access. Creates and deletes events, clubs and rooms, approves bookings and budgets, manages users and clans.' },
+      { name: 'LX team', text: 'Creates LX events, manages budgets, uploads bills, reads analytics.' },
+      { name: 'Club head', text: 'Requests events and rooms, adds requirements, sees its own club budget.' },
+      { name: 'Finance', text: 'Verifies expenses, views bills, approves budget usage, reads analytics.' },
+    ],
+    build: {
+      stack: 'Next.js 14 App Router · Tailwind + shadcn/ui · MongoDB with Mongoose · NextAuth v5 · FullCalendar · Recharts',
+      notes: [
+        {
+          label: 'Shape',
+          text: 'Nine Mongoose models — user, club, clan, room, event, booking, expense, achievement, file. The permission matrix lives in one module and route protection is middleware, so a role is defined in a single place rather than checked per page. Sessions are JWT.',
+        },
+        {
+          label: 'Calls we made',
+          text: 'No gradients, one radius and outline icons only, so an operations tool reads calm rather than consumer. The database ships with a seed script — four clans, ten clubs, six rooms, four demo users — so any reviewer sees the same state we do. Uploads are stored locally while the pilot is on one campus.',
+        },
+        {
+          label: 'Still open',
+          text: 'Real-time calendar updates and filters, bill-image storage, room-utilisation charts, a unified approval dashboard, email notifications and audit logs.',
+        },
+      ],
+    },
   },
   {
     id: 'arth',
@@ -223,6 +349,8 @@ export const PRODUCTS = [
     mark: '/products/arth.svg',
     lang: 'Dart · Android',
     status: 'Controlled beta',
+    category: 'Personal finance',
+    tags: ['Android', 'Flutter', 'On-device SMS', 'OCR', 'Tax engine', 'Privacy-first'],
     body:
       'An Android money workspace for early-career salaried Indians. It starts at the offer letter and payslip rather than a generic budget: check that pay matches what was promised, keep reimbursement evidence ready, surface repeat work costs, and test a major life decision before committing to it.',
     tagline: 'Not a rupee less. Not a rupee more.',
@@ -230,6 +358,23 @@ export const PRODUCTS = [
     site: 'https://arth-website.vercel.app',
     shot: '/products/arth-shot',
     shotAlt: 'The ARTH tax journey screen',
+    build: {
+      stack: 'Flutter · Riverpod · GoRouter · Fastify on Node and TypeScript · PostgreSQL-compatible CockroachDB · FCM',
+      notes: [
+        {
+          label: 'Shape',
+          text: 'Payroll, spending, recovery and tax each run as a deterministic engine inside the app. SMS extraction happens on the device; documents go through capture, OCR, review, confirmation and encrypted storage before any value is used.',
+        },
+        {
+          label: 'Calls we made',
+          text: 'A model never calculates tax or picks a regime — a versioned rule engine does that for FY 2025-26. Categorisation is rules-first, and only unresolved transactions reach a minimised, redacted classification pass. A parsed document is not a verified fact until the user confirms it, and figures are labelled tracked rather than presented as a bank balance.',
+        },
+        {
+          label: 'Delivery',
+          text: 'Shipped as a signed APK through GitHub Releases with a checksum and update manifest. CI gates on dart format, flutter analyze and flutter test for the app, and npm check, test and build for the backend.',
+        },
+      ],
+    },
   },
   {
     id: 'gitrescue',
@@ -238,25 +383,51 @@ export const PRODUCTS = [
     mark: null,
     lang: 'TypeScript · VS Code',
     status: 'On the VS Code Marketplace',
+    category: 'Developer tools',
+    tags: ['VS Code extension', 'TypeScript', 'Git', 'Deterministic routing', 'Safety rails'],
     body:
       'A VS Code and Cursor companion for people who use Git without wanting to memorise it. It treats detached HEAD, mid-rebase, diverged branches and overwrite warnings as product states rather than puzzles: it detects the state, explains the risk in plain English, and routes to a tested handler.',
     repo: 'https://github.com/rish106-hub/gitdoc',
     site: 'https://marketplace.visualstudio.com/items?itemName=rish106-hub.git-rescue',
     shot: '/products/gitrescue-shot',
     shotAlt: 'The GitRescue VS Code Marketplace banner',
+    build: {
+      stack: 'TypeScript · VS Code extension API · execFile-only Git access · unit, real-git and headless integration tests',
+      notes: [
+        {
+          label: 'Shape',
+          text: 'Ten audited handlers behind one interface, covering detached HEAD through force push. A filesystem watcher with debounce and a re-entrancy guard drives detection, and a deterministic offline keyword classifier routes plain English to a registered handler ID.',
+        },
+        {
+          label: 'Calls we made',
+          text: 'It does not generate Git commands with a model — the router can only reach handlers that already exist. Destructive fixes ask twice and show the exact command first. Every Git call goes through execFile with an argument array, never a shell string. The activity log stays on the machine.',
+        },
+        {
+          label: 'Tests',
+          text: 'Real-git tests spawn actual temporary repositories and assert detection against real .git state; integration tests launch a headless extension host; every error-map handler ID is integrity-checked against the handler registry.',
+        },
+      ],
+    },
   },
 ]
 
 /**
- * Writing. The Medium pieces are the club's long-form product breakdowns; the
+ * Blogs. The Medium pieces are the club's long-form product breakdowns; the
  * titles, dates and URLs are read from the author's Medium profile. The
  * LinkedIn items are shorter analysis posts read from the Arthakram company
  * page — LinkedIn does not expose stable per-post URLs to us, so they link to
- * the company feed.
+ * the company feed. Every item opens on the platform it was published on.
+ *
+ * `category` is the sector the piece is about; `tags` are the themes it argues
+ * about. Both are read off the piece itself. `card: true` marks the six that
+ * get the card layout — the rest render as the vertical list underneath.
  */
-export const WRITING = [
+export const BLOGS = [
   {
+    card: true,
     kind: 'Breakdown',
+    category: 'Quick commerce',
+    tags: ['Retail', 'Consumer behaviour', 'Unit economics'],
     title: 'Beyond the 10-minute delivery: 5 counter-intuitive truths reshaping Indian retail',
     blurb:
       'The daily question for the modern Indian consumer has moved from where to shop to how much a saved ten minutes is actually worth.',
@@ -265,7 +436,10 @@ export const WRITING = [
     href: 'https://medium.com/@rishavdewan10/beyond-the-10-minute-dash-5-counter-intuitive-truths-reshaping-indian-retail-a3837f8e54b6',
   },
   {
+    card: true,
     kind: 'Breakdown',
+    category: 'Edtech',
+    tags: ['Bharat', 'Unit economics', 'Distribution'],
     title: 'Breaking down PW: building a billion-dollar edtech empire in Bharat',
     blurb:
       'How PhysicsWallah turned a YouTube channel into national edtech infrastructure, and what the unit economics actually look like.',
@@ -274,7 +448,10 @@ export const WRITING = [
     href: 'https://medium.com/@rishavdewan10/breaking-down-pw-building-a-billion-dollar-edtech-empire-in-bharat-3db11f8f1fde',
   },
   {
+    card: true,
     kind: 'Breakdown',
+    category: 'Media & OTT',
+    tags: ['Hyperlocal', 'Content strategy', 'Distribution'],
     title: 'Breaking down Stage OTT: India’s hyperlocal OTT market',
     blurb:
       'The shifting epicentre of Indian digital entertainment, and why dialect-first content is a distribution strategy rather than a genre.',
@@ -283,7 +460,10 @@ export const WRITING = [
     href: 'https://medium.com/@rishavdewan10/breaking-down-stage-ott-indias-hyperlocal-ott-market-2433adb8e59b',
   },
   {
+    card: true,
     kind: 'Breakdown',
+    category: 'Audio',
+    tags: ['Vernacular', 'Subscriptions', 'Product-market fit'],
     title: 'How Kuku FM unlocked India’s vernacular audio market',
     blurb:
       'The sound of a new India: what Kuku FM understood about paid audio that the incumbents did not.',
@@ -292,7 +472,10 @@ export const WRITING = [
     href: 'https://medium.com/@rishavdewan10/how-kuku-fm-unlocked-indias-vernacular-audio-market-2e34f6e0f56b',
   },
   {
+    card: true,
     kind: 'Breakdown',
+    category: 'E-commerce',
+    tags: ['Bharat', 'Supply side', 'Cost structure'],
     title: 'Decoding Meesho’s ultra-efficient, merchant-first strategy',
     blurb:
       'When the conversation turns to building for Bharat it usually turns to Meesho. This is the merchant side of that machine.',
@@ -301,7 +484,10 @@ export const WRITING = [
     href: 'https://medium.com/@rishavdewan10/decoding-meeshos-ultra-efficient-merchant-first-strategy-c9ecbb640816',
   },
   {
+    card: true,
     kind: 'Field note',
+    category: 'Enterprise AI',
+    tags: ['Adoption', 'Workflow design'],
     title: 'The AI adoption gap',
     blurb:
       '57% of enterprises have AI somewhere in a core process; roughly 11% report hitting the goal they bought it for. The gap is workflow redesign, not tool selection.',
@@ -310,6 +496,8 @@ export const WRITING = [
   },
   {
     kind: 'Field note',
+    category: 'FMCG',
+    tags: ['Moats', 'Logistics'],
     title: 'How Asian Paints built its moat',
     blurb:
       'Market expansion and predictive logistics, rather than an aggressive fight for share — a moat built out of distribution discipline.',
@@ -318,6 +506,8 @@ export const WRITING = [
   },
   {
     kind: 'Field note',
+    category: 'Quick commerce',
+    tags: ['Data', 'Demand discovery'],
     title: 'Zepto and the second act of quick commerce',
     blurb:
       'From delivery logistics to behavioural data and demand discovery. The delivery promise was the acquisition channel, not the product.',
@@ -326,6 +516,8 @@ export const WRITING = [
   },
   {
     kind: 'Field note',
+    category: 'Product craft',
+    tags: ['Stakeholders', 'Research'],
     title: 'When the user and the payer are different people',
     blurb:
       'Stakeholder feedback gets complicated the moment the person using the product is not the person buying it. Children’s products make the problem obvious.',
@@ -342,6 +534,8 @@ export const MENTORS = [
   {
     name: 'Dr. Srinivasa Rao Pulijla',
     role: 'CEO, Apollo MedSkills',
+    kind: 'Guest lecture',
+    topic: 'Healthcare skilling at scale',
     photo: '/people/srinivasa-rao-pulijla',
     company: { name: 'Apollo MedSkills', logo: '/logos/mentor-apollo.webp' },
     body:
@@ -350,6 +544,8 @@ export const MENTORS = [
   {
     name: 'Anuj Guruwara',
     role: 'Orator & Communication Coach',
+    kind: 'Guest lecture',
+    topic: 'Pitch & narrative',
     photo: '/people/anuj-guruwara',
     company: { name: 'Sherwood Public School', logo: '/logos/mentor-sherwood.png' },
     body:
@@ -360,6 +556,8 @@ export const MENTORS = [
     // "Arakesh" / "Aarakesh". The heading is used.
     name: 'Aaraksh Venkataraman',
     role: 'Former Consultant, BCG',
+    kind: 'Guest lecture',
+    topic: 'Consulting frameworks',
     photo: '/people/aaraksh-venkataraman',
     company: { name: 'BCG', logo: '/logos/mentor-bcg.png' },
     body:
@@ -367,6 +565,8 @@ export const MENTORS = [
   },
   {
     name: 'Ankit Goswami',
+    kind: 'Mentor',
+    topic: 'Product management',
     // Title as captioned on the club's own interview graphic. Public sources
     // render it as "Senior Global Product Manager"; the club's caption is used.
     role: 'Product Leader, Expedia Group',
@@ -379,6 +579,8 @@ export const MENTORS = [
   },
   {
     name: 'V. V. Lakshminarayana',
+    kind: 'Mentor',
+    topic: 'Forensic diligence',
     // Public reporting: 1990-batch IPS officer, former Joint Director of the
     // CBI, led the Satyam investigation as a DIG-rank officer.
     role: 'Former Joint Director, CBI',
@@ -391,6 +593,8 @@ export const MENTORS = [
   },
   {
     name: 'Sahil Agarwal',
+    kind: 'Mentor',
+    topic: 'Applied AI',
     // Role as supplied by the club; LinkedIn could not be fetched to verify.
     // Not to be confused with Sahil Aggarwal, CEO of Rishihood University,
     // who appears in the testimonials section — different person.
