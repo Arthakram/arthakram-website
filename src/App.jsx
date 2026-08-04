@@ -473,7 +473,7 @@ function Mentors() {
 
                   <span className="mrow__roleline">
                     {m.company?.logo && (
-                      <span className="mrow__mark">
+                      <span className={`mrow__mark${m.company.crest ? ' mrow__mark--crest' : ''}`}>
                         <img src={m.company.logo} alt={m.company.name} loading="lazy" />
                       </span>
                     )}

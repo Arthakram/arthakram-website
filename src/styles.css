@@ -2759,6 +2759,13 @@ h4 {
   place-items: center;
 }
 
+/* Round seals (e.g. a government emblem) are near-square, not wordmark-shaped
+   — the default wide plate pillarboxes them down small. A narrower, square
+   plate lets a crest fill it the way a wordmark fills the wide one. */
+.mrow__mark--crest {
+  width: 3rem;
+}
+
 .mrow__mark img {
   width: 100%;
   height: 100%;

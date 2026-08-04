@@ -442,7 +442,7 @@ export const PRODUCTS = [
   {
     id: 'competeiq',
     name: 'CompeteIQ',
-    tag: 'Competition discovery & winning intelligence',
+    tag: 'Competition prep intelligence',
     mark: null,
     lang: 'Next.js',
     status: 'Live, free to start',
@@ -653,7 +653,9 @@ export const MENTORS = [
     role: 'Former Joint Director, CBI',
     photo: '/people/vv-lakshminarayana',
     fit: 'photo',
-    company: { name: 'Central Bureau of Investigation', logo: '/logos/mentor-cbi.png' },
+    // Round seal, not a wordmark — `crest: true` gives it the square plate so
+    // it isn't pillarboxed down small inside the wide wordmark-shaped default.
+    company: { name: 'Central Bureau of Investigation', logo: '/logos/mentor-cbi.png', crest: true },
     href: 'https://en.wikipedia.org/wiki/V._V._Lakshminarayana',
     body:
       'The officer who investigated the Satyam scandal, India’s largest corporate accounting fraud, and went on to serve as Joint Director of the CBI. He works with our members on the unglamorous half of diligence: how financial statements are made to lie, and what an investigator actually looks for before accusing anyone of anything.',
