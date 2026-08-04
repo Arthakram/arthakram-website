@@ -183,13 +183,6 @@ h4 {
   padding-block: var(--section-y);
 }
 
-/* The nav is sticky, so an anchored jump would otherwise park the section's
-   first line underneath it. Applies to every jump target, hero included. */
-section[id],
-.hero[id] {
-  scroll-margin-top: 5.5rem;
-}
-
 .section--ink {
   background: var(--ink);
   color: color-mix(in srgb, var(--paper) 82%, transparent);
@@ -227,6 +220,43 @@ section[id],
 
 .section-head .body {
   margin: 1.25rem 0 0;
+}
+
+/* Short factual answers help visitors and crawlers resolve the club as one entity. */
+.entity-facts__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--peach);
+  border-radius: var(--r-card);
+  background: var(--peach);
+}
+
+.entity-fact {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--white);
+}
+
+.entity-fact dt {
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.entity-fact dd {
+  max-width: 58ch;
+  margin: 0.65rem 0 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .entity-facts__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -458,49 +488,18 @@ section[id],
   transform: scaleX(1);
 }
 
-.nav__actions {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: clamp(0.75rem, 1.5vw, 1.35rem);
-  margin-inline-start: clamp(1rem, 2.5vw, 2rem);
-}
-
 .nav__cta {
   flex-shrink: 0;
   padding: 0.7rem 1.1rem;
   font-size: 0.875rem;
 }
 
-/* Text link, not a second button: two buttons of equal weight would make the
-   commercial ask and the membership ask look equally important, and they are
-   not - on this site. */
-.nav__join {
-  flex-shrink: 0;
-  color: var(--graphite);
-  font-size: 0.875rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.nav__join:hover {
-  color: var(--ember);
-}
-
 @media (max-width: 900px) {
   .nav__links {
     display: none;
   }
-  .nav__actions {
+  .nav__cta {
     margin-inline-start: auto;
-  }
-}
-
-/* Below this the two actions would crowd the lockup, so the quieter one drops -
-   the join band and the footer both still carry it. */
-@media (max-width: 560px) {
-  .nav__join {
-    display: none;
   }
 }
 
@@ -601,22 +600,17 @@ section[id],
 
 .hero__claim {
   display: flex;
-  /* Rule sits against the first line, not the middle of the block - centring it
-     parked the dash in the gap between two lines of wrapped text. */
-  align-items: flex-start;
+  align-items: center;
   gap: 0.7rem;
   margin: 1.75rem 0 0;
   color: var(--ink);
   font-size: clamp(1rem, 0.95rem + 0.35vw, 1.1875rem);
   font-weight: 700;
   letter-spacing: -0.012em;
-  line-height: 1.5;
 }
 
 .hero__claim::before {
   flex-shrink: 0;
-  /* 0.75em down the first line lands the rule on its optical centre. */
-  margin-top: 0.75em;
   width: 30px;
   height: 2px;
   background: var(--ember);
@@ -812,6 +806,96 @@ section[id],
 
 .socials--footer .social:hover {
   background: color-mix(in srgb, var(--paper) 16%, transparent);
+}
+
+.proof {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.proof__inner {
+  position: relative;
+  max-width: 62rem;
+}
+
+.proof__glyph {
+  position: absolute;
+  top: -3.2rem;
+  left: calc(var(--gut) - 0.4rem);
+  color: var(--peach);
+  font-size: 11rem;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.proof__quote {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.24;
+  text-wrap: pretty;
+}
+
+.proof__who {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.proof__avatar {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--peach);
+}
+
+.proof__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+}
+
+.proof__name {
+  display: block;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+}
+
+.proof__role {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  opacity: 0.8;
+}
+
+.proof__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-inline-start: auto;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.proof__more:hover {
+  color: var(--ember);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -3063,78 +3147,18 @@ a.product__endorser:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* partner card and the membership steps                                      */
+/* tracks - partner / join                                                    */
 /* -------------------------------------------------------------------------- */
 
-/* One wide card rather than the old two-up "hire us / join us" grid: the
-   commercial ask now stands alone, and the membership steps reuse the same
-   .track__step rhythm inside the join band. */
-.partner__body {
-  max-width: 56ch;
-  margin: 0;
-}
-
-.partner__head {
+.tracks {
   display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
   grid-template-columns: 1fr;
 }
 
 @media (min-width: 900px) {
-  .partner__head {
-    align-items: start;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr);
-  }
-
-  /* A hairline rather than a nested card: another panel inside the Ember card
-     would read as a second surface. */
-  .partner__rail {
-    padding-inline-start: clamp(1.5rem, 3vw, 2.5rem);
-    border-inline-start: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
-  }
-}
-
-.partner__scope {
-  margin: 0.9rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.partner__scope li {
-  padding: 0.5rem 0;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.partner__mail {
-  display: inline-block;
-  margin-top: 1.1rem;
-  color: var(--ink);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  overflow-wrap: anywhere;
-}
-
-.partner__mail:hover {
-  color: var(--paper);
-}
-
-/* Three steps read as a row on a wide card and as a stack on a narrow one. */
-@media (min-width: 860px) {
-  .partner__steps {
-    display: grid;
-    gap: 0 clamp(1.5rem, 3vw, 2.75rem);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .partner__steps .track__step {
-    padding-bottom: 0;
+  .tracks {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -3263,10 +3287,18 @@ a.product__endorser:hover {
   line-height: 0.86;
 }
 
+.closer__pct {
+  display: block;
+  color: var(--ink);
+}
+
 .closer__lede {
-  max-width: 48ch;
-  margin: 1.75rem auto 0;
   color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+
+.closer__lede {
+  max-width: 36ch;
+  margin: 1.75rem auto 0;
 }
 
 .closer__mail {

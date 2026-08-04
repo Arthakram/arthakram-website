@@ -29,20 +29,12 @@ export default function Nav() {
           ))}
         </ul>
 
-        {/* Two doors, top right. "Join us" is quiet by design - it is the second
-            audience, and it points at the join band today. When the student site
-            exists it becomes an external link and nothing else here changes. */}
-        <div className="nav__actions">
-          <a className="nav__join" href="#join">
-            Join us
-          </a>
-          <a
-            className="btn nav__cta"
-            href={`mailto:${CONTACT.email}?subject=Project%20enquiry`}
-          >
-            Discuss a project
-          </a>
-        </div>
+        <a
+          className="btn nav__cta"
+          href={`mailto:${CONTACT.email}?subject=Consulting%20enquiry`}
+        >
+          Partner with us
+        </a>
       </nav>
     </header>
   )

@@ -11,45 +11,28 @@ export const CONTACT = {
   edition: '2026 Edition',
 }
 
-/**
- * Work-first navigation. Competition wins and mentors are recognition, not the
- * commercial proposition, so they come off the primary bar and stay in the
- * footer - a visitor deciding whether to hand us a mandate should reach work,
- * products and writing first.
- *
- * `top` is the hero section's own id - Home scrolls back to the fold rather
- * than to a section of its own.
- */
 export const NAV = [
+  // `top` is the hero section's own id - Home scrolls back to the fold rather
+  // than to a section of its own.
   { id: 'top', label: 'Home' },
-  { id: 'work', label: 'Work' },
+  { id: 'work', label: 'Client work' },
   { id: 'products', label: 'Products' },
-  { id: 'insights', label: 'Insights' },
+  { id: 'blogs', label: 'Blogs' },
+  { id: 'competitions', label: 'Competition wins' },
+  { id: 'mentors', label: 'Mentors' },
   { id: 'team', label: 'Team' },
 ]
 
-/**
- * The hero states what the team does, not who it is. The brochure cover line
- * ("Turning classroom learnings into boardroom impact") is the club's own
- * slogan and still runs in the footer, but it cannot lead the page: an
- * organisation weighing a mandate reads "classroom" as coursework.
- *
- * `claim` replaced "This is Rishihood's execution powerhouse" - a claim the
- * portfolio has to make, not the copy. The three engagements named are the
- * three in WORK below, so the line stays checkable.
- */
+// Brochure cover, p1
 export const HERO = {
-  titleLines: ['We build products', 'and solve business', 'problems'],
-  markWord: 'business',
+  titleLines: ['Turning classroom', 'learnings into', 'boardroom impact'],
+  markWord: 'boardroom',
   lede:
-    'From field research and market strategy to working software, Arthakram takes a project from an unclear brief to an output someone can use.',
-  claim:
-    '15+ mandates delivered - healthcare skilling outreach, island market feasibility, biofuel supply chain.',
-  // Co-brand line under the hero actions, mirroring the brochure cover which
-  // sets the Arthakram lockup beside the Rishihood University mark. Neutral
-  // wording: who delivers the work is stated plainly further down the page
-  // rather than above the fold.
-  affiliation: 'Based at',
+    "India's top companies are built by people who understand user behavior, business models, and strategic frameworks - the kind of thinking that turns ideas into billion-dollar outcomes.",
+  claim: "This is Rishihood's execution powerhouse.",
+  // co-brand line under the hero actions, mirroring the brochure cover which
+  // sets the Arthakram lockup beside the Rishihood University mark
+  affiliation: 'A student-led club at',
 }
 
 /**
@@ -157,12 +140,6 @@ export const POSITIONING = {
 export const WORK = [
   {
     id: 'apollo',
-    slug: 'apollo-medskills-growth-and-outreach',
-    discipline: 'Growth and outreach',
-    sector: 'Healthcare',
-    engagement: 'Growth',
-    evidence: 'Verified metric',
-    permission: 3,
     client: 'Apollo MedSkills Limited',
     logo: '/logos/apollo-medskills.png',
     type: 'Outreach & Digital Marketing',
@@ -181,12 +158,6 @@ export const WORK = [
   },
   {
     id: 'lakshadweep',
-    slug: 'lakshadweep-market-feasibility',
-    discipline: 'Market research',
-    sector: 'Public sector',
-    engagement: 'Field study',
-    evidence: 'Deliverable',
-    permission: 3,
     client: 'Lakshadweep Government',
     logo: '/logos/lakshadweep-tourism.png',
     type: 'Market Analysis & Strategy',
@@ -206,12 +177,6 @@ export const WORK = [
   },
   {
     id: 'renewlium',
-    slug: 'renewlium-e20-supply-chain',
-    discipline: 'Operations and supply chain',
-    sector: 'Energy',
-    engagement: 'Advisory',
-    evidence: 'Deliverable',
-    permission: 2,
     // Logo artwork reads RENEWLIUM; the brochure body text spells it
     // "Renewelium". The company's own mark is used here.
     client: 'Renewlium',
@@ -248,12 +213,6 @@ export const WORK = [
 export const WORK_ACTIVE = [
   {
     id: 'fresheria',
-    slug: 'fresheria-product-and-strategy',
-    discipline: 'Product development',
-    sector: 'Food and beverage',
-    engagement: 'Build',
-    evidence: 'Live product',
-    permission: 2,
     client: 'Fresheria',
     logo: '/logos/client-fresheria.png',
     type: 'Product Development & Business Strategy',
@@ -265,12 +224,6 @@ export const WORK_ACTIVE = [
   },
   {
     id: 'seetemples',
-    slug: 'temple-services-app',
-    discipline: 'Product development',
-    sector: 'Consumer services',
-    engagement: 'Build',
-    evidence: 'Live product',
-    permission: 1,
     client: 'SeeTemples',
     logo: null,
     type: 'Service App Development',
@@ -320,9 +273,7 @@ export const CLIENTS = [
   { name: 'Scale AI', logo: '/logos/client-scale.png', square: true },
   // The lime field is the mark, not a background we added, so this one is not
   // trimmed to its glyph the way the others are.
-  // Wide wordmark (roughly 5:1), so it takes the default tile rather than the
-  // square/fill treatment reserved for compact marks.
-  { name: 'Handshake AI', logo: '/logos/client-handshake.png' },
+  { name: 'Handshake AI', logo: '/logos/client-handshake.png', square: true, fill: true },
   { name: 'ETV', logo: '/logos/client-etv.png', square: true },
 
   // --- education ---
@@ -407,8 +358,6 @@ export const GALLERY = [
 export const PRODUCTS = [
   {
     id: 'lxos',
-    slug: 'lxos',
-    state: 'shipped',
     name: 'LXOS',
     tag: 'Learner Experience OS',
     mark: null,
@@ -495,8 +444,6 @@ export const PRODUCTS = [
   },
   {
     id: 'arth',
-    slug: 'arth',
-    state: 'beta',
     name: 'ARTH',
     tag: 'Tax gap intelligence',
     mark: '/products/arth.svg',
@@ -549,8 +496,6 @@ export const PRODUCTS = [
    */
   {
     id: 'competeiq',
-    slug: 'competeiq',
-    state: 'shipped',
     name: 'CompeteIQ',
     tag: 'Competition prep intelligence',
     mark: null,
@@ -790,7 +735,7 @@ export const MENTORS = [
     company: null,
     href: 'https://in.linkedin.com/in/sahil-agarwalaiarchitect',
     body:
-      'Works with the team on where machine learning genuinely belongs in a product and where it is an expensive way to avoid a decision - architecture, evaluation, and the difference between a demo that impresses a room and a system that survives production.',
+      'Works with the club on where machine learning genuinely belongs in a product and where it is an expensive way to avoid a decision - architecture, evaluation, and the difference between a demo that impresses a room and a system that survives production.',
   },
 ]
 
@@ -856,138 +801,54 @@ export const TEAM = [
 ]
 
 // p11 - the two ways in
-/**
- * The two ways in, and they are no longer presented side by side: an
- * organisation weighing a mandate does not need to read a recruitment pitch,
- * and a prospective member does not need the commercial terms. PARTNER runs in
- * the client path; MEMBERSHIP runs in the join band near the foot of the page.
- *
- * The old partner copy ("professional bandwidth", "precision and fresh
- * perspectives") described an ambition rather than a service. What replaces it
- * states what arrives, when, and who owns it.
- */
-export const PARTNER = {
-  id: 'partner',
-  eyebrow: 'For organisations',
-  title: 'Bring us a problem',
-  // Short on purpose. The steps underneath already say how it runs; a paragraph
-  // that repeats them makes the card look like terms and conditions.
-  body:
-    'Research, strategy, operations and product builds - the kind of brief that is still a question. Scoped in writing, run by named owners.',
-  stepsTitle: 'What happens after you write',
-  steps: [
-    {
-      label: 'First conversation',
-      text: 'A short call on the decision you need made. No brief required in advance.',
+export const TRACKS = [
+  {
+    id: 'partner',
+    eyebrow: 'For organisations',
+    title: 'Partner with us',
+    body:
+      'Arthakram provides organizations with rigorous, impactful consulting services. Our team has the professional bandwidth to handle end-to-end project cycles, offering expertise that spans across Strategic Planning, Market Analysis, and Operational Excellence. We deliver data-backed solutions that address complex business challenges with precision and fresh perspectives.',
+    stepsTitle: 'Our engagement process',
+    steps: [
+      {
+        label: 'Contact',
+        text: 'Contact us via email to discuss your organizational goals and the specific challenges you wish to address.',
+      },
+      {
+        label: 'Project delivery',
+        text: 'Our consultants execute the mandate with full dedication, providing insights and strategies that drive tangible growth and efficiency.',
+      },
+    ],
+    cta: {
+      label: 'Email the club',
+      href: 'mailto:arthakram@rishihood.edu.in?subject=Consulting%20enquiry',
     },
-    {
-      label: 'Scope note',
-      text: 'The question as we understand it, the evidence we would gather, the timeline. You approve it before anyone starts.',
-    },
-    {
-      label: 'Delivery and debrief',
-      text: 'Deliverables, the assumptions behind them, and a debrief you control the publication of.',
-    },
-  ],
-  cta: {
-    label: 'Discuss a project',
-    href: 'mailto:arthakram@rishihood.edu.in?subject=Project%20enquiry',
   },
-}
-
-export const MEMBERSHIP = {
-  id: 'join',
-  // Not "For Rishihood students": the referral route is open to anyone who wants
-  // in, and gating the eyebrow turned away readers before they read a word.
-  eyebrow: 'For anyone who wants in',
-  title: 'Join Arthakram',
-  body:
-    'Membership is by referral, and interest counts for more than a year of study. We look for people who want live mandates and the accountability that comes with them, not a line on a resume.',
-  stepsTitle: 'The membership process',
-  steps: [
-    {
-      label: 'Direct engagement',
-      text: 'Reach out to any current member to discuss your interests and why you want to contribute to the community.',
+  {
+    id: 'join',
+    eyebrow: 'For students',
+    title: 'Join the community',
+    body:
+      'We prioritize individuals who possess passion for learning and a commitment to supporting their peers. Our community thrives on the relationships we build today, ensuring that as we transition into our careers, we move forward as a cohesive and powerful network of colleagues.',
+    stepsTitle: 'The membership process',
+    steps: [
+      {
+        label: 'Direct engagement',
+        text: 'Reach out to any current member to discuss your interests and why you want to contribute to the community.',
+      },
+      {
+        label: 'Referral & review',
+        text: 'If your passion aligns with our goals, you will be referred for a meeting with our core team. We look for candidates who demonstrate the potential to add value to our high-stakes consulting projects.',
+      },
+    ],
+    cta: {
+      label: 'Apply to join',
+      href: 'mailto:arthakram@rishihood.edu.in?subject=Membership%20enquiry',
     },
-    {
-      label: 'Referral & review',
-      text: 'If your passion aligns with our goals, you will be referred for a meeting with our core team. We look for candidates who demonstrate the potential to add value to our high-stakes consulting projects.',
-    },
-  ],
-  cta: {
-    label: 'Apply to join',
-    href: 'mailto:arthakram@rishihood.edu.in?subject=Membership%20enquiry',
   },
-}
-
-/**
- * What we are hired for, named after the mandates in WORK rather than as
- * capability marketing - "Operational Excellence" describes an aspiration,
- * "Operations and supply chain" describes the Renewlium engagement.
- */
-export const CAPABILITIES = [
-  'Product strategy',
-  'Market research',
-  'Growth and outreach',
-  'Operations and supply chain',
-  'Product development',
 ]
 
-/**
- * The delivery model. This replaces capability marketing: an organisation
- * deciding whether to hand over a problem wants to know what the five weeks
- * look like, what we will ask them for, and what lands at the end.
- *
- * Every step below is drawn from an engagement already on this page - the
- * three-week Agatti and Amini field study, Apollo's two-track outreach build,
- * the Renewlium supply-chain model - so none of it is a process invented for
- * the website.
- */
-export const HOW_WE_WORK = {
-  eyebrow: 'How we work',
-  title: 'Five steps from an unclear brief to a decision you can act on.',
-  body:
-    'Most briefs arrive as a symptom rather than a question. The first week is spent turning it into one, because everything after that depends on getting it right.',
-  steps: [
-    {
-      name: 'Frame the decision',
-      text: 'We restate the brief as the decision you actually have to make, and agree what evidence would settle it.',
-    },
-    {
-      name: 'Gather evidence',
-      text: 'Desk research, field interviews, site visits and product data. Where the answer is on the ground, we go there.',
-    },
-    {
-      name: 'Build the recommendation',
-      text: 'A model, a strategy or working software, depending on what the decision needs. Assumptions stated separately from findings.',
-    },
-    {
-      name: 'Test it',
-      text: 'Pressure-tested with the operators, users or stakeholders who would have to live with it before it reaches you.',
-    },
-    {
-      name: 'Hand over and debrief',
-      text: 'Deliverables, the reasoning behind them, and what we would do differently. Published only with your approval.',
-    },
-  ],
-  needsTitle: 'What we need from you',
-  needs: [
-    {
-      name: 'One decision owner',
-      text: 'A single person who can answer questions and sign off. Committees stall three-week studies.',
-    },
-    {
-      name: 'Access',
-      text: 'Whatever the question needs: data, the site, your operators, or an hour with your customers.',
-    },
-    {
-      name: 'A publication call',
-      text: 'Say up front what can be public. Client name, logo, figures and screenshots are each a separate yes or no.',
-    },
-  ],
-  note:
-    'Scope, duration and commercial terms are agreed per mandate before work starts. Every engagement on this page was scoped that way.',
-}
+export const CAPABILITIES = ['Strategic Planning', 'Market Analysis', 'Operational Excellence']
 
 // Club accounts, supplied by the club. `brand` is the platform's own hex, used
 // only on hover so the row reads as Ink until you reach for it.
@@ -1012,308 +873,5 @@ export const SOCIALS = [
     handle: '/Arthakram',
     href: 'https://github.com/Arthakram',
     brand: '#181717',
-  },
-]
-
-/* ==========================================================================
-   The student side (/join)
-   --------------------------------------------------------------------------
-   A different reader entirely. The client arrives knowing what consulting is
-   and asking whether we are safe to hire; a prospective member often arrives
-   knowing neither, so this content answers questions in the order a newcomer
-   asks them rather than the order we find flattering.
-
-   Anything the leads have to confirm is marked `pending: true` and renders as a
-   visible "to be confirmed" line. It is deliberately not filled with a
-   plausible guess: a newcomer who joins on an invented number leaves in three
-   weeks and tells everyone why.
-   ========================================================================== */
-
-export const JOIN_HERO = {
-  titleLines: ['Learn to build', 'products and solve', 'business problems'],
-  markWord: 'products',
-  lede:
-    'We take real business problems and real products apart, then build the answers. You learn by doing the work, on live mandates, with someone senior accountable alongside you.',
-  claim: 'No experience required. Curiosity is the entry requirement.',
-}
-
-/** What we do, in three sentences a first-year can repeat to a friend. */
-export const JOIN_WHAT = {
-  eyebrow: 'What we do',
-  title: 'Three kinds of work, all of it real.',
-  points: [
-    {
-      lead: 'Client mandates',
-      text: 'Organisations bring us problems they have not solved. We research them, in the field if that is where the answer is, and hand back a decision they can act on.',
-    },
-    {
-      lead: 'Our own products',
-      text: 'We design and ship software that people actually use, then keep fixing it. LXOS is rolling out across the university right now.',
-    },
-    {
-      lead: 'Published analysis',
-      text: 'We take successful companies apart to work out why they really won, and publish the argument under our own names.',
-    },
-  ],
-}
-
-/**
- * The verticals. Every lead below is read off TEAM, so nobody is named as a
- * lead who does not hold that role on the roster.
- */
-export const VERTICALS = [
-  {
-    id: 'consulting',
-    name: 'Consulting',
-    means:
-      'A company gives us a problem they cannot solve, and we go and find the answer - in the field if that is where it is.',
-    week: 'Client calls, interviews, site visits, building the recommendation, presenting it to the people who have to live with it.',
-    leave:
-      'Take a vague business problem and turn it into a decision someone can act on.',
-    leads: ['Aryu Rao'],
-    example: { label: 'Lakshadweep market feasibility', slug: 'lakshadweep-market-feasibility' },
-  },
-  {
-    id: 'product',
-    name: 'Product',
-    means:
-      'We design and build real software that real people use, then keep fixing it once they do.',
-    week: 'Specs, design, writing code, shipping, watching how it gets used, fixing what breaks.',
-    leave: 'Ship a working product and defend every decision inside it.',
-    leads: ['Rishav Dewan', 'Tanish Garg'],
-    example: { label: 'LXOS', slug: 'lxos', kind: 'product' },
-  },
-  {
-    id: 'research',
-    name: 'Research and analysis',
-    means:
-      'We take successful companies apart to work out why they actually won - not why their marketing says they won.',
-    week: 'Teardowns, business-model work, market and financial analysis, writing the thesis up.',
-    leave:
-      'Read a company and explain its strategy better than its own marketing does.',
-    leads: ['Dev Jindal', 'Hemanth Tenneti'],
-    example: { label: 'Published analysis', href: '/blogs' },
-  },
-  {
-    id: 'competitions',
-    name: 'Competitions',
-    means:
-      'We enter national case competitions and hackathons against IITs and B-schools, and we go to win them.',
-    week: 'Case prep, mock judging rounds, deck building, travelling to campuses to present.',
-    leave: 'Structure and defend an argument in a hostile room, under a clock.',
-    leads: ['Aradhya Tiwari'],
-    example: { label: 'The competition record', href: '/join#competitions' },
-  },
-]
-
-/**
- * What we teach. Named methods rather than virtues: every other club promises
- * leadership and teamwork. Each line here traces to work already on this site.
- *
- * The leads must strike anything we cannot honestly teach this year - a
- * newcomer discovering the syllabus was decorative is worse than a short list.
- */
-export const TEACH = [
-  {
-    name: 'Structured problem solving',
-    text: 'Issue trees, hypothesis-led analysis, and how to scope a question before touching any data.',
-  },
-  {
-    name: 'The product teardown method',
-    text: 'Ours, refined over 40+ breakdowns: user, business model, distribution, unit economics, and why it won.',
-  },
-  {
-    name: 'Field research',
-    text: 'Interview design, on-site study, sampling, and separating what people say from what they do.',
-  },
-  {
-    name: 'Market and feasibility analysis',
-    text: 'Sizing, competitive landscape, and the three-week study format we ran across Agatti and Amini.',
-  },
-  {
-    name: 'Business models and unit economics',
-    text: 'Where the money actually is in a business, and what has to be true for it to stay there.',
-  },
-  {
-    name: 'Product development',
-    text: 'Specs, design systems, role-based access, shipping - on the real stack behind LXOS and ARTH.',
-  },
-  {
-    name: 'Decision briefs and writing',
-    text: 'Separating evidence from recommendation, which turns out to be most of the job.',
-  },
-  {
-    name: 'Presenting under pressure',
-    text: 'Defending a thesis to a judge or a client who has no reason to be kind about it.',
-  },
-]
-
-/** How we teach it. Ordered the way a new member meets each mechanism. */
-export const HOW_WE_TEACH = [
-  {
-    name: 'You are put on live work early',
-    text: 'Not observation. A named piece of a real mandate, with someone senior accountable alongside you.',
-  },
-  {
-    name: 'Teardown sessions',
-    text: 'The whole team takes a product apart and argues about it. This is where the method actually transfers.',
-  },
-  {
-    name: 'Mentor sessions and guest lectures',
-    text: 'Practitioners covering the parts no syllabus does - a healthcare CEO, an ex-BCG consultant, an Expedia PM, an AI architect, a former CBI investigator.',
-  },
-  {
-    name: 'Competitions as pressure-testing',
-    text: 'Your thinking meets a room with no incentive to be kind, on a deadline you do not control.',
-  },
-  {
-    name: 'Debriefs',
-    text: 'Every finished project gets pulled apart: what worked, what failed, what we would change. The learning is in the debrief, not the delivery.',
-  },
-]
-
-/**
- * The rhythm, at four zoom levels. The block newcomers ask about most and
- * almost no club publishes, because publishing it means committing to real
- * numbers. `pending` entries wait on the leads - see SITE-SPLIT-PLAN.md §9.
- */
-export const RHYTHM = [
-  {
-    span: 'A day',
-    text: 'An evening on an active mandate: a call with the client or your vertical, a working session, and a piece of analysis that is yours to own.',
-  },
-  {
-    span: 'A week',
-    text: 'Team meeting, vertical stand-up, and a teardown night.',
-    pending: 'Exact meeting day and the honest weekly hour range - to be confirmed by the vertical leads.',
-  },
-  {
-    span: 'A month',
-    text: 'One project milestone, one teardown published, one mentor session, plus competition prep when a deadline is close.',
-  },
-  {
-    span: 'A semester',
-    text: 'Intake and onboarding, at least one live mandate, at least one competition, one published piece, and the debrief cycle at the end of it.',
-  },
-]
-
-/** How to get in. Review dates are pending until the leads set the calendar. */
-export const INTAKE = {
-  eyebrow: 'How to get in',
-  title: 'By referral, and by application.',
-  body:
-    'A referral from a current member moves you forward a step. Not having one disqualifies nobody - every application gets read.',
-  steps: [
-    {
-      label: 'Apply',
-      text: 'The form below. Six fields, one screen, no CV and no portfolio.',
-    },
-    {
-      label: 'A conversation',
-      text: 'A short conversation with the vertical you picked, about something you have built or taken apart. We are listening for how you think, not what you already know.',
-    },
-    {
-      label: 'Core team review',
-      text: 'The core team reviews together and comes back either way, with a reason.',
-    },
-  ],
-  pending: 'Review dates for the next two intakes - to be published once the core team sets the calendar.',
-  formHref: null,
-  formNote:
-    'Hosted form goes here at launch (Tally or Google Forms embed, so no applicant data sits on this site). Until it is created, applications come in by email.',
-}
-
-export const JOIN_FAQ = [
-  {
-    q: 'How much time does it take?',
-    a: 'Enough that it will show up in your week. The honest hour range is being confirmed by the vertical leads rather than guessed at here.',
-  },
-  {
-    q: 'Which years can apply?',
-    a: 'Any year. Most members join in their first or second year, and interest counts for more than how long you have been on campus.',
-  },
-  {
-    q: 'I am not a business student. Does that matter?',
-    a: 'No. Product and engineering work needs builders, and teardowns need people who think in systems. Two of the four verticals are more technical than commercial.',
-  },
-  {
-    q: 'I have never done consulting or shipped anything. Should I still apply?',
-    a: 'Yes. Nobody here started with a portfolio. The form asks for one thing you have built or taken apart, and a class project, a side project or a strong opinion about a product all count.',
-  },
-  {
-    q: 'Do I have to pick a vertical straight away?',
-    a: 'No. Pick the one you are most curious about, say so in the form, and you can move once you have seen the work up close.',
-  },
-  {
-    q: 'What happens if I am not taken this time?',
-    a: 'You get told why, and you can apply again at the next intake. Nobody is permanently out.',
-  },
-]
-
-/* ==========================================================================
-   Recognition, for the client side
-   --------------------------------------------------------------------------
-   The competition record without the photography. Eleven frames of young people
-   holding trophies in college corridors is the loudest "these are students"
-   signal we have, and on the client path it works against the work. The record
-   itself is real and stays; the gallery moves to /join, where it is an asset.
-   ========================================================================== */
-
-export const RECOGNITION = {
-  eyebrow: 'Recognition',
-  title: 'The thinking was judged before a client paid for it.',
-  body:
-    'Competitions are where a thesis meets a room with no reason to be kind about it. These are the rooms.',
-  rooms: [
-    'Smart India Hackathon',
-    'BITSOM',
-    'IIT Roorkee',
-    "Masters' Union",
-    'Venture Varsity',
-    'BITS Pilani',
-  ],
-  figures: [
-    { value: '20+', label: 'Competitions won' },
-    { value: '50+', label: 'Competitions entered' },
-  ],
-  note:
-    'Full record, with photography, on the membership site.',
-}
-
-/* ==========================================================================
-   Blog tracks (/blogs)
-   --------------------------------------------------------------------------
-   Four editorial tracks, per SEO-PLAYBOOK §8. Existing pieces live on Medium
-   and LinkedIn; each keeps its outbound link until it is migrated here with the
-   canonical corrected, so no post is claimed as ours-on-our-domain before it is.
-   ========================================================================== */
-
-export const BLOG_TRACKS = [
-  {
-    slug: 'product-breakdowns',
-    name: 'Product breakdowns',
-    blurb:
-      'A real product decision, taken apart: the user, the business model, the distribution, and why it worked.',
-    kinds: ['Teardown', 'Breakdown', 'Analysis'],
-  },
-  {
-    slug: 'field-notes',
-    name: 'Consulting field notes',
-    blurb:
-      'Method from live mandates, without the confidential parts: how a study was structured, what changed on the ground.',
-    kinds: ['Field note'],
-  },
-  {
-    slug: 'playbooks',
-    name: 'Operating playbooks',
-    blurb: 'Reusable methods we have actually used, written so someone else can run them.',
-    kinds: ['Playbook'],
-  },
-  {
-    slug: 'business-models',
-    name: 'Business model analysis',
-    blurb:
-      'Indian operating context, distribution, unit economics and execution - where the money really is.',
-    kinds: ['Business model', 'Note'],
   },
 ]
